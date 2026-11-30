@@ -29,7 +29,6 @@ meta_replacement = """  <title>Silverpine | Creating Generational Spaces in Swit
   <meta name="twitter:description" content="Exceptional architectural residences in Switzerland. Timeless quality, refined Swiss design, and iconic locations." />
   <meta name="twitter:image" content="assets/images/silverpine-open-graph.jpg" />"""
 
-# Remove old title
 html = re.sub(r'<title>.*?</title>', '', html)
 html = html.replace('<head>', '<head>\n' + meta_replacement)
 
@@ -39,8 +38,12 @@ html = html.replace('abu dhabi', 'switzerland')
 html = html.replace('Lenval Properties', 'Silverpine')
 html = html.replace('Lenval', 'Silverpine')
 
+# Remove fluid-cursor canvas and scripts completely
+html = re.sub(r'<canvas[^>]*fluid-cur[^>]*>.*?</canvas>|<canvas[^>]*fluid-cur[^>]*>', '', html)
+html = re.sub(r'<script[^>]*fluid-cursor\.js[^>]*></script>', '', html)
+
 # -------------------------------------------------------------------------
-# 2. Hero Section: Replace Carousel with Cinematic Video Background
+# 2. Hero Section: Cinematic Video Background
 # -------------------------------------------------------------------------
 hero_video_html = """
 <section class="sp-hero-video-section" id="sp-hero-section">
@@ -82,235 +85,139 @@ hero_video_html = """
 <div id="sp-showcase-anchor"></div>
 """
 
-# Replace et_pb_section_0 with hero_video_html
 m_sec0 = re.search(r'(<div class=\"et_pb_section_0 et_pb_section.*?)(<div class=\"et_pb_section_1 et_pb_section[^>]*sp-scroll-showcase-section)', html, re.DOTALL)
 if m_sec0:
     html = html[:m_sec0.start(1)] + hero_video_html + html[m_sec0.start(2):]
-    print("Hero section successfully replaced with Video Background.")
-else:
-    print("ERROR: et_pb_section_0 not found!")
 
 # -------------------------------------------------------------------------
-# 3. Off-Screen Menu: Springs.estate Style & Animation (Silverpine Palette)
+# 3. Off-Screen Menu: Exact Springs.estate Structure
+#    - Image spans 100% full screen height from TOP to BOTTOM edge (0 padding, 0 border radius)
+#    - NO numbers next to titles
+#    - NO bottom footer details / clutter (clean, pure list)
 # -------------------------------------------------------------------------
 springs_menu_html = """
-<!-- SPRINGS.ESTATE-INSPIRED LUXURY OFF-SCREEN MENU (SILVERPINE BRAND PALETTE) -->
+<!-- SPRINGS.ESTATE-STYLE LUXURY OFF-SCREEN MENU (FULL SCREEN BLEED) -->
 <div id="sp-offscreen-menu" class="sp-offscreen-menu" aria-hidden="true" role="dialog" aria-label="Navigation Menu">
-  <div class="sp-menu-backdrop"></div>
   
-  <div class="sp-menu-container">
-    <!-- Top Bar -->
-    <div class="sp-menu-header">
-      <div class="sp-menu-header-left">
-        <button class="sp-menu-close-btn" id="sp-menu-close-btn" aria-label="Close menu">
-          <span class="sp-menu-close-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <line x1="4" y1="4" x2="20" y2="20"></line>
-              <line x1="20" y1="4" x2="4" y2="20"></line>
-            </svg>
-          </span>
-          <span class="sp-menu-close-label">CLOSE</span>
-        </button>
-      </div>
-      
-      <div class="sp-menu-header-center">
-        <a href="index.html" class="sp-menu-brand-link">
-          <img src="assets/images/Silverpine-logo.webp" alt="Silverpine Switzerland" class="sp-menu-brand-logo" />
-        </a>
-      </div>
-      
-      <div class="sp-menu-header-right">
-        <a href="contact-us.html" class="sp-menu-quick-contact">
-          <span>GET IN TOUCH</span>
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <path d="M1 11L11 1M11 1H3M11 1V9" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floating Top Bar -->
+  <div class="sp-menu-top-bar">
+    <div class="sp-menu-top-left">
+      <button class="sp-menu-close-btn" id="sp-menu-close-btn" aria-label="Close menu">
+        <span class="sp-menu-close-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
+            <line x1="4" y1="4" x2="20" y2="20"></line>
+            <line x1="20" y1="4" x2="4" y2="20"></line>
           </svg>
-        </a>
-      </div>
+        </span>
+        <span class="sp-menu-close-label">CLOSE</span>
+      </button>
     </div>
     
-    <!-- Split Body -->
-    <div class="sp-menu-body">
-      <!-- Left Column: Navigation & Info -->
-      <div class="sp-menu-nav-col">
-        <nav class="sp-menu-nav" aria-label="Main Navigation">
-          <ul class="sp-menu-nav-list" id="sp-menu-nav-list">
-            <li class="sp-menu-nav-item is-active" data-index="0">
-              <a href="index.html" class="sp-menu-nav-link">
-                <span class="sp-nav-index">01</span>
-                <span class="sp-nav-title">Home</span>
-              </a>
-            </li>
-            <li class="sp-menu-nav-item" data-index="1">
-              <a href="about-us.html" class="sp-menu-nav-link">
-                <span class="sp-nav-index">02</span>
-                <span class="sp-nav-title">About Us</span>
-              </a>
-            </li>
-            <li class="sp-menu-nav-item" data-index="2">
-              <a href="our-projects.html" class="sp-menu-nav-link">
-                <span class="sp-nav-index">03</span>
-                <span class="sp-nav-title">Our Projects</span>
-              </a>
-            </li>
-            <li class="sp-menu-nav-item" data-index="3">
-              <a href="domaine-de-bellevue.html" class="sp-menu-nav-link">
-                <span class="sp-nav-index">04</span>
-                <span class="sp-nav-title">Domaine de Bellevue</span>
-              </a>
-            </li>
-            <li class="sp-menu-nav-item" data-index="4">
-              <a href="villas-de-vallon.html" class="sp-menu-nav-link">
-                <span class="sp-nav-index">05</span>
-                <span class="sp-nav-title">Villas du Vallon</span>
-              </a>
-            </li>
-            <li class="sp-menu-nav-item" data-index="5">
-              <a href="land-acquisition.html" class="sp-menu-nav-link">
-                <span class="sp-nav-index">06</span>
-                <span class="sp-nav-title">Land Acquisition</span>
-              </a>
-            </li>
-            <li class="sp-menu-nav-item" data-index="6">
-              <a href="contact-us.html" class="sp-menu-nav-link">
-                <span class="sp-nav-index">07</span>
-                <span class="sp-nav-title">Contact Us</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
-        
-        <!-- Left Column Footer Details -->
-        <div class="sp-menu-footer-details">
-          <div class="sp-menu-detail-col">
-            <div class="sp-menu-detail-label">HEADQUARTERS</div>
-            <p class="sp-menu-detail-text">Bürgenstockstrasse 52<br>6373 Ennetbürgen, Switzerland</p>
-          </div>
-          <div class="sp-menu-detail-col">
-            <div class="sp-menu-detail-label">CONTACT</div>
-            <p class="sp-menu-detail-text">
-              <a href="tel:+41793954958">+41 79 395 49 58</a><br>
-              <a href="mailto:info@silverpine.ch">info@silverpine.ch</a>
-            </p>
-          </div>
-          <div class="sp-menu-detail-col">
-            <div class="sp-menu-detail-label">LANGUAGE</div>
-            <div class="sp-menu-lang-row">
-              <span class="sp-menu-lang is-active">EN</span>
-              <span class="sp-menu-lang-divider">|</span>
-              <a href="fr/index.html" class="sp-menu-lang">FR</a>
-              <span class="sp-menu-lang-divider">|</span>
-              <a href="de/index.html" class="sp-menu-lang">DE</a>
-            </div>
-          </div>
-        </div>
+    <div class="sp-menu-top-center">
+      <a href="index.html" class="sp-menu-brand-link" aria-label="Silverpine Home">
+        <img src="assets/images/Silverpine-logo.webp" alt="Silverpine" class="sp-menu-brand-logo" />
+      </a>
+    </div>
+    
+    <div class="sp-menu-top-right">
+      <a href="contact-us.html" class="sp-menu-top-contact">
+        <span>GET IN TOUCH</span>
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+          <path d="M1 11L11 1M11 1H3M11 1V9" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Full-Screen Split View -->
+  <div class="sp-menu-split">
+    
+    <!-- Left Column: Pure Navigation Links (No Numbers, No Bottom Clutter) -->
+    <div class="sp-menu-list-col">
+      <nav class="sp-menu-nav" aria-label="Main Navigation">
+        <ul class="sp-menu-nav-list" id="sp-menu-nav-list">
+          <li class="sp-menu-nav-item is-active" data-index="0">
+            <a href="index.html" class="sp-menu-nav-link">Home</a>
+          </li>
+          <li class="sp-menu-nav-item" data-index="1">
+            <a href="about-us.html" class="sp-menu-nav-link">About Us</a>
+          </li>
+          <li class="sp-menu-nav-item" data-index="2">
+            <a href="our-projects.html" class="sp-menu-nav-link">Our Projects</a>
+          </li>
+          <li class="sp-menu-nav-item" data-index="3">
+            <a href="domaine-de-bellevue.html" class="sp-menu-nav-link">Domaine de Bellevue</a>
+          </li>
+          <li class="sp-menu-nav-item" data-index="4">
+            <a href="villas-de-vallon.html" class="sp-menu-nav-link">Villas du Vallon</a>
+          </li>
+          <li class="sp-menu-nav-item" data-index="5">
+            <a href="land-acquisition.html" class="sp-menu-nav-link">Land Acquisition</a>
+          </li>
+          <li class="sp-menu-nav-item" data-index="6">
+            <a href="contact-us.html" class="sp-menu-nav-link">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Right Column: Edge-to-Edge Full Screen Height Image (Top to Bottom of Full Screen) -->
+    <div class="sp-menu-images-col" id="sp-menu-images-col">
+      
+      <!-- Slide 0: Home -->
+      <div class="sp-menu-img-item is-active" data-index="0">
+        <img src="assets/images/silverpine-s1.webp" alt="Silverpine Architecture" class="sp-menu-full-img" />
+        <div class="sp-menu-img-overlay"></div>
       </div>
       
-      <!-- Right Column: Interactive Hover Preview (Springs.estate signature) -->
-      <div class="sp-menu-preview-col" id="sp-menu-preview-col">
-        <div class="sp-menu-preview-stage">
-          
-          <!-- Slide 0: Home -->
-          <div class="sp-preview-panel is-active" data-index="0">
-            <div class="sp-preview-img-wrap">
-              <img src="assets/images/silverpine-s1.webp" alt="Silverpine Architecture" class="sp-preview-img" />
-              <div class="sp-preview-overlay"></div>
-              <div class="sp-preview-caption">
-                <span class="sp-preview-badge">Silverpine Switzerland</span>
-                <span class="sp-preview-title">Refined Living &amp; Iconic Swiss Spaces</span>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Slide 1: About Us -->
-          <div class="sp-preview-panel" data-index="1">
-            <div class="sp-preview-img-wrap">
-              <img src="assets/images/magnifics_upscale-precision-p1GO1YLVVBpwkkdBRaOV-WhatsApp-Image-2026-01-15-at-19.52.58-2-1-scaled.png" alt="Stefan Meister Silverpine" class="sp-preview-img" />
-              <div class="sp-preview-overlay"></div>
-              <div class="sp-preview-caption">
-                <span class="sp-preview-badge">Leadership &amp; Philosophy</span>
-                <span class="sp-preview-title">Crafting Timeless Architectural Legacies</span>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Slide 2: Our Projects -->
-          <div class="sp-preview-panel" data-index="2">
-            <div class="sp-preview-img-wrap">
-              <img src="assets/images/domaine-project-view.webp" alt="Swiss Portfolio" class="sp-preview-img" />
-              <div class="sp-preview-overlay"></div>
-              <div class="sp-preview-caption">
-                <span class="sp-preview-badge">Swiss Portfolio</span>
-                <span class="sp-preview-title">Exclusive Residential Developments</span>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Slide 3: Domaine de Bellevue -->
-          <div class="sp-preview-panel" data-index="3">
-            <div class="sp-preview-img-wrap">
-              <img src="assets/images/Domaine-de-Bellevue-Project.webp" alt="Domaine de Bellevue" class="sp-preview-img" />
-              <div class="sp-preview-overlay"></div>
-              <div class="sp-preview-caption">
-                <span class="sp-preview-badge">Genthod / Geneva</span>
-                <span class="sp-preview-title">8 Contemporary Luxury Villas</span>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Slide 4: Villas du Vallon -->
-          <div class="sp-preview-panel" data-index="4">
-            <div class="sp-preview-img-wrap">
-              <img src="assets/images/Villas-de-Vallon-project.webp" alt="Villas du Vallon" class="sp-preview-img" />
-              <div class="sp-preview-overlay"></div>
-              <div class="sp-preview-caption">
-                <span class="sp-preview-badge">Saint-Cergue / Nyon</span>
-                <span class="sp-preview-title">2 Panoramic Mountain &amp; Lake Residences</span>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Slide 5: Land Acquisition -->
-          <div class="sp-preview-panel" data-index="5">
-            <div class="sp-preview-img-wrap">
-              <img src="assets/images/carousel-house-04.jpg" alt="Land Acquisition Switzerland" class="sp-preview-img" />
-              <div class="sp-preview-overlay"></div>
-              <div class="sp-preview-caption">
-                <span class="sp-preview-badge">Swiss Terrains</span>
-                <span class="sp-preview-title">Strategic Site Acquisition &amp; Development</span>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Slide 6: Contact Us -->
-          <div class="sp-preview-panel" data-index="6">
-            <div class="sp-preview-img-wrap">
-              <img src="assets/images/contact-gallery.webp" alt="Silverpine Office" class="sp-preview-img" />
-              <div class="sp-preview-overlay"></div>
-              <div class="sp-preview-caption">
-                <span class="sp-preview-badge">Ennetbürgen</span>
-                <span class="sp-preview-title">Connect with Our Executive Team</span>
-              </div>
-            </div>
-          </div>
-          
-        </div>
+      <!-- Slide 1: About Us -->
+      <div class="sp-menu-img-item" data-index="1">
+        <img src="assets/images/magnifics_upscale-precision-p1GO1YLVVBpwkkdBRaOV-WhatsApp-Image-2026-01-15-at-19.52.58-2-1-scaled.png" alt="Stefan Meister Silverpine" class="sp-menu-full-img" />
+        <div class="sp-menu-img-overlay"></div>
       </div>
+      
+      <!-- Slide 2: Our Projects -->
+      <div class="sp-menu-img-item" data-index="2">
+        <img src="assets/images/domaine-project-view.webp" alt="Swiss Portfolio" class="sp-menu-full-img" />
+        <div class="sp-menu-img-overlay"></div>
+      </div>
+      
+      <!-- Slide 3: Domaine de Bellevue -->
+      <div class="sp-menu-img-item" data-index="3">
+        <img src="assets/images/Domaine-de-Bellevue-Project.webp" alt="Domaine de Bellevue" class="sp-menu-full-img" />
+        <div class="sp-menu-img-overlay"></div>
+      </div>
+      
+      <!-- Slide 4: Villas du Vallon -->
+      <div class="sp-menu-img-item" data-index="4">
+        <img src="assets/images/Villas-de-Vallon-project.webp" alt="Villas du Vallon" class="sp-menu-full-img" />
+        <div class="sp-menu-img-overlay"></div>
+      </div>
+      
+      <!-- Slide 5: Land Acquisition -->
+      <div class="sp-menu-img-item" data-index="5">
+        <img src="assets/images/carousel-house-04.jpg" alt="Land Acquisition Switzerland" class="sp-menu-full-img" />
+        <div class="sp-menu-img-overlay"></div>
+      </div>
+      
+      <!-- Slide 6: Contact Us -->
+      <div class="sp-menu-img-item" data-index="6">
+        <img src="assets/images/contact-gallery.webp" alt="Silverpine Headquarters" class="sp-menu-full-img" />
+        <div class="sp-menu-img-overlay"></div>
+      </div>
+      
     </div>
+
   </div>
 </div>
 """
 
-# Replace et_pb_section_1_tb_header with springs_menu_html
 m_menu = re.search(r'(<div class=\"et_pb_section_1_tb_header et_pb_section.*?)(</header>)', html, re.DOTALL)
 if m_menu:
     html = html[:m_menu.start(1)] + springs_menu_html + html[m_menu.start(2):]
-    print("Off-screen menu replaced with Springs.estate style menu.")
-else:
-    print("ERROR: et_pb_section_1_tb_header not found!")
 
 # -------------------------------------------------------------------------
-# 4. Footer: Original Silverpine Multi-Column Footer
+# 4. Footer: Authentic Original Silverpine Footer
 # -------------------------------------------------------------------------
 original_footer_html = """
 <!-- AUTHENTIC ORIGINAL SILVERPINE WEBSITE FOOTER -->
@@ -393,16 +300,13 @@ original_footer_html = """
 </footer>
 """
 
-# Replace sp-lenval-footer with original_footer_html
 m_foot = re.search(r'(<footer class=\"et-l et-l--footer sp-lenval-footer\".*?</footer>)', html, re.DOTALL)
 if m_foot:
     html = html[:m_foot.start(1)] + original_footer_html + html[m_foot.end(1):]
-    print("Footer replaced with authentic Original Silverpine footer.")
-else:
-    print("ERROR: sp-lenval-footer not found!")
 
 # -------------------------------------------------------------------------
 # 5. Inject CSS & JS for Video Hero, Springs Menu & Original Footer
+#    (NO weird mouse effects, NO parallax lag, 100% full-bleed height image)
 # -------------------------------------------------------------------------
 styles_and_scripts = """
 <style id="sp-v3-custom-styles">
@@ -438,7 +342,6 @@ styles_and_scripts = """
   object-fit: cover !important;
   object-position: center !important;
   transform: scale(1.02) !important;
-  will-change: transform !important;
 }
 
 .sp-hero-video-gradient {
@@ -613,12 +516,11 @@ styles_and_scripts = """
 }
 
 /* ==========================================================================
-   SPRINGS.ESTATE-STYLE OFF-SCREEN MENU (SILVERPINE PALETTE)
+   SPRINGS.ESTATE-STYLE OFF-SCREEN MENU (FULL SCREEN BLEED, NO NUMBERS, CLEAN)
    ========================================================================== */
 body.sp-menu-locked {
   overflow: hidden !important;
 }
-
 
 .sp-offscreen-menu:not(.is-open) {
   display: none !important;
@@ -640,6 +542,7 @@ body.sp-menu-locked {
   transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s !important;
   display: flex !important;
   flex-direction: column !important;
+  overflow: hidden !important;
 }
 
 .sp-offscreen-menu.is-open {
@@ -648,29 +551,23 @@ body.sp-menu-locked {
   visibility: visible !important;
 }
 
-.sp-menu-backdrop {
+/* Floating Top Bar */
+.sp-menu-top-bar {
   position: absolute !important;
-  inset: 0 !important;
-  background: radial-gradient(circle at 80% 20%, rgba(197, 160, 89, 0.05) 0%, transparent 60%) !important;
-  pointer-events: none !important;
-}
-
-.sp-menu-container {
-  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
   width: 100% !important;
-  height: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-  z-index: 2 !important;
-}
-
-.sp-menu-header {
+  z-index: 20 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 24px clamp(24px, 5vw, 60px) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 30px clamp(24px, 4vw, 60px) !important;
   box-sizing: border-box !important;
+  pointer-events: none !important;
+}
+
+.sp-menu-top-bar > * {
+  pointer-events: auto !important;
 }
 
 .sp-menu-close-btn {
@@ -687,12 +584,12 @@ body.sp-menu-locked {
 
 .sp-menu-close-btn:hover {
   color: #c5a059 !important;
-  transform: translateX(4px) !important;
+  transform: translateX(3px) !important;
 }
 
 .sp-menu-close-icon {
-  width: 22px !important;
-  height: 22px !important;
+  width: 20px !important;
+  height: 20px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -712,13 +609,13 @@ body.sp-menu-locked {
 }
 
 .sp-menu-brand-logo {
-  height: 26px !important;
+  height: 24px !important;
   width: auto !important;
   filter: brightness(1.2) !important;
   display: block !important;
 }
 
-.sp-menu-quick-contact {
+.sp-menu-top-contact {
   display: inline-flex !important;
   align-items: center !important;
   gap: 8px !important;
@@ -730,34 +627,45 @@ body.sp-menu-locked {
   letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
   padding: 8px 16px !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: 2px !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
   transition: all 0.3s ease !important;
 }
 
-.sp-menu-quick-contact:hover {
+.sp-menu-top-contact:hover {
   color: #121316 !important;
   background-color: #ffffff !important;
   border-color: #ffffff !important;
 }
 
-.sp-menu-body {
-  flex: 1 !important;
+/* Split View: Left List, Right Edge-to-Edge Full Screen Height Image */
+.sp-menu-split {
+  width: 100% !important;
+  height: 100vh !important;
   display: flex !important;
+  position: relative !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
 }
 
-.sp-menu-nav-col {
+/* Left Column: List */
+.sp-menu-list-col {
   width: 50% !important;
   height: 100% !important;
   display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  padding: clamp(24px, 4vh, 48px) clamp(24px, 5vw, 70px) !important;
-  overflow-y: auto !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding: 80px clamp(24px, 5vw, 80px) 40px !important;
   box-sizing: border-box !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  z-index: 5 !important;
+  background-color: #121316 !important;
+}
+
+.sp-menu-nav {
+  width: 100% !important;
+  max-width: 520px !important;
 }
 
 .sp-menu-nav-list {
@@ -766,136 +674,52 @@ body.sp-menu-locked {
   margin: 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: clamp(12px, 1.8vh, 22px) !important;
+  gap: clamp(14px, 2.2vh, 26px) !important;
+}
+
+/* Springs hover dimming interaction */
+.sp-menu-nav-list:hover .sp-menu-nav-link {
+  opacity: 0.28 !important;
+}
+
+.sp-menu-nav-item:hover .sp-menu-nav-link {
+  opacity: 1 !important;
+  color: #ffffff !important;
+  transform: translateX(10px) !important;
 }
 
 .sp-menu-nav-item {
   position: relative !important;
-  transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1) !important;
 }
 
 .sp-menu-nav-link {
-  display: inline-flex !important;
-  align-items: baseline !important;
-  gap: 16px !important;
-  text-decoration: none !important;
-  color: #8c8983 !important;
-  transition: color 0.3s ease, transform 0.35s cubic-bezier(0.2, 0, 0, 1) !important;
-}
-
-.sp-nav-index {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.15em !important;
-  color: #63615b !important;
-  transition: color 0.3s ease !important;
-}
-
-.sp-nav-title {
+  display: inline-block !important;
   font-family: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif !important;
-  font-size: clamp(26px, 3.2vw, 44px) !important;
+  font-size: clamp(30px, 3.8vw, 52px) !important;
   font-weight: 300 !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: -0.015em !important;
   line-height: 1.15 !important;
-  color: #b0ada7 !important;
-  transition: color 0.3s ease, transform 0.35s cubic-bezier(0.2, 0, 0, 1) !important;
-}
-
-.sp-menu-nav-item:hover .sp-nav-title,
-.sp-menu-nav-item.is-active .sp-nav-title {
-  color: #ffffff !important;
-  transform: translateX(8px) !important;
-}
-
-.sp-menu-nav-item:hover .sp-nav-index,
-.sp-menu-nav-item.is-active .sp-nav-index {
-  color: #c5a059 !important;
-}
-
-.sp-menu-footer-details {
-  display: grid !important;
-  grid-template-columns: 1.5fr 1.5fr 1fr !important;
-  gap: 24px !important;
-  padding-top: 32px !important;
-  margin-top: 24px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-
-.sp-menu-detail-label {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-  font-size: 9px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.22em !important;
-  text-transform: uppercase !important;
-  color: #c5a059 !important;
-  margin-bottom: 8px !important;
-}
-
-.sp-menu-detail-text,
-.sp-menu-detail-text a {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-  color: #8c8983 !important;
+  color: #e5e2dc !important;
   text-decoration: none !important;
-  margin: 0 !important;
-  transition: color 0.25s ease !important;
+  opacity: 1 !important;
+  transition: opacity 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99), color 0.3s ease, transform 0.35s cubic-bezier(0.2, 0, 0, 1) !important;
 }
 
-.sp-menu-detail-text a:hover {
-  color: #ffffff !important;
-}
-
-.sp-menu-lang-row {
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  font-size: 12px !important;
-}
-
-.sp-menu-lang {
-  color: #8c8983 !important;
-  text-decoration: none !important;
-  font-weight: 500 !important;
-  transition: color 0.25s ease !important;
-}
-
-.sp-menu-lang.is-active {
-  color: #ffffff !important;
-  font-weight: 600 !important;
-}
-
-.sp-menu-lang:hover {
-  color: #c5a059 !important;
-}
-
-.sp-menu-lang-divider {
-  color: rgba(255, 255, 255, 0.2) !important;
-}
-
-.sp-menu-preview-col {
+/* Right Column: Full-Bleed Top-to-Bottom Screen Image */
+.sp-menu-images-col {
   width: 50% !important;
-  height: 100% !important;
-  padding: clamp(20px, 3vh, 36px) clamp(24px, 4vw, 50px) !important;
-  box-sizing: border-box !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.sp-menu-preview-stage {
-  position: relative !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-height: 640px !important;
-  border-radius: 4px !important;
+  height: 100vh !important;
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
   overflow: hidden !important;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  z-index: 4 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-.sp-preview-panel {
+.sp-menu-img-item {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -903,86 +727,48 @@ body.sp-menu-locked {
   opacity: 0 !important;
   visibility: hidden !important;
   clip-path: inset(0 0 100% 0) !important;
-  transition: opacity 0.45s cubic-bezier(0.25, 1, 0.5, 1), clip-path 0.55s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.45s !important;
+  transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), clip-path 0.65s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.5s !important;
   overflow: hidden !important;
 }
 
-.sp-preview-panel.is-active {
+.sp-menu-img-item.is-active {
   opacity: 1 !important;
   visibility: visible !important;
   clip-path: inset(0 0 0% 0) !important;
   z-index: 2 !important;
 }
 
-.sp-preview-img-wrap {
-  position: relative !important;
-  width: 100% !important;
-  height: 100% !important;
-  overflow: hidden !important;
-}
-
-.sp-preview-img {
+.sp-menu-full-img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
   object-position: center !important;
-  transform: scale(1.04) !important;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  will-change: transform !important;
+  transform: scale(1.05) !important;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-.sp-preview-panel.is-active .sp-preview-img {
+.sp-menu-img-item.is-active .sp-menu-full-img {
   transform: scale(1.0) !important;
 }
 
-.sp-preview-overlay {
+.sp-menu-img-overlay {
   position: absolute !important;
   inset: 0 !important;
-  background: linear-gradient(0deg, rgba(18, 19, 22, 0.88) 0%, rgba(18, 19, 22, 0.2) 55%, rgba(18, 19, 22, 0.1) 100%) !important;
+  background: linear-gradient(90deg, rgba(18, 19, 22, 0.35) 0%, rgba(18, 19, 22, 0.05) 50%, rgba(18, 19, 22, 0.2) 100%),
+              linear-gradient(180deg, rgba(18, 19, 22, 0.25) 0%, transparent 40%, rgba(18, 19, 22, 0.35) 100%) !important;
   pointer-events: none !important;
 }
 
-.sp-preview-caption {
-  position: absolute !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  padding: 32px 36px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 8px !important;
-  z-index: 3 !important;
-}
-
-.sp-preview-badge {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-  font-size: 10px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.22em !important;
-  text-transform: uppercase !important;
-  color: #c5a059 !important;
-}
-
-.sp-preview-title {
-  font-family: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif !important;
-  font-size: clamp(18px, 1.8vw, 24px) !important;
-  font-weight: 300 !important;
-  color: #ffffff !important;
-  letter-spacing: -0.01em !important;
-  line-height: 1.3 !important;
-}
-
 @media (max-width: 960px) {
-  .sp-menu-preview-col {
+  .sp-menu-images-col {
     display: none !important;
   }
-  .sp-menu-nav-col {
+  .sp-menu-list-col {
     width: 100% !important;
-    border-right: none !important;
+    padding-top: 120px !important;
   }
-  .sp-menu-footer-details {
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
+  .sp-menu-nav-link {
+    font-size: 32px !important;
   }
 }
 
@@ -1159,8 +945,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const closeBtn = document.getElementById('sp-menu-close-btn');
   const toggleBtns = document.querySelectorAll('.sp-menu-toggle, .menu-toggle, .menu-icon, .et_pb_code_0_tb_header');
   const navItems = document.querySelectorAll('.sp-menu-nav-item');
-  const previewPanels = document.querySelectorAll('.sp-preview-panel');
-  const previewStage = document.querySelector('.sp-menu-preview-stage');
+  const imgItems = document.querySelectorAll('.sp-menu-img-item');
 
   if (!menuModal) return;
 
@@ -1191,11 +976,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  const backdrop = menuModal.querySelector('.sp-menu-backdrop');
-  if (backdrop) {
-    backdrop.addEventListener('click', closeMenu);
-  }
-
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && menuModal.classList.contains('is-open')) {
       closeMenu();
@@ -1209,7 +989,7 @@ document.addEventListener('DOMContentLoaded', function () {
       navItems.forEach(function (it) { it.classList.remove('is-active'); });
       this.classList.add('is-active');
 
-      previewPanels.forEach(function (panel) {
+      imgItems.forEach(function (panel) {
         if (panel.getAttribute('data-index') === idx) {
           panel.classList.add('is-active');
         } else {
@@ -1218,26 +998,13 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
-
-  if (previewStage) {
-    window.addEventListener('mousemove', function (e) {
-      if (!menuModal.classList.contains('is-open')) return;
-      const x = (e.clientX / window.innerWidth - 0.5) * 16;
-      const y = (e.clientY / window.innerHeight - 0.5) * 16;
-      const activeImg = menuModal.querySelector('.sp-preview-panel.is-active .sp-preview-img');
-      if (activeImg) {
-        activeImg.style.transform = 'scale(1.04) translate(' + x + 'px, ' + y + 'px)';
-      }
-    });
-  }
 });
 </script>
 """
 
-# Inject before </body>
 html = html.replace('</body>', styles_and_scripts + '\n</body>')
 
 with open('index.html', 'w', encoding='utf-8') as f:
     f.write(html)
 
-print("SUCCESS: index.html built successfully with Hero Video, Springs Off-Screen Menu, and Original Silverpine Footer!")
+print("SUCCESS: index.html rebuilt with full-bleed top-to-bottom image and without mouse effect!")
