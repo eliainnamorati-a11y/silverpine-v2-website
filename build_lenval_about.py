@@ -59,37 +59,35 @@ out = re.sub(
 )
 
 # 3. Replace Head Metadata, Typekit (Ivy Mode), and Stylesheets
-out = re.sub(
-    r'<title>.*?</title>',
-    '<title>About Us — Silverpine Group AG | Swiss Property Atelier</title>',
-    out,
-    flags=re.DOTALL
-)
-out = re.sub(
-    r'<meta content="About — Lenval Properties.*?" property="og:title" />',
-    '<meta content="About Us — Silverpine Group AG | Swiss Property Atelier" property="og:title" />',
-    out
-)
-out = re.sub(
-    r'<meta content="About — Lenval Properties.*?" name="twitter:title" />',
-    '<meta content="About Us — Silverpine Group AG | Swiss Property Atelier" name="twitter:title" />',
-    out
-)
-out = re.sub(
-    r'<meta content="Boutique residential developments in Abu Dhabi.*?" name="description" />',
-    '<meta content="Learn about Silverpine Group AG, a boutique property developer in Central Switzerland crafting generational residential architecture across Lake Geneva and the Swiss Alps." name="description" />',
-    out
-)
-out = re.sub(
-    r'<meta content="Boutique residential developments in Abu Dhabi.*?" property="og:description" />',
-    '<meta content="Learn about Silverpine Group AG, a boutique property developer in Central Switzerland crafting generational residential architecture across Lake Geneva and the Swiss Alps." property="og:description" />',
-    out
-)
-out = re.sub(
-    r'<meta content="Boutique residential developments in Abu Dhabi.*?" name="twitter:description" />',
-    '<meta content="Learn about Silverpine Group AG, a boutique property developer in Central Switzerland crafting generational residential architecture across Lake Geneva and the Swiss Alps." property="og:description" />',
-    out
-)
+head_meta_regex = re.search(r'<title>.*?</title>.*?<meta content="width=device-width, initial-scale=1" name="viewport"/>', out, re.DOTALL)
+new_meta = '''<title>About Us — Silverpine Group AG | Swiss Property Atelier</title>
+<meta name="description" content="Learn about Silverpine Group AG, a boutique property developer in Central Switzerland crafting generational residential architecture across Lake Geneva and the Swiss Alps."/>
+
+<!-- Open Graph / Facebook / WhatsApp / iMessage / LinkedIn -->
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/about.html"/>
+<meta property="og:site_name" content="Silverpine Group AG"/>
+<meta property="og:title" content="About Us — Silverpine Group AG | Swiss Property Atelier"/>
+<meta property="og:description" content="Learn about Silverpine Group AG, a boutique property developer in Central Switzerland crafting generational residential architecture across Lake Geneva and the Swiss Alps."/>
+<meta property="og:image" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/assets/images/silverpine-open-graph.jpg"/>
+<meta property="og:image:secure_url" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/assets/images/silverpine-open-graph.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="About Silverpine Group AG"/>
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:url" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/about.html"/>
+<meta name="twitter:title" content="About Us — Silverpine Group AG | Swiss Property Atelier"/>
+<meta name="twitter:description" content="Learn about Silverpine Group AG, a boutique property developer in Central Switzerland crafting generational residential architecture across Lake Geneva and the Swiss Alps."/>
+<meta name="twitter:image" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/assets/images/silverpine-open-graph.jpg"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>'''
+
+if head_meta_regex:
+    out = out[:head_meta_regex.start()] + new_meta + out[head_meta_regex.end():]
+else:
+    print("WARNING: head_meta_regex did not match in about page!")
 
 # Inline SVG Data URI for mask
 data_svg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M40 40H0V0H40V40ZM20 8C13.3726 8 8 13.3726 8 20C8 26.6274 13.3726 32 20 32C26.6274 32 32 26.6274 32 20C32 13.3726 26.6274 8 20 8Z'/%3E%3C/svg%3E"

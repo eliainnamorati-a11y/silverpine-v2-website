@@ -60,27 +60,35 @@ out = re.sub(
 )
 
 # 3. Replace Head Metadata, Typekit (Ivy Mode), and Stylesheets
-out = re.sub(
-    r'<title>.*?</title>',
-    '<title>Silverpine Group AG — Creators of Refined Living &amp; Iconic Swiss Spaces</title>',
-    out,
-    flags=re.DOTALL
-)
-out = re.sub(
-    r'<meta content="Lenval Properties.*?" name="description" />',
-    '<meta content="Boutique residential developments and discreet land acquisitions across Canton de Vaud, Lake Geneva, and Central Switzerland. Built with intention, designed to endure." name="description" />',
-    out
-)
-out = re.sub(
-    r'<meta content="Lenval Properties.*?" property="og:title" />',
-    '<meta content="Silverpine Group AG — Creators of Refined Living &amp; Iconic Swiss Spaces" property="og:title" />',
-    out
-)
-out = re.sub(
-    r'<meta content="Timeless landmarks.*?" property="og:description" />',
-    '<meta content="Boutique residential developments and discreet land acquisitions across Canton de Vaud, Lake Geneva, and Central Switzerland. Built with intention, designed to endure." property="og:description" />',
-    out
-)
+head_meta_regex = re.search(r'<title>.*?</title>.*?<meta content="width=device-width, initial-scale=1" name="viewport"/>', out, re.DOTALL)
+new_meta = '''<title>Silverpine Group AG — Creators of Refined Living &amp; Iconic Swiss Spaces</title>
+<meta name="description" content="Boutique residential developments and discreet land acquisitions across Canton de Vaud, Lake Geneva, and Central Switzerland. Built with intention, designed to endure."/>
+
+<!-- Open Graph / Facebook / WhatsApp / iMessage / LinkedIn -->
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/"/>
+<meta property="og:site_name" content="Silverpine Group AG"/>
+<meta property="og:title" content="Silverpine Group AG — Creators of Refined Living &amp; Iconic Swiss Spaces"/>
+<meta property="og:description" content="Boutique residential developments and discreet land acquisitions across Canton de Vaud, Lake Geneva, and Central Switzerland. Built with intention, designed to endure."/>
+<meta property="og:image" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/assets/images/silverpine-open-graph.jpg"/>
+<meta property="og:image:secure_url" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/assets/images/silverpine-open-graph.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Silverpine Group AG — Creators of Refined Living &amp; Iconic Swiss Spaces"/>
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:url" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/"/>
+<meta name="twitter:title" content="Silverpine Group AG — Creators of Refined Living &amp; Iconic Swiss Spaces"/>
+<meta name="twitter:description" content="Boutique residential developments and discreet land acquisitions across Canton de Vaud, Lake Geneva, and Central Switzerland. Built with intention, designed to endure."/>
+<meta name="twitter:image" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/assets/images/silverpine-open-graph.jpg"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>'''
+
+if head_meta_regex:
+    out = out[:head_meta_regex.start()] + new_meta + out[head_meta_regex.end():]
+else:
+    print("WARNING: head_meta_regex did not match in home page!")
 
 # Replace Webflow CSS link with local lenval.css, Typekit Ivy Mode, and lenis.css
 out = re.sub(

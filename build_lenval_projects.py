@@ -59,37 +59,35 @@ out = re.sub(
 )
 
 # 3. Replace Head Metadata, Typekit (Ivy Mode), and Stylesheets
-out = re.sub(
-    r'<title>.*?</title>',
-    '<title>Projects — Silverpine Group AG | Creators of Refined Living &amp; Iconic Swiss Spaces</title>',
-    out,
-    flags=re.DOTALL
-)
-out = re.sub(
-    r'<meta content="Projects — Lenval Properties.*?" property="og:title" />',
-    '<meta content="Projects — Silverpine Group AG | Creators of Refined Living &amp; Iconic Swiss Spaces" property="og:title" />',
-    out
-)
-out = re.sub(
-    r'<meta content="Projects — Lenval Properties.*?" name="twitter:title" />',
-    '<meta content="Projects — Silverpine Group AG | Creators of Refined Living &amp; Iconic Swiss Spaces" name="twitter:title" />',
-    out
-)
-out = re.sub(
-    r'<meta content="Boutique residential developments.*?" name="description" />',
-    '<meta content="Explore Silverpine’s portfolio of iconic Swiss residential developments, from private waterfront estates on Lake Geneva to contemporary alpine residences in Central Switzerland." name="description" />',
-    out
-)
-out = re.sub(
-    r'<meta content="Boutique residential developments.*?" property="og:description" />',
-    '<meta content="Explore Silverpine’s portfolio of iconic Swiss residential developments, from private waterfront estates on Lake Geneva to contemporary alpine residences in Central Switzerland." property="og:description" />',
-    out
-)
-out = re.sub(
-    r'<meta content="Boutique residential developments.*?" name="twitter:description" />',
-    '<meta content="Explore Silverpine’s portfolio of iconic Swiss residential developments, from private waterfront estates on Lake Geneva to contemporary alpine residences in Central Switzerland." property="og:description" />',
-    out
-)
+head_meta_regex = re.search(r'<title>.*?</title>.*?<meta content="width=device-width, initial-scale=1" name="viewport"/>', out, re.DOTALL)
+new_meta = '''<title>Projects — Silverpine Group AG | Creators of Refined Living &amp; Iconic Swiss Spaces</title>
+<meta name="description" content="Explore Silverpine’s portfolio of iconic Swiss residential developments, from private waterfront estates on Lake Geneva to contemporary alpine residences in Central Switzerland."/>
+
+<!-- Open Graph / Facebook / WhatsApp / iMessage / LinkedIn -->
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/projects.html"/>
+<meta property="og:site_name" content="Silverpine Group AG"/>
+<meta property="og:title" content="Projects — Silverpine Group AG | Creators of Refined Living &amp; Iconic Swiss Spaces"/>
+<meta property="og:description" content="Explore Silverpine’s portfolio of iconic Swiss residential developments, from private waterfront estates on Lake Geneva to contemporary alpine residences in Central Switzerland."/>
+<meta property="og:image" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/assets/images/silverpine-open-graph.jpg"/>
+<meta property="og:image:secure_url" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/assets/images/silverpine-open-graph.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Silverpine Group AG Architectural Projects"/>
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:url" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/projects.html"/>
+<meta name="twitter:title" content="Projects — Silverpine Group AG | Creators of Refined Living &amp; Iconic Swiss Spaces"/>
+<meta name="twitter:description" content="Explore Silverpine’s portfolio of iconic Swiss residential developments, from private waterfront estates on Lake Geneva to contemporary alpine residences in Central Switzerland."/>
+<meta name="twitter:image" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/assets/images/silverpine-open-graph.jpg"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>'''
+
+if head_meta_regex:
+    out = out[:head_meta_regex.start()] + new_meta + out[head_meta_regex.end():]
+else:
+    print("WARNING: head_meta_regex did not match in projects page!")
 
 # Replace Webflow CSS link with local lenval.css, Typekit Ivy Mode, and lenis.css
 out = re.sub(
