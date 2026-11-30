@@ -46,40 +46,55 @@ html = re.sub(r'<script[^>]*fluid-cursor\.js[^>]*></script>', '', html)
 # 2. Hero Section: Cinematic Video Background
 # -------------------------------------------------------------------------
 hero_video_html = """
-<section class="sp-hero-video-section" id="sp-hero-section">
-  <div class="sp-hero-video-media-wrap">
-    <video autoplay muted loop playsinline poster="assets/images/silverpine-s1.webp" class="sp-hero-video-element" preload="auto">
+<!-- SPRINGS.ESTATE-STYLE LUXURY HERO (EXACT TEXT POSITIONING & VIDEO BACKGROUND) -->
+<section class="sp-springs-hero" id="sp-hero-section">
+  <!-- Looping Background Video -->
+  <div class="sp-springs-hero-media">
+    <video autoplay muted loop playsinline poster="assets/images/silverpine-s1.webp" class="sp-springs-hero-video" preload="auto">
       <source src="assets/images/domaine-de-bellevue-project.mp4" type="video/mp4">
     </video>
-    <div class="sp-hero-video-gradient"></div>
+    <div class="sp-springs-hero-vignette"></div>
   </div>
-  
-  <div class="sp-hero-video-content-wrap">
-    <div class="sp-hero-video-inner">
-      <div class="sp-hero-eyebrow">SWISS LUXURY DEVELOPMENTS</div>
-      <h1 class="sp-hero-title">Building quality.<br />Designing life.</h1>
-      <p class="sp-hero-sub">We are a real estate developer in Switzerland, creating homes defined by quality, design, and a thoughtful approach to modern living.</p>
-      
-      <div class="sp-hero-btn-group">
-        <a href="our-projects.html" class="sp-hero-btn-primary">
+
+  <!-- Springs Caption Stage (100vh) -->
+  <div class="sp-springs-hero-caption">
+    
+    <!-- Middle-Left: Narrative text (Springs text-t1 positioning) -->
+    <div class="sp-springs-hero-narrative">
+      <span class="sp-springs-hero-eyebrow">SWISS ARCHITECTURAL RESIDENCES</span>
+      <p class="sp-springs-hero-desc">
+        We are a real estate developer in Switzerland, creating homes defined by quality, design, and a thoughtful approach to modern living.
+      </p>
+      <div class="sp-springs-hero-links">
+        <a href="our-projects.html" class="sp-springs-hero-btn-pill">
           <span>OUR PROJECTS</span>
-          <svg viewBox="0 0 16 16" fill="none" class="sp-hero-btn-icon" width="14" height="14">
+          <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a href="about-us.html" class="sp-hero-btn-secondary">
+        <a href="about-us.html" class="sp-springs-hero-btn-ghost">
           <span>ABOUT US</span>
         </a>
       </div>
     </div>
-    
-    <!-- Editorial Scroll Prompt -->
-    <a href="#sp-showcase-anchor" class="sp-hero-scroll-prompt" aria-label="Scroll to explore">
-      <span class="sp-hero-scroll-label">EXPLORE</span>
-      <div class="sp-hero-scroll-track">
-        <div class="sp-hero-scroll-thumb"></div>
-      </div>
+
+    <!-- Bottom-Right: Large Editorial Headline (Springs h0 text-right positioning) -->
+    <div class="sp-springs-hero-title-col">
+      <h1 class="sp-springs-hero-heading">
+        Building quality.<br />
+        Designing life.
+      </h1>
+    </div>
+
+    <!-- Bottom-Left: Minimal Arrow Down Button (Springs l-gallery-next positioning) -->
+    <a href="#sp-showcase-anchor" class="sp-springs-hero-scroll-btn" aria-label="Scroll to explore">
+      <span class="sp-springs-scroll-arrow">
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
+          <path d="M7 1v14M1 9l6 6 6-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
     </a>
+
   </div>
 </section>
 <div id="sp-showcase-anchor"></div>
@@ -97,7 +112,7 @@ if m_sec0:
 # -------------------------------------------------------------------------
 springs_menu_html = """
 <!-- SPRINGS.ESTATE-STYLE LUXURY OFF-SCREEN MENU (FULL SCREEN BLEED) -->
-<div id="sp-offscreen-menu" class="sp-offscreen-menu" aria-hidden="true" role="dialog" aria-label="Navigation Menu">
+<div id="sp-offscreen-menu" class="sp-offscreen-menu" style="display: none;" aria-hidden="true" role="dialog" aria-label="Navigation Menu">
   
   <!-- Floating Top Bar -->
   <div class="sp-menu-top-bar">
@@ -311,67 +326,21 @@ if m_foot:
 styles_and_scripts = """
 <style id="sp-v3-custom-styles">
 /* ==========================================================================
-   SILVERPINE CINEMATIC HERO VIDEO BACKGROUND
+   SPRINGS.ESTATE-STYLE HERO LAYOUT (TEXT POSITIONING & VIDEO BACKGROUND)
    ========================================================================== */
-
-/* ==========================================================================
-   SHOWCASE IMAGE: ALIGNED WITH TEXT WIDTH (NOT FULL BLEED)
-   ========================================================================== */
-.sp-showcase-image-row {
-  max-width: 1360px !important;
-  margin: 0 auto 70px !important;
-  padding: 0 48px !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-}
-
-.sp-showcase-image-wrap {
-  width: 100% !important;
-  height: clamp(280px, 30vw, 420px) !important;
-  overflow: hidden !important;
-  border-radius: 3px !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06) !important;
+.sp-springs-hero {
   position: relative !important;
-}
-
-.sp-showcase-image {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center !important;
-  display: block !important;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-.sp-showcase-image-wrap:hover .sp-showcase-image {
-  transform: scale(1.02) !important;
-}
-
-@media (max-width: 768px) {
-  .sp-showcase-image-row {
-    padding: 0 24px !important;
-    margin-bottom: 40px !important;
-  }
-  .sp-showcase-image-wrap {
-    height: 260px !important;
-  }
-}
-
-.sp-hero-video-section {
-  position: relative !important;
-  width: 100% !important;
+  width: 100vw !important;
   height: 100vh !important;
-  min-height: 720px !important;
+  min-height: 700px !important;
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
   background-color: #121316 !important;
-  display: flex !important;
-  align-items: flex-end !important;
   box-sizing: border-box !important;
 }
 
-.sp-hero-video-media-wrap {
+.sp-springs-hero-media {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -380,7 +349,7 @@ styles_and_scripts = """
   overflow: hidden !important;
 }
 
-.sp-hero-video-element {
+.sp-springs-hero-video {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
@@ -388,78 +357,76 @@ styles_and_scripts = """
   transform: scale(1.02) !important;
 }
 
-.sp-hero-video-gradient {
+.sp-springs-hero-vignette {
   position: absolute !important;
   inset: 0 !important;
-  background: linear-gradient(180deg, rgba(18, 19, 22, 0.45) 0%, rgba(18, 19, 22, 0.15) 40%, rgba(18, 19, 22, 0.72) 100%) !important;
+  background:
+    radial-gradient(ellipse at 85% 85%, rgba(18, 19, 22, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse at 15% 50%, rgba(18, 19, 22, 0.5) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(18, 19, 22, 0.45) 0%, rgba(18, 19, 22, 0.1) 40%, rgba(18, 19, 22, 0.72) 100%),
+    linear-gradient(90deg, rgba(18, 19, 22, 0.55) 0%, transparent 55%, rgba(18, 19, 22, 0.45) 100%) !important;
   z-index: 2 !important;
   pointer-events: none !important;
 }
 
-.sp-hero-video-content-wrap {
+/* Caption Stage: Full 100vh viewport */
+.sp-springs-hero-caption {
   position: relative !important;
-  z-index: 3 !important;
   width: 100% !important;
-  max-width: 1440px !important;
-  margin: 0 auto !important;
-  padding: 0 clamp(24px, 5vw, 70px) clamp(40px, 6vh, 80px) !important;
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: flex-end !important;
+  height: 100% !important;
+  z-index: 5 !important;
   box-sizing: border-box !important;
+  pointer-events: none !important;
 }
 
-.sp-hero-video-inner {
-  max-width: 720px !important;
+/* Middle-Left: Springs text-t1 positioning */
+.sp-springs-hero-narrative {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  left: clamp(28px, 6vw, 90px) !important;
+  max-width: clamp(280px, 26vw, 410px) !important;
+  box-sizing: border-box !important;
+  pointer-events: auto !important;
+  z-index: 6 !important;
 }
 
-.sp-hero-eyebrow {
+.sp-springs-hero-eyebrow {
   display: inline-block !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
-  letter-spacing: 0.24em !important;
+  letter-spacing: 0.22em !important;
   text-transform: uppercase !important;
   color: #c5a059 !important;
   margin-bottom: 16px !important;
 }
 
-.sp-hero-title {
-  font-family: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", "Playfair Display", Georgia, serif !important;
-  font-size: clamp(38px, 5.5vw, 74px) !important;
+.sp-springs-hero-desc {
+  font-family: "TT Commons Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-size: clamp(15px, 1.3vw, 18px) !important;
   font-weight: 300 !important;
-  line-height: 1.1 !important;
+  line-height: 1.55 !important;
   letter-spacing: -0.015em !important;
-  color: #ffffff !important;
-  margin: 0 0 22px 0 !important;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35) !important;
+  color: #f7f6f4 !important;
+  margin: 0 0 28px 0 !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5) !important;
 }
 
-.sp-hero-sub {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-  font-size: clamp(15px, 1.35vw, 18px) !important;
-  font-weight: 300 !important;
-  line-height: 1.65 !important;
-  color: rgba(247, 246, 244, 0.9) !important;
-  max-width: 580px !important;
-  margin: 0 0 32px 0 !important;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4) !important;
-}
-
-.sp-hero-btn-group {
+.sp-springs-hero-links {
   display: flex !important;
   align-items: center !important;
-  gap: 16px !important;
+  gap: 14px !important;
   flex-wrap: wrap !important;
 }
 
-.sp-hero-btn-primary {
+.sp-springs-hero-btn-pill {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 12px !important;
+  gap: 10px !important;
   background-color: #ffffff !important;
-  color: #17181c !important;
-  padding: 14px 28px !important;
+  color: #121316 !important;
+  padding: 13px 26px !important;
   border-radius: 2px !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
   font-size: 11px !important;
@@ -467,26 +434,26 @@ styles_and_scripts = """
   letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
   text-decoration: none !important;
-  transition: all 0.3s cubic-bezier(0.2, 0, 0, 1) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25) !important;
 }
 
-.sp-hero-btn-primary:hover {
+.sp-springs-hero-btn-pill:hover {
   background-color: #c5a059 !important;
   color: #ffffff !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 10px 25px rgba(197, 160, 89, 0.35) !important;
+  box-shadow: 0 8px 22px rgba(197, 160, 89, 0.35) !important;
 }
 
-.sp-hero-btn-secondary {
+.sp-springs-hero-btn-ghost {
   display: inline-flex !important;
   align-items: center !important;
-  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(18, 19, 22, 0.3) !important;
   color: #ffffff !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
-  padding: 14px 26px !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  padding: 13px 24px !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: 2px !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
   font-size: 11px !important;
@@ -497,80 +464,155 @@ styles_and_scripts = """
   transition: all 0.3s ease !important;
 }
 
-.sp-hero-btn-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.2) !important;
-  border-color: rgba(255, 255, 255, 0.6) !important;
+.sp-springs-hero-btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  border-color: #ffffff !important;
   transform: translateY(-2px) !important;
 }
 
-.sp-hero-scroll-prompt {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  gap: 12px !important;
-  text-decoration: none !important;
-  color: rgba(255, 255, 255, 0.65) !important;
-  transition: color 0.3s ease !important;
-}
-
-.sp-hero-scroll-prompt:hover {
-  color: #ffffff !important;
-}
-
-.sp-hero-scroll-label {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-  font-size: 10px !important;
-  letter-spacing: 0.24em !important;
-  text-transform: uppercase !important;
-  writing-mode: vertical-lr !important;
-}
-
-.sp-hero-scroll-track {
-  width: 1px !important;
-  height: 48px !important;
-  background-color: rgba(255, 255, 255, 0.25) !important;
-  position: relative !important;
-  overflow: hidden !important;
-}
-
-.sp-hero-scroll-thumb {
+/* Bottom-Right: Springs h0 text-right positioning */
+.sp-springs-hero-title-col {
   position: absolute !important;
-  top: 0 !important;
+  bottom: clamp(36px, 6vh, 76px) !important;
+  right: clamp(28px, 6vw, 90px) !important;
+  text-align: right !important;
+  max-width: clamp(520px, 62vw, 920px) !important;
+  pointer-events: auto !important;
+  z-index: 6 !important;
+}
+
+.sp-springs-hero-heading {
+  font-family: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", "Playfair Display", Georgia, serif !important;
+  font-size: clamp(48px, 6.8vw, 104px) !important;
+  font-weight: 300 !important;
+  line-height: 0.92 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-transform: none !important;
+  text-shadow: 0 4px 36px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Bottom-Left: Springs l-gallery-next positioning */
+.sp-springs-hero-scroll-btn {
+  position: absolute !important;
+  bottom: clamp(36px, 6vh, 76px) !important;
+  left: clamp(28px, 6vw, 90px) !important;
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #f7f6f4 !important;
+  text-decoration: none !important;
+  pointer-events: auto !important;
+  z-index: 6 !important;
+  background: rgba(18, 19, 22, 0.25) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  transition: all 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
+}
+
+.sp-springs-hero-scroll-btn:hover {
+  border-color: #c5a059 !important;
+  color: #c5a059 !important;
+  background: rgba(18, 19, 22, 0.5) !important;
+  transform: translateY(4px) !important;
+}
+
+.sp-springs-scroll-arrow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 14px !important;
+  height: 16px !important;
+}
+
+/* Mobile Responsiveness (< 960px) */
+@media (max-width: 960px) {
+  .sp-springs-hero {
+    height: auto !important;
+    min-height: 100vh !important;
+  }
+  .sp-springs-hero-caption {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    padding: 140px 24px 40px !important;
+    min-height: 100vh !important;
+  }
+  .sp-springs-hero-narrative {
+    position: static !important;
+    transform: none !important;
+    max-width: 100% !important;
+    margin-bottom: 32px !important;
+  }
+  .sp-springs-hero-title-col {
+    position: static !important;
+    text-align: left !important;
+    max-width: 100% !important;
+    margin-bottom: 36px !important;
+  }
+  .sp-springs-hero-heading {
+    font-size: clamp(38px, 10vw, 56px) !important;
+    line-height: 1.0 !important;
+    text-align: left !important;
+  }
+  .sp-springs-hero-scroll-btn {
+    position: static !important;
+  }
+}
+
+
+/* Biskoui Cookie Consent: Centered Bottom Bar so it never covers bottom-right headline */
+#biskoui-mount {
+  z-index: 99999 !important;
+}
+
+#biskoui-mount .biskoui-cookie-banner-wrapper {
+  right: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: 24px !important;
+  max-width: 440px !important;
+  width: calc(100vw - 48px) !important;
+}
+
+#biskoui-mount .biskoui-cookie-banner {
+  right: auto !important;
   left: 0 !important;
   width: 100% !important;
-  height: 50% !important;
-  background-color: #c5a059 !important;
-  animation: spHeroScrollPulse 2s cubic-bezier(0.65, 0, 0.35, 1) infinite !important;
+  border-radius: 4px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4) !important;
 }
 
-@keyframes spHeroScrollPulse {
-  0% { transform: translateY(-100%); }
-  50% { transform: translateY(100%); }
-  100% { transform: translateY(200%); }
-}
-
-@media (max-width: 768px) {
-  .sp-hero-scroll-prompt {
-    display: none !important;
-  }
-  .sp-hero-video-section {
-    min-height: 100vh !important;
-    padding-top: 100px !important;
-  }
+body.sp-menu-locked #biskoui-mount {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
 
 /* ==========================================================================
-   SPRINGS.ESTATE-STYLE OFF-SCREEN MENU (FULL SCREEN BLEED, NO NUMBERS, CLEAN)
+   SPRINGS.ESTATE-STYLE OFF-SCREEN MENU (EXACT ANIMATIONS & TIMING)
    ========================================================================== */
 body.sp-menu-locked {
   overflow: hidden !important;
 }
 
-.sp-offscreen-menu:not(.is-open) {
-  display: none !important;
-  visibility: hidden !important;
+/* Hide any cookie banner or third-party floating widget while menu is open */
+body.sp-menu-locked .cmplz-cookiebanner,
+body.sp-menu-locked #cookie-law-info-bar,
+body.sp-menu-locked #wt-cli-cookie-banner,
+body.sp-menu-locked [id*="cookie"],
+body.sp-menu-locked [class*="cookie"] {
   opacity: 0 !important;
+  visibility: hidden !important;
   pointer-events: none !important;
+  display: none !important;
 }
 
 .sp-offscreen-menu {
@@ -578,21 +620,32 @@ body.sp-menu-locked {
   inset: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
-  z-index: 9999999 !important;
+  z-index: 1000000000 !important;
   background-color: #121316 !important;
   opacity: 0 !important;
-  pointer-events: none !important;
   visibility: hidden !important;
-  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
   display: flex !important;
   flex-direction: column !important;
-  overflow: hidden !important;
+  transition: opacity 0.65s cubic-bezier(0.25, 0.74, 0.22, 0.99), visibility 0.65s !important;
 }
 
 .sp-offscreen-menu.is-open {
   opacity: 1 !important;
-  pointer-events: auto !important;
   visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.sp-offscreen-menu:not(.is-open) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.sp-offscreen-menu:not(.is-open) * {
+  visibility: hidden !important;
+  opacity: 0 !important;
 }
 
 /* Floating Top Bar */
@@ -608,6 +661,15 @@ body.sp-menu-locked {
   padding: 30px clamp(24px, 4vw, 60px) !important;
   box-sizing: border-box !important;
   pointer-events: none !important;
+  opacity: 0 !important;
+  transform: translateY(-10px) !important;
+  transition: opacity 0.6s cubic-bezier(0.25, 0.74, 0.22, 0.99) 0.2s,
+              transform 0.6s cubic-bezier(0.25, 0.74, 0.22, 0.99) 0.2s !important;
+}
+
+.sp-offscreen-menu.is-open .sp-menu-top-bar {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
 }
 
 .sp-menu-top-bar > * {
@@ -684,7 +746,7 @@ body.sp-menu-locked {
   border-color: #ffffff !important;
 }
 
-/* Split View: Left List, Right Edge-to-Edge Full Screen Height Image */
+/* Split View: Left List, Right Edge-to-Edge Full Screen Image */
 .sp-menu-split {
   width: 100% !important;
   height: 100vh !important;
@@ -694,7 +756,7 @@ body.sp-menu-locked {
   box-sizing: border-box !important;
 }
 
-/* Left Column: List */
+/* Left Column: List with Curtain & Stagger Reveal */
 .sp-menu-list-col {
   width: 50% !important;
   height: 100% !important;
@@ -705,6 +767,18 @@ body.sp-menu-locked {
   box-sizing: border-box !important;
   z-index: 5 !important;
   background-color: #121316 !important;
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%) !important;
+  transform: translateX(-4%) !important;
+  opacity: 0 !important;
+  transition: clip-path 0.85s cubic-bezier(0.25, 0.74, 0.22, 0.99),
+              transform 0.85s cubic-bezier(0.25, 0.74, 0.22, 0.99),
+              opacity 0.85s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
+}
+
+.sp-offscreen-menu.is-open .sp-menu-list-col {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%) !important;
+  transform: translateX(0) !important;
+  opacity: 1 !important;
 }
 
 .sp-menu-nav {
@@ -721,7 +795,31 @@ body.sp-menu-locked {
   gap: 12px !important;
 }
 
-/* Springs hover dimming interaction (matching springs.estate exact feel) */
+/* Staggered entrance of links */
+.sp-menu-nav-item {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: translateY(22px) !important;
+  opacity: 0 !important;
+  transition: transform 0.75s cubic-bezier(0.25, 0.74, 0.22, 0.99),
+              opacity 0.75s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
+}
+
+.sp-offscreen-menu.is-open .sp-menu-nav-item {
+  transform: translateY(0) !important;
+  opacity: 1 !important;
+}
+
+.sp-offscreen-menu.is-open .sp-menu-nav-item:nth-child(1) { transition-delay: 0.10s !important; }
+.sp-offscreen-menu.is-open .sp-menu-nav-item:nth-child(2) { transition-delay: 0.16s !important; }
+.sp-offscreen-menu.is-open .sp-menu-nav-item:nth-child(3) { transition-delay: 0.22s !important; }
+.sp-offscreen-menu.is-open .sp-menu-nav-item:nth-child(4) { transition-delay: 0.28s !important; }
+.sp-offscreen-menu.is-open .sp-menu-nav-item:nth-child(5) { transition-delay: 0.34s !important; }
+.sp-offscreen-menu.is-open .sp-menu-nav-item:nth-child(6) { transition-delay: 0.40s !important; }
+.sp-offscreen-menu.is-open .sp-menu-nav-item:nth-child(7) { transition-delay: 0.46s !important; }
+
+/* Springs hover dimming interaction */
 .sp-menu-nav-list:hover .sp-menu-nav-link {
   opacity: 0.22 !important;
 }
@@ -730,12 +828,6 @@ body.sp-menu-locked {
   opacity: 1 !important;
   color: #ffffff !important;
   transform: translateX(8px) !important;
-}
-
-.sp-menu-nav-item {
-  position: relative !important;
-  margin: 0 !important;
-  padding: 0 !important;
 }
 
 .sp-menu-nav-link {
@@ -749,7 +841,9 @@ body.sp-menu-locked {
   text-decoration: none !important;
   padding: 4px 0 !important;
   opacity: 1 !important;
-  transition: opacity 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99), color 0.25s ease, transform 0.3s cubic-bezier(0.2, 0, 0, 1) !important;
+  transition: opacity 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99),
+              color 0.25s ease,
+              transform 0.3s cubic-bezier(0.2, 0, 0, 1) !important;
 }
 
 /* Right Column: Full-Bleed Top-to-Bottom Screen Image */
@@ -764,25 +858,27 @@ body.sp-menu-locked {
   z-index: 4 !important;
   margin: 0 !important;
   padding: 0 !important;
+  opacity: 0 !important;
+  transform: translateX(4%) !important;
+  transition: opacity 0.85s cubic-bezier(0.25, 0.74, 0.22, 0.99) 0.15s,
+              transform 0.85s cubic-bezier(0.25, 0.74, 0.22, 0.99) 0.15s !important;
 }
 
+.sp-offscreen-menu.is-open .sp-menu-images-col {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+
+/* Individual Image Panels (Springs imageClipIn mechanics) */
 .sp-menu-img-item {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  clip-path: inset(0 0 100% 0) !important;
-  transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), clip-path 0.65s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.5s !important;
   overflow: hidden !important;
-}
-
-.sp-menu-img-item.is-active {
-  opacity: 1 !important;
-  visibility: visible !important;
-  clip-path: inset(0 0 0% 0) !important;
-  z-index: 2 !important;
+  visibility: hidden !important;
+  z-index: 1 !important;
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%) !important;
 }
 
 .sp-menu-full-img {
@@ -790,12 +886,28 @@ body.sp-menu-locked {
   height: 100% !important;
   object-fit: cover !important;
   object-position: center !important;
-  transform: scale(1.05) !important;
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform: scale(1.13) !important;
+  will-change: transform, clip-path !important;
+}
+
+/* Active panel during and after imageClipIn */
+.sp-menu-img-item.is-active {
+  visibility: visible !important;
+  z-index: 3 !important;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%) !important;
+  transition: clip-path 0.75s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
 }
 
 .sp-menu-img-item.is-active .sp-menu-full-img {
   transform: scale(1.0) !important;
+  transition: transform 0.75s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
+}
+
+/* Previous panel remains underneath smoothly until covered */
+.sp-menu-img-item.was-active {
+  visibility: visible !important;
+  z-index: 2 !important;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%) !important;
 }
 
 .sp-menu-img-overlay {
@@ -815,7 +927,7 @@ body.sp-menu-locked {
     padding-top: 120px !important;
   }
   .sp-menu-nav-link {
-    font-size: 32px !important;
+    font-size: 26px !important;
   }
 }
 
@@ -997,15 +1109,24 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!menuModal) return;
 
   function openMenu() {
-    menuModal.classList.add('is-open');
-    menuModal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('sp-menu-locked');
+    menuModal.style.display = 'flex';
+    void menuModal.offsetHeight; // Force reflow
+    requestAnimationFrame(function () {
+      menuModal.classList.add('is-open');
+      menuModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('sp-menu-locked');
+    });
   }
 
   function closeMenu() {
     menuModal.classList.remove('is-open');
     menuModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('sp-menu-locked');
+    setTimeout(function () {
+      if (!menuModal.classList.contains('is-open')) {
+        menuModal.style.display = 'none';
+      }
+    }, 700);
   }
 
   toggleBtns.forEach(function (btn) {
@@ -1029,20 +1150,46 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  // Springs.estate Exact Hover Image Animation (imageClipIn: bottom-up reveal + scale 1.13 to 1.0)
+  let currentIndex = 0;
   navItems.forEach(function (item) {
     item.addEventListener('mouseenter', function () {
-      const idx = this.getAttribute('data-index');
-      
+      const newIdx = parseInt(this.getAttribute('data-index'), 10);
+      if (newIdx === currentIndex) return;
+
       navItems.forEach(function (it) { it.classList.remove('is-active'); });
       this.classList.add('is-active');
 
-      imgItems.forEach(function (panel) {
-        if (panel.getAttribute('data-index') === idx) {
-          panel.classList.add('is-active');
-        } else {
-          panel.classList.remove('is-active');
+      const prevPanel = imgItems[currentIndex];
+      const nextPanel = imgItems[newIdx];
+
+      imgItems.forEach(function(p) { p.classList.remove('was-active'); });
+      if (prevPanel) {
+        prevPanel.classList.remove('is-active');
+        prevPanel.classList.add('was-active');
+      }
+
+      if (nextPanel) {
+        nextPanel.style.transition = 'none';
+        nextPanel.style.clipPath = 'polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)';
+        const img = nextPanel.querySelector('.sp-menu-full-img');
+        if (img) {
+          img.style.transition = 'none';
+          img.style.transform = 'scale(1.13)';
         }
-      });
+
+        void nextPanel.offsetHeight; // Force reflow
+
+        nextPanel.style.transition = '';
+        nextPanel.style.clipPath = '';
+        if (img) {
+          img.style.transition = '';
+          img.style.transform = '';
+        }
+        nextPanel.classList.add('is-active');
+      }
+
+      currentIndex = newIdx;
     });
   });
 });
