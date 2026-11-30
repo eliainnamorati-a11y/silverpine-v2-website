@@ -1,0 +1,39 @@
+/* Elegant, subtle static vertical lines matching Andermatt Tova */
+.tova-grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 5%;
+    width: 90%;
+    height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.tova-grid-line {
+    width: 1px;
+    height: 100%;
+    background-color: rgba(187, 175, 162, 0.25); /* Andermatt signature border color, very subtle */
+}
+
+/* Tova Scroll Reveal Styles - Premium & Understated */
+.tova-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.tova-in-view {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Subtle image scale down reveal */
+.et_pb_image .tova-reveal {
+    transform: scale(1.03) translateY(10px);
+}
+.et_pb_image .tova-in-view {
+    transform: scale(1) translateY(0) !important;
+}
