@@ -1501,18 +1501,12 @@ body.menu-open .sp-lang-switcher {
     </div>
   </div>
 
-  <!-- Interactive Scroll-Driven Fullscreen Reveal Track -->
-  <div class="sp-expand-track" id="spExpandTrack">
-    <div class="sp-expand-sticky" id="spExpandSticky">
-      <div class="sp-expand-frame" id="spExpandFrame">
-        <img src="assets/images/villon-g2.webp" class="sp-expand-img" id="spExpandImg" alt="Shaping exceptional living across Switzerland" />
-        <div class="sp-expand-overlay" id="spExpandOverlay" style="display: none !important;"></div>
-      </div>
-      
-      <div class="sp-expand-text-layer" id="spExpandTextLayer" style="display: none !important;">
-        <div class="sp-expand-text-inner" id="spExpandTextInner"></div>
-      </div>
+    <!-- Editorial Architecture Showcase Image (Smaller, Matching Exact Text Width) -->
+  <div class="sp-showcase-image-row">
+    <div class="sp-showcase-image-wrap">
+      <img src="assets/images/villon-g2.webp" alt="Shaping exceptional living across Switzerland" class="sp-showcase-image" loading="lazy" />
     </div>
+  </div>
   </div>
 </div><!-- ============================================================
      TOVA-STYLE EDITORIAL SECTION (TOTAL CLARITY & PHILOSOPHY)
@@ -2188,6 +2182,50 @@ var diviElementMultiViewData = [{"action":"setAttrs","moduleId":"divi/image-4","
 /* ==========================================================================
    SILVERPINE CINEMATIC HERO VIDEO BACKGROUND
    ========================================================================== */
+
+/* ==========================================================================
+   SHOWCASE IMAGE: ALIGNED WITH TEXT WIDTH (NOT FULL BLEED)
+   ========================================================================== */
+.sp-showcase-image-row {
+  max-width: 1360px !important;
+  margin: 0 auto 70px !important;
+  padding: 0 48px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+.sp-showcase-image-wrap {
+  width: 100% !important;
+  height: clamp(280px, 30vw, 420px) !important;
+  overflow: hidden !important;
+  border-radius: 3px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06) !important;
+  position: relative !important;
+}
+
+.sp-showcase-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.sp-showcase-image-wrap:hover .sp-showcase-image {
+  transform: scale(1.02) !important;
+}
+
+@media (max-width: 768px) {
+  .sp-showcase-image-row {
+    padding: 0 24px !important;
+    margin-bottom: 40px !important;
+  }
+  .sp-showcase-image-wrap {
+    height: 260px !important;
+  }
+}
+
 .sp-hero-video-section {
   position: relative !important;
   width: 100% !important;
@@ -2532,7 +2570,7 @@ body.sp-menu-locked {
   display: flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  padding: 80px clamp(24px, 5vw, 80px) 40px !important;
+  padding: 100px clamp(32px, 6vw, 100px) 40px !important;
   box-sizing: border-box !important;
   z-index: 5 !important;
   background-color: #121316 !important;
@@ -2549,35 +2587,38 @@ body.sp-menu-locked {
   margin: 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: clamp(14px, 2.2vh, 26px) !important;
+  gap: 12px !important;
 }
 
-/* Springs hover dimming interaction */
+/* Springs hover dimming interaction (matching springs.estate exact feel) */
 .sp-menu-nav-list:hover .sp-menu-nav-link {
-  opacity: 0.28 !important;
+  opacity: 0.22 !important;
 }
 
 .sp-menu-nav-item:hover .sp-menu-nav-link {
   opacity: 1 !important;
   color: #ffffff !important;
-  transform: translateX(10px) !important;
+  transform: translateX(8px) !important;
 }
 
 .sp-menu-nav-item {
   position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .sp-menu-nav-link {
   display: inline-block !important;
   font-family: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif !important;
-  font-size: clamp(30px, 3.8vw, 52px) !important;
+  font-size: clamp(22px, 2.2vw, 30px) !important;
   font-weight: 300 !important;
-  letter-spacing: -0.015em !important;
-  line-height: 1.15 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.12 !important;
   color: #e5e2dc !important;
   text-decoration: none !important;
+  padding: 4px 0 !important;
   opacity: 1 !important;
-  transition: opacity 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99), color 0.3s ease, transform 0.35s cubic-bezier(0.2, 0, 0, 1) !important;
+  transition: opacity 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99), color 0.25s ease, transform 0.3s cubic-bezier(0.2, 0, 0, 1) !important;
 }
 
 /* Right Column: Full-Bleed Top-to-Bottom Screen Image */
