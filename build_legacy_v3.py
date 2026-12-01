@@ -155,15 +155,9 @@ springs_menu_html = """
             <a href="our-projects.html" class="sp-menu-nav-link">Our Projects</a>
           </li>
           <li class="sp-menu-nav-item" data-index="3">
-            <a href="domaine-de-bellevue.html" class="sp-menu-nav-link">Domaine de Bellevue</a>
-          </li>
-          <li class="sp-menu-nav-item" data-index="4">
-            <a href="villas-de-vallon.html" class="sp-menu-nav-link">Villas du Vallon</a>
-          </li>
-          <li class="sp-menu-nav-item" data-index="5">
             <a href="land-acquisition.html" class="sp-menu-nav-link">Land Acquisition</a>
           </li>
-          <li class="sp-menu-nav-item" data-index="6">
+          <li class="sp-menu-nav-item" data-index="4">
             <a href="contact-us.html" class="sp-menu-nav-link">Contact Us</a>
           </li>
         </ul>
@@ -191,26 +185,14 @@ springs_menu_html = """
         <div class="sp-menu-img-overlay"></div>
       </div>
       
-      <!-- Slide 3: Domaine de Bellevue -->
+      <!-- Slide 3: Land Acquisition -->
       <div class="sp-menu-img-item" data-index="3">
-        <img src="assets/images/Domaine-de-Bellevue-Project.webp" alt="Domaine de Bellevue" class="sp-menu-full-img" />
-        <div class="sp-menu-img-overlay"></div>
-      </div>
-      
-      <!-- Slide 4: Villas du Vallon -->
-      <div class="sp-menu-img-item" data-index="4">
-        <img src="assets/images/Villas-de-Vallon-project.webp" alt="Villas du Vallon" class="sp-menu-full-img" />
-        <div class="sp-menu-img-overlay"></div>
-      </div>
-      
-      <!-- Slide 5: Land Acquisition -->
-      <div class="sp-menu-img-item" data-index="5">
         <img src="assets/images/carousel-house-04.jpg" alt="Land Acquisition Switzerland" class="sp-menu-full-img" />
         <div class="sp-menu-img-overlay"></div>
       </div>
       
-      <!-- Slide 6: Contact Us -->
-      <div class="sp-menu-img-item" data-index="6">
+      <!-- Slide 4: Contact Us -->
+      <div class="sp-menu-img-item" data-index="4">
         <img src="assets/images/contact-gallery.webp" alt="Silverpine Headquarters" class="sp-menu-full-img" />
         <div class="sp-menu-img-overlay"></div>
       </div>
@@ -1746,13 +1728,15 @@ if m_tova_top:
     html = html[:m_tova_top.start()] + html[m_tova_top.end():]
 html = html.replace('<section class="sp-tova-editorial-section"', dream_cta_html + '\n<section class="sp-tova-editorial-section"', 1)
 
-html = html.replace('<span class="arr">→</span>', '<span class="arr">&#8599;</span>')
-html = html.replace('<span class="arr">&rarr;</span>', '<span class="arr">&#8599;</span>')
+html = html.replace('<span class="arr">&#8599;</span>', '<span class="arr">&#8599;</span>')
+html = html.replace('<span class="arr">&#8599;</span>', '<span class="arr">&#8599;</span>')
 
 # Remove Partners section (et_pb_section_6 empty spacer + et_pb_row_13 Partners logos/text)
 html = re.sub(r'<div class="et_pb_section_6 et_pb_section.*?</div></div></div>(?=<div class="et_pb_section_7)', '', html, flags=re.DOTALL)
 html = re.sub(r'<div class="et_pb_row_13 et_pb_row.*?(?=<div class="et_pb_row_14)', '', html, flags=re.DOTALL)
 
+html = html.replace('<span class="arr">→</span>', '<span class="arr">&#8599;</span>')
+html = html.replace('<span class="arr">&rarr;</span>', '<span class="arr">&#8599;</span>')
 with open('index.html', 'w', encoding='utf-8') as f:
     f.write(html)
 

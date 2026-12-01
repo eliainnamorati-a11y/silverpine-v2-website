@@ -949,10 +949,19 @@ about_html = f"""<!DOCTYPE html>
       border-bottom: 1px solid var(--sp-hairline);
     }}
 
-    .sp-team-head-span2 {{
-      grid-column: 1 / 3;
+    .sp-team-head-cell {{
       border-left: 1px solid var(--sp-hairline);
       padding: clamp(64px, 8vh, 96px) clamp(20px, 2.8vw, 38px) clamp(36px, 4.5vh, 52px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }}
+
+    .sp-team-intro-copy {{
+      font-size: 13.5px;
+      line-height: 1.78;
+      color: var(--sp-muted);
+      margin: 0;
     }}
 
     .sp-team-heading {{
@@ -1434,9 +1443,12 @@ about_html = f"""<!DOCTYPE html>
         <div class="sp-four-line-frame sp-reveal">
 
           <div class="sp-team-head-grid">
-            <div class="sp-team-head-span2">
+            <div class="sp-team-head-cell">
               <span class="sp-eyebrow">Our Team</span>
-              <h2 class="sp-team-heading">Family Leadership</h2>
+              <h2 class="sp-team-heading">Family<br />Leadership</h2>
+            </div>
+            <div class="sp-team-head-cell sp-team-head-mid">
+              <p class="sp-team-intro-copy">Every Silverpine development carries our family name and personal commitment from initial site acquisition through final key handover.</p>
             </div>
             <div class="sp-team-quote-cell">
               <p class="sp-team-quote-text">&ldquo;What unites us is simple: we care about what we build, and who we build it for.&rdquo;</p>
