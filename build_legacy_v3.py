@@ -63,7 +63,7 @@ hero_video_html = """
     <!-- Middle-Left: Narrative text (Springs text-t1 positioning, clean without eyebrow) -->
     <div class="sp-springs-hero-narrative">
       <p class="sp-springs-hero-desc">
-        We are a real estate developer in Switzerland, creating homes defined by quality, design, and a thoughtful approach to modern living.
+        Shaping exceptional living<br />experiences across Switzerland.
       </p>
       <div class="sp-springs-hero-links">
         <a href="our-projects.html" class="sp-proj-btn sp-proj-btn--light">
@@ -553,22 +553,83 @@ styles_and_scripts = """
 
 
 /* ==========================================================================
-   SHOWCASE IMAGE UNDER "SHAPING EXCEPTIONAL LIVING"
+   HOME SCROLL WORD-BY-WORD REVEAL STATEMENT (EXACT ABOUT-US EFFECT)
+   Pure white background (#ffffff), centered Ivy Mode text illuminating word-by-word on scroll
+   ========================================================================== */
+.sp-home-scroll-quote {
+  position: relative !important;
+  height: 185vh !important;
+  background-color: #ffffff !important;
+  color: #2d2d2d !important;
+  border-bottom: 1px solid #e6e6e6 !important;
+}
+
+.sp-home-scroll-sticky {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100vh !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: clamp(84px, 10vh, 130px) clamp(24px, 5vw, 56px) !important;
+  background-color: #ffffff !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.sp-home-scroll-inner {
+  max-width: 960px !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+
+.sp-home-scroll-text {
+  font-family: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif !important;
+  font-size: clamp(26px, 3.1vw, 46px) !important;
+  font-weight: 300 !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.015em !important;
+  color: #2d2d2d !important;
+  margin: 0 !important;
+}
+
+.sp-home-scroll-word {
+  display: inline !important;
+  color: rgba(45, 45, 45, 0.14);
+  will-change: color;
+}
+
+@media (max-width: 900px) {
+  .sp-home-scroll-quote {
+    height: auto !important;
+  }
+  .sp-home-scroll-sticky {
+    position: relative !important;
+    height: auto !important;
+    padding: 96px 24px !important;
+  }
+}
+
+/* ==========================================================================
+   SHOWCASE IMAGE UNDER HOME SCROLL STATEMENT
    Exact same size & proportions as original silverpine.ch:
    80% viewport width (1152px at 1440px), 16:9 natural ratio (1152x648)
    ========================================================================== */
+.sp-scroll-showcase-section {
+  padding-top: clamp(56px, 7vh, 88px) !important;
+  padding-bottom: clamp(48px, 6vh, 72px) !important;
+  background-color: #f8f8f8 !important;
+}
+
 .sp-scroll-showcase-section .sp-intro-row {
-  width: 80% !important;
-  max-width: 1152px !important;
-  margin: 0 auto clamp(32px, 4vw, 64px) !important;
-  padding: 0 !important;
-  box-sizing: border-box !important;
+  display: none !important;
 }
 
 .sp-showcase-image-row {
   width: 80% !important;
   max-width: 1152px !important;
-  margin: 0 auto 70px !important;
+  margin: 0 auto !important;
   padding: 0 !important;
   box-sizing: border-box !important;
 }
@@ -1818,6 +1879,75 @@ html = re.sub(r'<div class="et_pb_row_13 et_pb_row.*?(?=<div class="et_pb_row_14
 
 # Remove Home project feature bullet lists for both Domaine de Bellevue and Villas du Vallon
 html = re.sub(r'<ul class="sp-feature-list">.*?</ul>', '', html, flags=re.DOTALL)
+
+# Inject pure-white word-by-word scroll reveal statement directly beneath Home Hero
+home_scroll_quote_html = """
+<!-- HOME WORD-BY-WORD SCROLL REVEAL STATEMENT (MATCHING ABOUT US EFFECT) -->
+<section class="sp-home-scroll-quote" id="spHomeScrollStatement">
+  <div class="sp-home-scroll-sticky">
+    <div class="sp-home-scroll-inner">
+      <p class="sp-home-scroll-text" id="spHomeScrollQuoteText">
+        Our family-owned company, based in Nidwalden, brings a personal approach to real estate development, guided by innovation, precision, and an understanding of lifestyle.
+      </p>
+    </div>
+  </div>
+</section>
+"""
+html = html.replace('<div id="sp-showcase-anchor"></div>', '<div id="sp-showcase-anchor"></div>\n' + home_scroll_quote_html, 1)
+
+home_scroll_quote_js = """
+<script id="sp-home-scroll-quote-js">
+document.addEventListener('DOMContentLoaded', function () {
+  var sec = document.getElementById('spHomeScrollStatement');
+  var el = document.getElementById('spHomeScrollQuoteText');
+  if (!sec || !el) return;
+
+  var words = el.textContent.trim().split(/\\s+/);
+  el.innerHTML = words.map(function (w) {
+    return '<span class="sp-home-scroll-word">' + w + '</span>';
+  }).join(' ');
+  var spans = el.querySelectorAll('.sp-home-scroll-word');
+  var total = spans.length;
+
+  function updateHomeQuote() {
+    var rect = sec.getBoundingClientRect();
+    var vh = window.innerHeight || 900;
+    var progress = 0;
+
+    if (window.innerWidth <= 900) {
+      var startY = vh * 0.88;
+      var endY = vh * 0.22;
+      progress = (startY - rect.top) / (startY - endY);
+    } else {
+      var startY = vh * 0.55;
+      var scrollable = Math.max(1, rect.height - vh);
+      var endY = -scrollable * 0.88;
+      progress = (startY - rect.top) / (startY - endY);
+    }
+
+    progress = Math.min(1, Math.max(0, progress));
+    var cursor = progress * (total + 2);
+
+    spans.forEach(function (span, idx) {
+      var local = Math.min(1, Math.max(0, (cursor - idx) / 1.8));
+      var alpha = (0.14 + local * 0.86).toFixed(3);
+      span.style.color = 'rgba(45, 45, 45, ' + alpha + ')';
+    });
+  }
+
+  window.addEventListener('scroll', updateHomeQuote, { passive: true });
+  window.addEventListener('resize', updateHomeQuote, { passive: true });
+  updateHomeQuote();
+});
+</script>
+"""
+html = html.replace('</body>', home_scroll_quote_js + '\n</body>')
+
+# Switch Total Clarity narrative paragraph to the requested personal, transparent, efficient copy
+html = html.replace(
+    'From initial architectural vision and land acquisition to precision craftsmanship and handover, we manage every facet of development with meticulous attention to detail and unwavering Swiss standards.',
+    'We believe building your dream home should be as rewarding as living in it. Our process is personal, transparent, and efficient.'
+)
 
 # Unify legacy warm beige backgrounds to authentic silverpine.ch light grey (#f8f8f8) & cool neutral hairlines
 for _old, _new in [

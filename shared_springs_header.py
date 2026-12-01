@@ -180,10 +180,12 @@ SPRINGS_HEADER_CSS = """
   justify-content: center !important;
   color: inherit !important;
   opacity: 0 !important;
+  visibility: hidden !important;
   transform: translate(-50%, -50%) scale(0.72) !important;
   pointer-events: none !important;
-  transition: opacity 0.65s cubic-bezier(0.25, 0.74, 0.22, 0.99) 0.12s,
-              transform 0.75s cubic-bezier(0.25, 0.74, 0.22, 0.99) 0.08s,
+  transition: opacity 0.55s cubic-bezier(0.25, 0.74, 0.22, 0.99) 0.14s,
+              transform 0.7s cubic-bezier(0.25, 0.74, 0.22, 0.99) 0.08s,
+              visibility 0s linear 0.6s,
               color 0.4s ease !important;
 }
 
@@ -195,8 +197,13 @@ SPRINGS_HEADER_CSS = """
 
 .sp-springs-header.is-collapsed .sp-hdr-logo-icon {
   opacity: 1 !important;
+  visibility: visible !important;
   transform: translate(-50%, -50%) scale(1) !important;
   pointer-events: auto !important;
+  transition: opacity 0.55s cubic-bezier(0.25, 0.74, 0.22, 0.99) 0.14s,
+              transform 0.7s cubic-bezier(0.25, 0.74, 0.22, 0.99) 0.08s,
+              visibility 0s linear 0s,
+              color 0.4s ease !important;
 }
 
 /* Right: Languages Switcher */
