@@ -295,23 +295,23 @@ header.et-l--header .et_pb_menu__logo > img {
     width: 100vw !important;
     height: 100vh !important;
     z-index: 999999999 !important;
-    background: radial-gradient(circle at center, #ffffff 0%, #f4f4f4 100%) !important;
+    background: radial-gradient(circle at center, #ffffff 0%, #f8f8f8 100%) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1), transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
     pointer-events: all;
   }
-  
+
   #silverpine-custom-preloader.sp-dismiss {
     opacity: 0 !important;
     transform: translateY(-8px) scale(1.01) !important;
     pointer-events: none !important;
     visibility: hidden !important;
   }
-  
+
   .sp-wrapper {
     position: relative;
     display: flex;
@@ -321,132 +321,97 @@ header.et-l--header .et_pb_menu__logo > img {
     width: 360px;
     max-width: 86vw;
   }
-  
+
   .sp-svg-frame {
     width: 100%;
     height: auto;
     overflow: visible;
     filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.04));
   }
-  
-  /* Tree group centering & sliding */
+
   #sp-trees-group {
     transform: translateX(140.86px);
-    animation: spSlideEmblem 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+    animation: spSlideEmblem 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards;
   }
-  
+
   @keyframes spSlideEmblem {
-    0% {
-      transform: translateX(140.86px);
-    }
-    100% {
-      transform: translateX(0px);
-    }
+    0% { transform: translateX(140.86px); }
+    100% { transform: translateX(0px); }
   }
-  
-  /* Tree individual animations */
+
   .sp-tree {
     opacity: 0;
-    fill: #1f2220;
+    fill: #2d2d2d;
     transform-origin: center;
-    animation-duration: 0.22s;
+    animation-duration: 0.36s;
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
     animation-fill-mode: forwards;
   }
-  
-  .tree-top {
-    animation-name: spTreeIn;
-    animation-delay: 0.02s;
-  }
-  .tree-left {
-    animation-name: spTreeIn;
-    animation-delay: 0.05s;
-  }
-  .tree-right {
-    animation-name: spTreeIn;
-    animation-delay: 0.08s;
-  }
-  .tree-bottom {
-    animation-name: spTreeIn;
-    animation-delay: 0.11s;
-  }
-  
+
+  .tree-top    { animation-name: spTreeIn; animation-delay: 0.06s; }
+  .tree-left   { animation-name: spTreeIn; animation-delay: 0.12s; }
+  .tree-right  { animation-name: spTreeIn; animation-delay: 0.18s; }
+  .tree-bottom { animation-name: spTreeIn; animation-delay: 0.24s; }
+
   @keyframes spTreeIn {
-    0% {
-      opacity: 0;
-      transform: translateY(4px) scale(0.9);
-      filter: blur(1.5px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
-    }
+    0%   { opacity: 0; transform: translateY(4px) scale(0.9); filter: blur(1.5px); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
   }
-  
-  /* Individual letter animations for bespoke typography feel */
+
   .sp-letter {
     opacity: 0;
-    fill: #1f2220;
+    fill: #2d2d2d;
     transform-origin: center;
-    animation: spLetterIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: spLetterIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
-  
-  .let-s  { animation-delay: 0.18s; }
-  .let-i1 { animation-delay: 0.20s; }
-  .let-l  { animation-delay: 0.22s; }
-  .let-v  { animation-delay: 0.24s; }
-  .let-e1 { animation-delay: 0.26s; }
-  .let-r  { animation-delay: 0.28s; }
-  .let-p  { animation-delay: 0.30s; }
-  .let-i2 { animation-delay: 0.32s; }
-  .let-n  { animation-delay: 0.34s; }
-  .let-e2 { animation-delay: 0.36s; }
-  
+
+  .let-s  { animation-delay: 0.38s; }
+  .let-i1 { animation-delay: 0.42s; }
+  .let-l  { animation-delay: 0.46s; }
+  .let-v  { animation-delay: 0.50s; }
+  .let-e1 { animation-delay: 0.54s; }
+  .let-r  { animation-delay: 0.58s; }
+  .let-p  { animation-delay: 0.62s; }
+  .let-i2 { animation-delay: 0.66s; }
+  .let-n  { animation-delay: 0.70s; }
+  .let-e2 { animation-delay: 0.74s; }
+
   @keyframes spLetterIn {
-    0% {
-      opacity: 0;
-      transform: translateX(-8px);
-      filter: blur(1.5px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateX(0);
-      filter: blur(0);
-    }
+    0%   { opacity: 0; transform: translateX(-8px); filter: blur(1.5px); }
+    100% { opacity: 1; transform: translateX(0); filter: blur(0); }
   }
 </style>
 
 <script id="silverpine-custom-preloader-js">
 (function() {
   var startTime = Date.now();
-  var minDuration = 650; // Ultra-snappy luxury reveal
-  
+  var minDuration = 1150;
+
   function dismissPreloader() {
     var preloader = document.getElementById('silverpine-custom-preloader');
-    if (!preloader) return;
-    
+    if (!preloader || preloader.dataset.dismissed) return;
+    preloader.dataset.dismissed = '1';
+
     var elapsed = Date.now() - startTime;
     var remaining = Math.max(0, minDuration - elapsed);
-    
+
     setTimeout(function() {
       preloader.classList.add('sp-dismiss');
       setTimeout(function() {
         if (preloader.parentNode) {
           preloader.parentNode.removeChild(preloader);
         }
-      }, 400);
+      }, 650);
     }, remaining);
   }
-  
+
   if (document.readyState === 'complete') {
     dismissPreloader();
   } else {
     window.addEventListener('load', dismissPreloader);
   }
-  
-  // Safety fallback
-  setTimeout(dismissPreloader, 1800);
+
+  setTimeout(dismissPreloader, 2600);
 })();
 </script>
 
@@ -496,7 +461,7 @@ body,
   padding-top: 5rem !important;
   padding-bottom: 0 !important;
   overflow: visible !important;
-  background-color: #f4f4f4 !important;
+  background-color: #f8f8f8 !important;
   width: 100% !important;
 }
 
@@ -648,7 +613,7 @@ body,
    ============================================================ */
 .sp-projects-showcase-section {
   position: relative !important;
-  background-color: #f4f4f4 !important;
+  background-color: #f8f8f8 !important;
   padding: 90px 0 140px !important;
   width: 100% !important;
   overflow: visible !important;
@@ -714,7 +679,7 @@ body,
   bottom: 0;
   left: 50%;
   width: 1px;
-  background-color: #e2e2e2;
+  background-color: #e6e6e6;
   pointer-events: none;
   z-index: 5;
 }
@@ -837,7 +802,7 @@ body,
   gap: 16px;
   padding: 8px 0 10px 0;
   border: none;
-  border-bottom: 1px solid #e2e2e2;
+  border-bottom: 1px solid #e6e6e6;
   border-radius: 0;
   background: transparent;
   font-family: inherit;
@@ -2350,15 +2315,18 @@ var diviElementMultiViewData = [{"action":"setAttrs","moduleId":"divi/image-4","
   align-items: center !important;
   justify-content: center !important;
   height: 34px !important;
-  min-width: 215px !important;
+  min-width: 229px !important;
   text-decoration: none !important;
   color: inherit !important;
   transition: height 0.8s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
 }
 
 .sp-hdr-logo-full {
-  height: 30px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
   width: auto !important;
+  max-width: none !important;
   display: block !important;
   filter: brightness(0) !important;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%) !important;
@@ -2469,7 +2437,9 @@ var diviElementMultiViewData = [{"action":"setAttrs","moduleId":"divi/image-4","
     height: 30px !important;
   }
   .sp-hdr-logo-full {
-    height: 22px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
   }
   .sp-hdr-logo-icon {
     width: 28px !important;
@@ -2758,7 +2728,7 @@ var diviElementMultiViewData = [{"action":"setAttrs","moduleId":"divi/image-4","
   border-radius: 0 !important;
   box-shadow: none !important;
   position: relative !important;
-  background-color: #ebebeb !important;
+  background-color: #f0f0f0 !important;
 }
 
 .sp-showcase-image {
@@ -3198,7 +3168,7 @@ input[type="submit"].wpcf7-form-control:hover {
 .sp-projects-showcase-section {
   padding-top: 90px !important;
   padding-bottom: 0 !important;
-  border-bottom: 1px solid #e2e2e2 !important;
+  border-bottom: 1px solid #e6e6e6 !important;
   overflow-x: clip !important;
 }
 
@@ -3216,7 +3186,7 @@ input[type="submit"].wpcf7-form-control:hover {
   width: 100vw !important;
   transform: translateX(-50%) !important;
   height: 1px !important;
-  background-color: #e2e2e2 !important;
+  background-color: #e6e6e6 !important;
   pointer-events: none !important;
 }
 
@@ -3238,7 +3208,7 @@ input[type="submit"].wpcf7-form-control:hover {
   width: 100vw !important;
   transform: translateX(-50%) !important;
   height: 1px !important;
-  background-color: #e2e2e2 !important;
+  background-color: #e6e6e6 !important;
   pointer-events: none !important;
 }
 
@@ -3251,7 +3221,7 @@ input[type="submit"].wpcf7-form-control:hover {
   top: 0 !important;
   bottom: 0 !important;
   height: 100% !important;
-  background-color: #e2e2e2 !important;
+  background-color: #e6e6e6 !important;
 }
 
 @media (max-width: 980px) {
@@ -3379,7 +3349,7 @@ body.sp-menu-locked [class*="cookie"] {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 30px clamp(24px, 4vw, 60px) !important;
+  padding: 26px clamp(24px, 4vw, 56px) !important;
   box-sizing: border-box !important;
   pointer-events: none !important;
   opacity: 0 !important;
@@ -3436,15 +3406,23 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-menu-brand-logo {
-  height: 36px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
   width: auto !important;
-  filter: brightness(1.2) !important;
+  max-width: none !important;
+  filter: brightness(1.18) !important;
   display: block !important;
 }
 
 @media (max-width: 768px) {
+  .sp-menu-top-bar {
+    padding: 18px 20px !important;
+  }
   .sp-menu-brand-logo {
-    height: 26px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
   }
 }
 

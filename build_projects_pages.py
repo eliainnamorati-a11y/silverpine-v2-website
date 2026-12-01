@@ -30,13 +30,13 @@ BASE_SYSTEM_CSS = f"""
 
     :root {{
       --sp-white: #ffffff;
-      --sp-ivory: #f4f4f4;
-      --sp-offwhite: #f4f4f4;
+      --sp-ivory: #f8f8f8;
+      --sp-offwhite: #f8f8f8;
       --sp-charcoal: #2d2d2d;
       --sp-ink: #2d2d2d;
       --sp-muted: #5a5a5a;
       --sp-subtle: #80837f;
-      --sp-hairline: #e2e2e2;
+      --sp-hairline: #e6e6e6;
       --font-display: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif;
       --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }}
@@ -718,7 +718,7 @@ our_projects_css = """
       width: 100%;
       aspect-ratio: 16 / 11;
       overflow: hidden;
-      background-color: #ebebeb;
+      background-color: #f0f0f0;
     }
 
     .sp-project-img-box img {
@@ -847,7 +847,7 @@ our_projects_css = """
       transition: background-color 0.35s ease;
     }
     .sp-reflect-card:last-child { border-right: 1px solid var(--sp-hairline); }
-    .sp-reflect-card:hover { background-color: rgba(244, 244, 244, 0.85); }
+    .sp-reflect-card:hover { background-color: rgba(248, 248, 248, 0.9); }
 
     .sp-reflect-name {
       font-family: var(--font-display);
@@ -985,7 +985,7 @@ our_projects_html = f"""<!DOCTYPE html>
     <!-- ==================================================================
          UNIFIED STATUS-SORTED PORTFOLIO LIST (IN PROGRESS -> COMING SOON -> COMPLETED)
          ================================================================== -->
-    <section class="sp-status-group" style="background-color: #f4f4f4;">
+    <section class="sp-status-group" style="background-color: #f8f8f8;">
       <div class="sp-status-group-frame">
         <div class="sp-status-group-inner">
 
@@ -1458,7 +1458,7 @@ project_detail_css = """
     .sp-gal-item {
       position: relative;
       overflow: hidden;
-      background-color: #ebebeb;
+      background-color: #f0f0f0;
       cursor: pointer;
     }
 
@@ -1517,7 +1517,7 @@ project_detail_css = """
       width: 100%;
       aspect-ratio: 4 / 4.8;
       overflow: hidden;
-      background-color: #e2e2e2;
+      background-color: #e6e6e6;
       margin-bottom: 6px;
     }
     .sp-hl-img img {
@@ -1569,7 +1569,7 @@ project_detail_css = """
     .sp-location-map-wrap {
       min-height: 460px;
       position: relative;
-      background-color: #ebebeb;
+      background-color: #f0f0f0;
     }
 
     .sp-location-map-wrap iframe {

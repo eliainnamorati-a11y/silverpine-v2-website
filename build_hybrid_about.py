@@ -62,12 +62,12 @@ about_html = f"""<!DOCTYPE html>
     :root {{
       --sp-stone-hero: #d8d8d8;
       --sp-white: #ffffff;
-      --sp-ivory-paper: #f4f4f4;
+      --sp-ivory-paper: #f8f8f8;
       --sp-charcoal: #2d2d2d;
       --sp-ink: #2d2d2d;
       --sp-muted: #555555;
       --sp-subtle: #80837f;
-      --sp-hairline: #e2e2e2;
+      --sp-hairline: #e6e6e6;
       --font-display: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif;
       --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }}
@@ -612,7 +612,7 @@ about_html = f"""<!DOCTYPE html>
       bottom: 0;
       left: 50%;
       width: 1px;
-      background-color: #e2e2e2;
+      background-color: #e6e6e6;
     }}
 
     .sp-wwd-progress-bar {{
@@ -664,7 +664,7 @@ about_html = f"""<!DOCTYPE html>
       width: 100%;
       aspect-ratio: 3 / 3.55;
       overflow: hidden;
-      background-color: #f4f4f4;
+      background-color: #f8f8f8;
       margin-bottom: 24px;
     }}
 
@@ -762,13 +762,13 @@ about_html = f"""<!DOCTYPE html>
 
     .sp-wwd-tab {{
       padding: clamp(22px, 3vh, 34px) clamp(24px, 3.8vw, 56px);
-      border-top: 1px solid #e2e2e2;
+      border-top: 1px solid #e6e6e6;
       cursor: pointer;
       transition: background-color 0.35s ease;
     }}
 
     .sp-wwd-tab:last-child {{
-      border-bottom: 1px solid #e2e2e2;
+      border-bottom: 1px solid #e6e6e6;
     }}
 
     .sp-wwd-tab-kicker {{
@@ -810,7 +810,7 @@ about_html = f"""<!DOCTYPE html>
 
     /* ========================================================================
        SECTION 4: IMAGE 3 EXACT FORMAT & SKETCH DRAW-IN LOAD EFFECT ("OUR HISTORY")
-       - Warm ivory paper (#f4f4f4) + dappled leaf shadows top-right
+       - Warm ivory paper (#f8f8f8) + dappled leaf shadows top-right
        - Real hand-drawn ink villa sketch video (assets/sketch/sketch-drawing.mp4)
          with mix-blend-mode: multiply drawing itself on scroll into view!
        - Full-width horizontal hairline + subtle top diagonal hairline
@@ -868,7 +868,7 @@ about_html = f"""<!DOCTYPE html>
       display: block;
     }}
 
-    /* Architectural ink sketch (generously framed in left 49% — zero text overlap & seamless multiply blend on #f4f4f4!) */
+    /* Architectural ink sketch (generously framed in left 49% — zero text overlap & seamless multiply blend on #f8f8f8!) */
     .sp-bespoke-sketch-wrap {{
       position: absolute;
       left: 0.5%;
@@ -1048,7 +1048,7 @@ about_html = f"""<!DOCTYPE html>
     }}
 
     .sp-team-col:hover {{
-      background-color: rgba(244, 244, 244, 0.85);
+      background-color: rgba(248, 248, 248, 0.9);
     }}
 
     .sp-team-photo-link {{

@@ -29,13 +29,13 @@
 
     :root {
       --sp-white: #ffffff;
-      --sp-ivory: #f4f4f4;
-      --sp-offwhite: #f4f4f4;
+      --sp-ivory: #f8f8f8;
+      --sp-offwhite: #f8f8f8;
       --sp-charcoal: #2d2d2d;
       --sp-ink: #2d2d2d;
       --sp-muted: #5a5a5a;
       --sp-subtle: #80837f;
-      --sp-hairline: #e2e2e2;
+      --sp-hairline: #e6e6e6;
       --font-display: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif;
       --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
@@ -623,15 +623,18 @@
   align-items: center !important;
   justify-content: center !important;
   height: 34px !important;
-  min-width: 215px !important;
+  min-width: 229px !important;
   text-decoration: none !important;
   color: inherit !important;
   transition: height 0.8s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
 }
 
 .sp-hdr-logo-full {
-  height: 30px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
   width: auto !important;
+  max-width: none !important;
   display: block !important;
   filter: brightness(0) !important;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%) !important;
@@ -742,7 +745,9 @@
     height: 30px !important;
   }
   .sp-hdr-logo-full {
-    height: 22px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
   }
   .sp-hdr-logo-icon {
     width: 28px !important;
@@ -818,7 +823,7 @@ body.sp-menu-locked [class*="cookie"] {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 30px clamp(24px, 4vw, 60px) !important;
+  padding: 26px clamp(24px, 4vw, 56px) !important;
   box-sizing: border-box !important;
   pointer-events: none !important;
   opacity: 0 !important;
@@ -875,15 +880,23 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-menu-brand-logo {
-  height: 36px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
   width: auto !important;
-  filter: brightness(1.2) !important;
+  max-width: none !important;
+  filter: brightness(1.18) !important;
   display: block !important;
 }
 
 @media (max-width: 768px) {
+  .sp-menu-top-bar {
+    padding: 18px 20px !important;
+  }
   .sp-menu-brand-logo {
-    height: 26px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
   }
 }
 
@@ -1430,7 +1443,7 @@ body.sp-menu-locked [class*="cookie"] {
       width: 100%;
       aspect-ratio: 16 / 11;
       overflow: hidden;
-      background-color: #ebebeb;
+      background-color: #f0f0f0;
     }
 
     .sp-project-img-box img {
@@ -1559,7 +1572,7 @@ body.sp-menu-locked [class*="cookie"] {
       transition: background-color 0.35s ease;
     }
     .sp-reflect-card:last-child { border-right: 1px solid var(--sp-hairline); }
-    .sp-reflect-card:hover { background-color: rgba(244, 244, 244, 0.85); }
+    .sp-reflect-card:hover { background-color: rgba(248, 248, 248, 0.9); }
 
     .sp-reflect-name {
       font-family: var(--font-display);
@@ -1815,7 +1828,7 @@ body.sp-menu-locked [class*="cookie"] {
     <!-- ==================================================================
          UNIFIED STATUS-SORTED PORTFOLIO LIST (IN PROGRESS -> COMING SOON -> COMPLETED)
          ================================================================== -->
-    <section class="sp-status-group" style="background-color: #f4f4f4;">
+    <section class="sp-status-group" style="background-color: #f8f8f8;">
       <div class="sp-status-group-frame">
         <div class="sp-status-group-inner">
 

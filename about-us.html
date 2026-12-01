@@ -44,12 +44,12 @@
     :root {
       --sp-stone-hero: #d8d8d8;
       --sp-white: #ffffff;
-      --sp-ivory-paper: #f4f4f4;
+      --sp-ivory-paper: #f8f8f8;
       --sp-charcoal: #2d2d2d;
       --sp-ink: #2d2d2d;
       --sp-muted: #555555;
       --sp-subtle: #80837f;
-      --sp-hairline: #e2e2e2;
+      --sp-hairline: #e6e6e6;
       --font-display: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif;
       --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
@@ -594,7 +594,7 @@
       bottom: 0;
       left: 50%;
       width: 1px;
-      background-color: #e2e2e2;
+      background-color: #e6e6e6;
     }
 
     .sp-wwd-progress-bar {
@@ -646,7 +646,7 @@
       width: 100%;
       aspect-ratio: 3 / 3.55;
       overflow: hidden;
-      background-color: #f4f4f4;
+      background-color: #f8f8f8;
       margin-bottom: 24px;
     }
 
@@ -744,13 +744,13 @@
 
     .sp-wwd-tab {
       padding: clamp(22px, 3vh, 34px) clamp(24px, 3.8vw, 56px);
-      border-top: 1px solid #e2e2e2;
+      border-top: 1px solid #e6e6e6;
       cursor: pointer;
       transition: background-color 0.35s ease;
     }
 
     .sp-wwd-tab:last-child {
-      border-bottom: 1px solid #e2e2e2;
+      border-bottom: 1px solid #e6e6e6;
     }
 
     .sp-wwd-tab-kicker {
@@ -792,7 +792,7 @@
 
     /* ========================================================================
        SECTION 4: IMAGE 3 EXACT FORMAT & SKETCH DRAW-IN LOAD EFFECT ("OUR HISTORY")
-       - Warm ivory paper (#f4f4f4) + dappled leaf shadows top-right
+       - Warm ivory paper (#f8f8f8) + dappled leaf shadows top-right
        - Real hand-drawn ink villa sketch video (assets/sketch/sketch-drawing.mp4)
          with mix-blend-mode: multiply drawing itself on scroll into view!
        - Full-width horizontal hairline + subtle top diagonal hairline
@@ -850,7 +850,7 @@
       display: block;
     }
 
-    /* Architectural ink sketch (generously framed in left 49% — zero text overlap & seamless multiply blend on #f4f4f4!) */
+    /* Architectural ink sketch (generously framed in left 49% — zero text overlap & seamless multiply blend on #f8f8f8!) */
     .sp-bespoke-sketch-wrap {
       position: absolute;
       left: 0.5%;
@@ -1030,7 +1030,7 @@
     }
 
     .sp-team-col:hover {
-      background-color: rgba(244, 244, 244, 0.85);
+      background-color: rgba(248, 248, 248, 0.9);
     }
 
     .sp-team-photo-link {
@@ -1337,15 +1337,18 @@
   align-items: center !important;
   justify-content: center !important;
   height: 34px !important;
-  min-width: 215px !important;
+  min-width: 229px !important;
   text-decoration: none !important;
   color: inherit !important;
   transition: height 0.8s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
 }
 
 .sp-hdr-logo-full {
-  height: 30px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
   width: auto !important;
+  max-width: none !important;
   display: block !important;
   filter: brightness(0) !important;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%) !important;
@@ -1456,7 +1459,9 @@
     height: 30px !important;
   }
   .sp-hdr-logo-full {
-    height: 22px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
   }
   .sp-hdr-logo-icon {
     width: 28px !important;
@@ -1532,7 +1537,7 @@ body.sp-menu-locked [class*="cookie"] {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 30px clamp(24px, 4vw, 60px) !important;
+  padding: 26px clamp(24px, 4vw, 56px) !important;
   box-sizing: border-box !important;
   pointer-events: none !important;
   opacity: 0 !important;
@@ -1589,15 +1594,23 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-menu-brand-logo {
-  height: 36px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
   width: auto !important;
-  filter: brightness(1.2) !important;
+  max-width: none !important;
+  filter: brightness(1.18) !important;
   display: block !important;
 }
 
 @media (max-width: 768px) {
+  .sp-menu-top-bar {
+    padding: 18px 20px !important;
+  }
   .sp-menu-brand-logo {
-    height: 26px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
   }
 }
 

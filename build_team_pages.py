@@ -114,12 +114,12 @@ PROFILE_CSS = f"""
 
     :root {{
       --sp-white: #ffffff;
-      --sp-grey: #f4f4f4;
+      --sp-grey: #f8f8f8;
       --sp-charcoal: #2d2d2d;
       --sp-ink: #2d2d2d;
       --sp-muted: #555555;
       --sp-subtle: #80837f;
-      --sp-hairline: #e2e2e2;
+      --sp-hairline: #e6e6e6;
       --font-display: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif;
       --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }}
@@ -351,7 +351,7 @@ PROFILE_CSS = f"""
       margin: 14px 0 36px 0;
     }}
 
-    /* Editorial Quote Band (Zero italics, zero orange marks, crisp light grey #f4f4f4) */
+    /* Editorial Quote Band (Zero italics, zero orange marks, crisp light grey #f8f8f8) */
     .sp-profile-quote {{
       background-color: var(--sp-grey);
       border-left: 2px solid var(--sp-ink);
@@ -437,7 +437,7 @@ PROFILE_CSS = f"""
       flex-wrap: wrap;
     }}
 
-    /* Other Team Members Band — Continuous Vertical Hairline Grid on #f4f4f4 */
+    /* Other Team Members Band — Continuous Vertical Hairline Grid on #f8f8f8 */
     .sp-other-team {{
       background-color: var(--sp-grey);
       border-bottom: 1px solid var(--sp-hairline);

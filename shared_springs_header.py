@@ -134,15 +134,18 @@ SPRINGS_HEADER_CSS = """
   align-items: center !important;
   justify-content: center !important;
   height: 34px !important;
-  min-width: 215px !important;
+  min-width: 229px !important;
   text-decoration: none !important;
   color: inherit !important;
   transition: height 0.8s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
 }
 
 .sp-hdr-logo-full {
-  height: 30px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
   width: auto !important;
+  max-width: none !important;
   display: block !important;
   filter: brightness(0) !important;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%) !important;
@@ -253,7 +256,9 @@ SPRINGS_HEADER_CSS = """
     height: 30px !important;
   }
   .sp-hdr-logo-full {
-    height: 22px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
   }
   .sp-hdr-logo-icon {
     width: 28px !important;

@@ -581,7 +581,7 @@ styles_and_scripts = """
   border-radius: 0 !important;
   box-shadow: none !important;
   position: relative !important;
-  background-color: #ebebeb !important;
+  background-color: #f0f0f0 !important;
 }
 
 .sp-showcase-image {
@@ -1021,7 +1021,7 @@ input[type="submit"].wpcf7-form-control:hover {
 .sp-projects-showcase-section {
   padding-top: 90px !important;
   padding-bottom: 0 !important;
-  border-bottom: 1px solid #e2e2e2 !important;
+  border-bottom: 1px solid #e6e6e6 !important;
   overflow-x: clip !important;
 }
 
@@ -1039,7 +1039,7 @@ input[type="submit"].wpcf7-form-control:hover {
   width: 100vw !important;
   transform: translateX(-50%) !important;
   height: 1px !important;
-  background-color: #e2e2e2 !important;
+  background-color: #e6e6e6 !important;
   pointer-events: none !important;
 }
 
@@ -1061,7 +1061,7 @@ input[type="submit"].wpcf7-form-control:hover {
   width: 100vw !important;
   transform: translateX(-50%) !important;
   height: 1px !important;
-  background-color: #e2e2e2 !important;
+  background-color: #e6e6e6 !important;
   pointer-events: none !important;
 }
 
@@ -1074,7 +1074,7 @@ input[type="submit"].wpcf7-form-control:hover {
   top: 0 !important;
   bottom: 0 !important;
   height: 100% !important;
-  background-color: #e2e2e2 !important;
+  background-color: #e6e6e6 !important;
 }
 
 @media (max-width: 980px) {
@@ -1202,7 +1202,7 @@ body.sp-menu-locked [class*="cookie"] {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 30px clamp(24px, 4vw, 60px) !important;
+  padding: 26px clamp(24px, 4vw, 56px) !important;
   box-sizing: border-box !important;
   pointer-events: none !important;
   opacity: 0 !important;
@@ -1259,15 +1259,23 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-menu-brand-logo {
-  height: 36px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
   width: auto !important;
-  filter: brightness(1.2) !important;
+  max-width: none !important;
+  filter: brightness(1.18) !important;
   display: block !important;
 }
 
 @media (max-width: 768px) {
+  .sp-menu-top-bar {
+    padding: 18px 20px !important;
+  }
   .sp-menu-brand-logo {
-    height: 26px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
   }
 }
 
@@ -1811,18 +1819,155 @@ html = re.sub(r'<div class="et_pb_row_13 et_pb_row.*?(?=<div class="et_pb_row_14
 # Remove Home project feature bullet lists for both Domaine de Bellevue and Villas du Vallon
 html = re.sub(r'<ul class="sp-feature-list">.*?</ul>', '', html, flags=re.DOTALL)
 
-# Unify legacy warm beige backgrounds to authentic silverpine.ch light grey (#f4f4f4) & cool neutral hairlines
+# Unify legacy warm beige backgrounds to authentic silverpine.ch light grey (#f8f8f8) & cool neutral hairlines
 for _old, _new in [
-    ("#f7f6f2", "#f4f4f4"), ("#faf8f5", "#f4f4f4"), ("#f6f4ee", "#f4f4f4"),
-    ("#f9f4ee", "#f4f4f4"), ("#f5f4f0", "#f4f4f4"), ("#f7f5f0", "#f4f4f4"),
-    ("#dedbce", "#e2e2e2"), ("#ded9d0", "#e2e2e2"), ("#eeece6", "#e2e2e2"),
-    ("#ebe8e2", "#ebebeb"), ("#4b4944", "#555555"), ("#8a847b", "#80837f"),
+    ("#f7f6f2", "#f8f8f8"), ("#faf8f5", "#f8f8f8"), ("#f6f4ee", "#f8f8f8"),
+    ("#f9f4ee", "#f8f8f8"), ("#f5f4f0", "#f8f8f8"), ("#f7f5f0", "#f8f8f8"),
+    ("#dedbce", "#e6e6e6"), ("#ded9d0", "#e6e6e6"), ("#eeece6", "#e6e6e6"),
+    ("#ebe8e2", "#f0f0f0"), ("#4b4944", "#555555"), ("#8a847b", "#80837f"),
 ]:
     html = html.replace(_old, _new).replace(_old.upper(), _new)
 
 # Remove any remaining inline gold/orange hex accents
 html = html.replace('#dfc888', '#ffffff')
 html = html.replace('#DFC888', '#ffffff')
+
+# Refined Preloader: slightly slower, graceful Swiss reveal (~1.15s) on ultra-light grey #f8f8f8
+refined_preloader_block = """<style id="silverpine-custom-preloader-css">
+  #silverpine-custom-preloader {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 999999999 !important;
+    background: radial-gradient(circle at center, #ffffff 0%, #f8f8f8 100%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1), transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: all;
+  }
+
+  #silverpine-custom-preloader.sp-dismiss {
+    opacity: 0 !important;
+    transform: translateY(-8px) scale(1.01) !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+  }
+
+  .sp-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 360px;
+    max-width: 86vw;
+  }
+
+  .sp-svg-frame {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.04));
+  }
+
+  #sp-trees-group {
+    transform: translateX(140.86px);
+    animation: spSlideEmblem 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards;
+  }
+
+  @keyframes spSlideEmblem {
+    0% { transform: translateX(140.86px); }
+    100% { transform: translateX(0px); }
+  }
+
+  .sp-tree {
+    opacity: 0;
+    fill: #2d2d2d;
+    transform-origin: center;
+    animation-duration: 0.36s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: forwards;
+  }
+
+  .tree-top    { animation-name: spTreeIn; animation-delay: 0.06s; }
+  .tree-left   { animation-name: spTreeIn; animation-delay: 0.12s; }
+  .tree-right  { animation-name: spTreeIn; animation-delay: 0.18s; }
+  .tree-bottom { animation-name: spTreeIn; animation-delay: 0.24s; }
+
+  @keyframes spTreeIn {
+    0%   { opacity: 0; transform: translateY(4px) scale(0.9); filter: blur(1.5px); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+
+  .sp-letter {
+    opacity: 0;
+    fill: #2d2d2d;
+    transform-origin: center;
+    animation: spLetterIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .let-s  { animation-delay: 0.38s; }
+  .let-i1 { animation-delay: 0.42s; }
+  .let-l  { animation-delay: 0.46s; }
+  .let-v  { animation-delay: 0.50s; }
+  .let-e1 { animation-delay: 0.54s; }
+  .let-r  { animation-delay: 0.58s; }
+  .let-p  { animation-delay: 0.62s; }
+  .let-i2 { animation-delay: 0.66s; }
+  .let-n  { animation-delay: 0.70s; }
+  .let-e2 { animation-delay: 0.74s; }
+
+  @keyframes spLetterIn {
+    0%   { opacity: 0; transform: translateX(-8px); filter: blur(1.5px); }
+    100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+  }
+</style>
+
+<script id="silverpine-custom-preloader-js">
+(function() {
+  var startTime = Date.now();
+  var minDuration = 1150;
+
+  function dismissPreloader() {
+    var preloader = document.getElementById('silverpine-custom-preloader');
+    if (!preloader || preloader.dataset.dismissed) return;
+    preloader.dataset.dismissed = '1';
+
+    var elapsed = Date.now() - startTime;
+    var remaining = Math.max(0, minDuration - elapsed);
+
+    setTimeout(function() {
+      preloader.classList.add('sp-dismiss');
+      setTimeout(function() {
+        if (preloader.parentNode) {
+          preloader.parentNode.removeChild(preloader);
+        }
+      }, 650);
+    }, remaining);
+  }
+
+  if (document.readyState === 'complete') {
+    dismissPreloader();
+  } else {
+    window.addEventListener('load', dismissPreloader);
+  }
+
+  setTimeout(dismissPreloader, 2600);
+})();
+</script>"""
+
+html = re.sub(
+    r'<style id="silverpine-custom-preloader-css">.*?</script>',
+    refined_preloader_block,
+    html,
+    count=1,
+    flags=re.DOTALL
+)
 
 html = html.replace('<span class="arr">→</span>', '<span class="arr">&#8599;</span>')
 html = html.replace('<span class="arr">&rarr;</span>', '<span class="arr">&#8599;</span>')
