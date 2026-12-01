@@ -583,7 +583,7 @@ about_html = f"""<!DOCTYPE html>
        ======================================================================== */
     .sp-wwd-scroll-track {{
       position: relative;
-      height: 300vh;
+      height: 360vh;
       background-color: var(--sp-white);
       border-bottom: 1px solid var(--sp-hairline);
     }}
@@ -761,7 +761,7 @@ about_html = f"""<!DOCTYPE html>
     }}
 
     .sp-wwd-tab {{
-      padding: clamp(22px, 3vh, 34px) clamp(24px, 3.8vw, 56px);
+      padding: clamp(18px, 2.4vh, 28px) clamp(24px, 3.8vw, 56px);
       border-top: 1px solid #e6e6e6;
       cursor: pointer;
       transition: background-color 0.35s ease;
@@ -771,26 +771,14 @@ about_html = f"""<!DOCTYPE html>
       border-bottom: 1px solid #e6e6e6;
     }}
 
-    .sp-wwd-tab-kicker {{
-      display: block;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--sp-ink);
-      opacity: 0.2;
-      margin-bottom: 8px;
-      transition: opacity 0.35s ease, color 0.35s ease;
-    }}
-
     .sp-wwd-tab-heading {{
       font-family: var(--font-display);
-      font-size: clamp(32px, 3.8vw, 58px);
+      font-size: clamp(32px, 3.6vw, 54px);
       font-weight: 300;
-      line-height: 1.02;
+      line-height: 1.04;
       letter-spacing: -0.02em;
       color: var(--sp-ink);
-      opacity: 0.14;
+      opacity: 0.16;
       margin: 0;
       transition: opacity 0.45s cubic-bezier(0.25, 0.74, 0.22, 0.99),
                   transform 0.45s cubic-bezier(0.25, 0.74, 0.22, 0.99);
@@ -1306,38 +1294,47 @@ about_html = f"""<!DOCTYPE html>
           <!-- Left Column: Image + Description directly underneath -->
           <div class="sp-wwd-left">
             <div>
-              <span class="sp-eyebrow" style="color: #2d2d2d;">What We Do</span>
+              <span class="sp-eyebrow" style="color: #2d2d2d;">Guiding Principles</span>
             </div>
 
             <div class="sp-wwd-media-stack">
               <div class="sp-wwd-img-stage" id="spWwdImgStage">
                 <div class="sp-wwd-slide is-active" data-wwd="0">
-                  <img src="assets/images/image05_sejour-2_final_cropped_processed_by_imagy-1-scaled.webp" alt="End to End Luxury Developments — Silverpine" loading="lazy" />
+                  <img src="assets/images/image05_sejour-2_final_cropped_processed_by_imagy-1-scaled.webp" alt="Integrity — Silverpine" loading="lazy" />
                 </div>
                 <div class="sp-wwd-slide" data-wwd="1">
-                  <img src="assets/images/interiors-vallon.webp" alt="Advisory — Silverpine" loading="lazy" />
+                  <img src="assets/images/interiors-vallon.webp" alt="Precision — Silverpine" loading="lazy" />
                 </div>
                 <div class="sp-wwd-slide" data-wwd="2">
-                  <img src="assets/images/outdoor-vallon.webp" alt="Strategic Partnerships — Silverpine" loading="lazy" />
+                  <img src="assets/images/outdoor-vallon.webp" alt="Partnership — Silverpine" loading="lazy" />
+                </div>
+                <div class="sp-wwd-slide" data-wwd="3">
+                  <img src="assets/images/domaine-project-view.webp" alt="Responsibility — Silverpine" loading="lazy" />
                 </div>
               </div>
 
               <div class="sp-wwd-desc-stage" id="spWwdDescStage">
                 <div class="sp-wwd-desc-panel is-active" data-wwd="0">
                   <p>
-                    We identify exceptional locations and opportunities, creating concepts that maximise their potential. Following rigorous financial analysis and feasibility studies, we partner with world-class architects, designers, and industry experts to deliver exceptional developments &mdash; managing every stage of the lifecycle through to completion.
+                    We conduct our activities with a strong sense of responsibility and transparency, ensuring that our decisions are consistent, well-considered, and aligned with the long-term interests of our partners, clients, and communities.
                   </p>
                 </div>
 
                 <div class="sp-wwd-desc-panel" data-wwd="1">
                   <p>
-                    At Silverpine, we also provide advisory services to selected partners. From creating bespoke concepts that maximise the potential of a site, to supporting every stage of the development lifecycle, we offer strategic guidance on investment structuring, financial analysis, and project feasibility.
+                    We maintain a high level of involvement throughout the development process, applying rigorous standards to planning, execution, and delivery, with close attention to detail and quality at every stage.
                   </p>
                 </div>
 
                 <div class="sp-wwd-desc-panel" data-wwd="2">
                   <p>
-                    At Silverpine, we work alongside a select group of clients as a trusted strategic partner, delivering bespoke solutions tailored to their unique objectives. Across residential estates and boutique communities, we combine deep investment expertise with a world-class Swiss network to maximise enduring value.
+                    We believe that successful projects are built through enduring relationships, and we work closely with architects, consultants, authorities, and clients to foster collaboration, trust, and shared objectives.
+                  </p>
+                </div>
+
+                <div class="sp-wwd-desc-panel" data-wwd="3">
+                  <p>
+                    We take a long-term, sustainable approach to development, considering the lasting impact of our projects on their environment, their users, and the urban fabric over time.
                   </p>
                 </div>
               </div>
@@ -1346,26 +1343,27 @@ about_html = f"""<!DOCTYPE html>
             <div style="height: 8px;"></div>
           </div>
 
-          <!-- Right Column: Ambition caption + 3 pinned scroll-linked titles -->
+          <!-- Right Column: Our Values heading + 4 pinned scroll-linked value titles -->
           <div class="sp-wwd-right">
-            <p class="sp-wwd-ambition">
-              Our ambition is to create timeless, iconic developments that enrich lives and endure for generations.
+            <p class="sp-wwd-ambition" style="color: #2d2d2d;">
+              Our Values
             </p>
 
             <div class="sp-wwd-titles" id="spWwdTabs">
               <div class="sp-wwd-tab is-active" data-wwd="0">
-                <span class="sp-wwd-tab-kicker">Our Core</span>
-                <h3 class="sp-wwd-tab-heading">End to End Luxury<br />Developments</h3>
+                <h3 class="sp-wwd-tab-heading">Integrity</h3>
               </div>
 
               <div class="sp-wwd-tab" data-wwd="1">
-                <span class="sp-wwd-tab-kicker">Helping Our Partners</span>
-                <h3 class="sp-wwd-tab-heading">Advisory</h3>
+                <h3 class="sp-wwd-tab-heading">Precision</h3>
               </div>
 
               <div class="sp-wwd-tab" data-wwd="2">
-                <span class="sp-wwd-tab-kicker">Bespoke Solutions</span>
-                <h3 class="sp-wwd-tab-heading">Strategic Partnerships</h3>
+                <h3 class="sp-wwd-tab-heading">Partnership</h3>
+              </div>
+
+              <div class="sp-wwd-tab" data-wwd="3">
+                <h3 class="sp-wwd-tab-heading">Responsibility</h3>
               </div>
             </div>
 
@@ -1647,8 +1645,9 @@ about_html = f"""<!DOCTYPE html>
         }}
 
         let targetIdx = 0;
-        if (rawProgress >= 0.64) targetIdx = 2;
-        else if (rawProgress >= 0.30) targetIdx = 1;
+        if (rawProgress >= 0.72) targetIdx = 3;
+        else if (rawProgress >= 0.46) targetIdx = 2;
+        else if (rawProgress >= 0.22) targetIdx = 1;
         setWwdSlide(targetIdx);
       }}
 
@@ -1664,7 +1663,7 @@ about_html = f"""<!DOCTYPE html>
           }} else if (wwdTrack) {{
             const trackTop = wwdTrack.getBoundingClientRect().top + window.scrollY;
             const scrollable = wwdTrack.offsetHeight - window.innerHeight;
-            const targetFractions = [0.05, 0.48, 0.92];
+            const targetFractions = [0.05, 0.34, 0.60, 0.90];
             window.scrollTo({{
               top: trackTop + scrollable * targetFractions[idx],
               behavior: 'smooth'
