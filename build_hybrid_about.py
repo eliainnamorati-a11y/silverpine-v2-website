@@ -933,14 +933,14 @@ about_html = f"""<!DOCTYPE html>
        ======================================================================== */
     .sp-team-grid-section {{
       background-color: var(--sp-white);
-      padding: clamp(92px, 11vh, 144px) 0;
+      padding: 0;
       border-bottom: 1px solid var(--sp-hairline);
     }}
 
     .sp-four-line-frame {{
       position: relative;
-      border-top: 1px solid var(--sp-hairline);
-      border-bottom: 1px solid var(--sp-hairline);
+      border-top: none;
+      border-bottom: none;
     }}
 
     .sp-team-head-grid {{
@@ -952,7 +952,7 @@ about_html = f"""<!DOCTYPE html>
     .sp-team-head-span2 {{
       grid-column: 1 / 3;
       border-left: 1px solid var(--sp-hairline);
-      padding: clamp(32px, 4.5vh, 52px) clamp(20px, 2.8vw, 38px);
+      padding: clamp(64px, 8vh, 96px) clamp(20px, 2.8vw, 38px) clamp(36px, 4.5vh, 52px);
     }}
 
     .sp-team-heading {{
@@ -968,7 +968,7 @@ about_html = f"""<!DOCTYPE html>
     .sp-team-quote-cell {{
       border-left: 1px solid var(--sp-hairline);
       border-right: 1px solid var(--sp-hairline);
-      padding: clamp(32px, 4.5vh, 52px) clamp(20px, 2.8vw, 38px);
+      padding: clamp(64px, 8vh, 96px) clamp(20px, 2.8vw, 38px) clamp(36px, 4.5vh, 52px);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -997,7 +997,7 @@ about_html = f"""<!DOCTYPE html>
 
     .sp-team-col {{
       border-left: 1px solid var(--sp-hairline);
-      padding: clamp(28px, 3.5vw, 44px) clamp(20px, 2.8vw, 38px) clamp(36px, 4.5vw, 56px);
+      padding: clamp(36px, 4vw, 52px) clamp(20px, 2.8vw, 38px) clamp(72px, 9vh, 110px);
       display: flex;
       flex-direction: column;
       transition: background-color 0.4s ease;

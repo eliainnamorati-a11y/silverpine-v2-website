@@ -1915,7 +1915,7 @@ body.menu-open .sp-lang-switcher {
   </div>
 </section>
 
-<div class="et_pb_section_6 et_pb_section et_section_regular et_flex_section"><div class="et_pb_row_12 et_pb_row et-vb-row--no-module et_flex_row"><div class="et_pb_column_16 et_pb_column et-last-child et_flex_column et_pb_column_empty et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone"></div></div></div><div class="et_pb_section_7 et_pb_section et_section_regular et_flex_section"><div class="et_pb_row_13 et_pb_row et_flex_row"><div class="et_pb_column_17 et_pb_column et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_12_24 et_flex_column_12_24_tablet et_flex_column_24_24_phone"><div class="et_pb_text_26 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><h2>Partners</h2></div></div><div class="et_pb_text_27 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><p>Collaborations with leading partners ensure each development meets the highest standards of excellence.</p></div></div></div><div class="et_pb_column_18 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_12_24 et_flex_column_12_24_tablet et_flex_column_24_24_phone"><div class="et_pb_image_12 et_pb_image et_pb_module et_flex_module"><span class="et_pb_image_wrap"><img loading="lazy" decoding="async" src="assets/images/batineg-batisseurdesolutions-logo.webp" alt="batineg" width="228" height="54" srcset="assets/images/batineg-batisseurdesolutions-logo.webp 228w" sizes="(max-width: 228px) 100vw, 228px" class="wp-image-664" /></span></div><div class="et_pb_image_13 et_pb_image et_pb_image_sticky_phone et_pb_module et_flex_module"><span class="et_pb_image_wrap"><img loading="lazy" decoding="async" src="assets/images/group-IDEAL-logo.png" alt="Group IDEAL logo" width="95" height="110" srcset="assets/images/group-IDEAL-logo.png 95w" sizes="(max-width: 95px) 100vw, 95px" class="wp-image-1084" /></span></div><div class="et_pb_image_14 et_pb_image et_pb_module et_flex_module"><span class="et_pb_image_wrap"><img loading="lazy" decoding="async" src="assets/images/UBS.webp" alt="UBS" width="200" height="75" srcset="assets/images/UBS.webp 200w" sizes="(max-width: 200px) 100vw, 200px" class="wp-image-665" /></span></div></div></div><div class="et_pb_row_14 et_pb_row et_flex_row"><div class="et_pb_column_19 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone"><div class="et_pb_code_0 et_pb_code et_pb_module"><div class="et_pb_code_inner"><style> /* El módulo actúa como máscara */
+<div class="et_pb_section_7 et_pb_section et_section_regular et_flex_section"><div class="et_pb_row_14 et_pb_row et_flex_row"><div class="et_pb_column_19 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone"><div class="et_pb_code_0 et_pb_code et_pb_module"><div class="et_pb_code_inner"><style> /* El módulo actúa como máscara */
 .text-animate .et_pb_text_inner {
  overflow: hidden;
 }
@@ -2861,6 +2861,97 @@ input[type="submit"].wpcf7-form-control:hover {
     padding-left: 0 !important;
     max-width: 100% !important;
   }
+}
+
+
+/* ==========================================================================
+   ZERO-GAP FULL-HEIGHT ARCHITECTURAL LINES (HOME PAGE)
+   Every section with vertical lines runs edge-to-edge across the entire section
+   ========================================================================== */
+.sp-tova-editorial-section {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.sp-tova-media-col,
+.sp-tova-credit-col,
+.sp-tova-content-col {
+  padding-top: 120px !important;
+  padding-bottom: 130px !important;
+}
+
+.sp-tova-hairline {
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+  transform: scaleY(1) !important;
+}
+
+/* Current Projects: Continuous center hairline from header border to very bottom of section (zero gaps) */
+.sp-projects-showcase-section {
+  padding-top: 90px !important;
+  padding-bottom: 0 !important;
+  border-bottom: 1px solid #dedbce !important;
+}
+
+.sp-projects-section-header {
+  margin-bottom: 0 !important;
+}
+
+.sp-gallery-project {
+  margin-bottom: 0 !important;
+  padding-top: 72px !important;
+  padding-bottom: 110px !important;
+}
+
+.sp-gallery-project:not(:last-child) {
+  border-bottom: 1px solid #dedbce !important;
+}
+
+.sp-gallery-project:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 130px !important;
+}
+
+.sp-gallery-project::after {
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+}
+
+@media (max-width: 980px) {
+  .sp-tova-media-col,
+  .sp-tova-credit-col,
+  .sp-tova-content-col {
+    padding-top: 36px !important;
+    padding-bottom: 36px !important;
+  }
+  .sp-tova-editorial-section {
+    padding-top: 48px !important;
+    padding-bottom: 56px !important;
+  }
+  .sp-gallery-project {
+    padding-top: 48px !important;
+    padding-bottom: 56px !important;
+  }
+}
+
+/* Collapse empty spacing left after removing Partners section */
+.et_pb_section_6,
+.et_pb_row_13 {
+  display: none !important;
+}
+.et_pb_section_7.et_pb_section {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.et_pb_row_14.et_pb_row {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 /* Biskoui Cookie Consent: Centered Bottom Bar so it never covers bottom-right headline */

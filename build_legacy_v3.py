@@ -976,6 +976,97 @@ input[type="submit"].wpcf7-form-control:hover {
   }
 }
 
+
+/* ==========================================================================
+   ZERO-GAP FULL-HEIGHT ARCHITECTURAL LINES (HOME PAGE)
+   Every section with vertical lines runs edge-to-edge across the entire section
+   ========================================================================== */
+.sp-tova-editorial-section {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.sp-tova-media-col,
+.sp-tova-credit-col,
+.sp-tova-content-col {
+  padding-top: 120px !important;
+  padding-bottom: 130px !important;
+}
+
+.sp-tova-hairline {
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+  transform: scaleY(1) !important;
+}
+
+/* Current Projects: Continuous center hairline from header border to very bottom of section (zero gaps) */
+.sp-projects-showcase-section {
+  padding-top: 90px !important;
+  padding-bottom: 0 !important;
+  border-bottom: 1px solid #dedbce !important;
+}
+
+.sp-projects-section-header {
+  margin-bottom: 0 !important;
+}
+
+.sp-gallery-project {
+  margin-bottom: 0 !important;
+  padding-top: 72px !important;
+  padding-bottom: 110px !important;
+}
+
+.sp-gallery-project:not(:last-child) {
+  border-bottom: 1px solid #dedbce !important;
+}
+
+.sp-gallery-project:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 130px !important;
+}
+
+.sp-gallery-project::after {
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+}
+
+@media (max-width: 980px) {
+  .sp-tova-media-col,
+  .sp-tova-credit-col,
+  .sp-tova-content-col {
+    padding-top: 36px !important;
+    padding-bottom: 36px !important;
+  }
+  .sp-tova-editorial-section {
+    padding-top: 48px !important;
+    padding-bottom: 56px !important;
+  }
+  .sp-gallery-project {
+    padding-top: 48px !important;
+    padding-bottom: 56px !important;
+  }
+}
+
+/* Collapse empty spacing left after removing Partners section */
+.et_pb_section_6,
+.et_pb_row_13 {
+  display: none !important;
+}
+.et_pb_section_7.et_pb_section {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.et_pb_row_14.et_pb_row {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
 /* Biskoui Cookie Consent: Centered Bottom Bar so it never covers bottom-right headline */
 #biskoui-mount {
   z-index: 99999 !important;
@@ -1657,6 +1748,11 @@ html = html.replace('<section class="sp-tova-editorial-section"', dream_cta_html
 
 html = html.replace('<span class="arr">→</span>', '<span class="arr">&#8599;</span>')
 html = html.replace('<span class="arr">&rarr;</span>', '<span class="arr">&#8599;</span>')
+
+# Remove Partners section (et_pb_section_6 empty spacer + et_pb_row_13 Partners logos/text)
+html = re.sub(r'<div class="et_pb_section_6 et_pb_section.*?</div></div></div>(?=<div class="et_pb_section_7)', '', html, flags=re.DOTALL)
+html = re.sub(r'<div class="et_pb_row_13 et_pb_row.*?(?=<div class="et_pb_row_14)', '', html, flags=re.DOTALL)
+
 with open('index.html', 'w', encoding='utf-8') as f:
     f.write(html)
 
