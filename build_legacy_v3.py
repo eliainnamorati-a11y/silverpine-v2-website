@@ -1832,43 +1832,10 @@ html = re.sub(
 )
 
 
-# Transform Top Editorial Lead into Full-Bleed Architectural Statement (exact outdoor-vallon composition)
-dream_cta_html = """
-<!-- FULL-BLEED ARCHITECTURAL STATEMENT: DREAM HOME PROCESS -->
-<section class="sp-dream-cta-section" id="spDreamProcessSection">
-  <div class="sp-dream-cta-bg" aria-hidden="true">
-    <img src="assets/images/outdoor-vallon.webp" alt="Silverpine Swiss Villa Architecture" loading="lazy" />
-  </div>
-  <div class="sp-dream-cta-scrim" aria-hidden="true"></div>
-  <div class="sp-dream-cta-lines" aria-hidden="true">
-    <span class="sp-dream-v-line"></span>
-    <span class="sp-dream-d-line"></span>
-  </div>
-
-  <div class="sp-dream-cta-inner">
-    <div class="sp-dream-cta-col">
-      <h2 class="sp-dream-cta-title">
-        &ldquo;We believe building your dream home should be as rewarding as living in it.&rdquo;
-      </h2>
-      <p class="sp-dream-cta-desc">
-        Our process is personal, transparent, and efficient. From identifying rare Swiss opportunities and selecting leading partners to managing construction and delivering completed residences, every decision is guided by clarity and accountability.
-      </p>
-      <div class="sp-dream-cta-action">
-        <a href="about-us.html" class="sp-proj-btn sp-proj-btn--light">
-          <span>About Us</span>
-          <span class="arr">&#8599;</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-"""
-
-# Remove the old unboxed .sp-tova-editorial-top block and place dream_cta_html right before <section class="sp-tova-editorial-section"
+# Remove the old unboxed .sp-tova-editorial-top block cleanly (no duplicate Dream Process banner)
 m_tova_top = re.search(r'<div class="sp-tova-editorial-top">.*?</div>\s*</div>', html, re.DOTALL)
 if m_tova_top:
     html = html[:m_tova_top.start()] + html[m_tova_top.end():]
-html = html.replace('<section class="sp-tova-editorial-section"', dream_cta_html + '\n<section class="sp-tova-editorial-section"', 1)
 
 html = html.replace('<span class="arr">&#8599;</span>', '<span class="arr">&#8599;</span>')
 html = html.replace('<span class="arr">&#8599;</span>', '<span class="arr">&#8599;</span>')
