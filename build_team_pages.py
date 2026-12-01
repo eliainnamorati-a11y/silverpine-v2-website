@@ -20,28 +20,12 @@ TEAM_PROFILES = [
         'role': 'Founder & President',
         'photo': 'assets/images/Stefan-Meister-hs.webp',
         'meta_desc': 'Stefan Meister — Founder & President of Silverpine AG. Decades of international leadership, governance, and multi-asset investment experience.',
-        'facts': [
-            ('Position', 'Founder & President, Silverpine AG'),
-            ('Education', 'lic. rer. pol. (Economics), University of Basel'),
-            ('Board Roles', 'Institut Straumann AG · Chairman, Grand Hotel Les Trois Rois'),
-            ('Base', 'Ennetbürgen & Geneva, Switzerland'),
-        ],
-        'quote': '“Our capital is patient, our perspective generational, and our mandate uncompromising: to build sustainable value that compounds over decades.”',
-        'quote_attr': 'Stefan Meister — Founder & President',
         'bio': [
-            'Stefan Meister brings several decades of international leadership, governance, and investment experience. After completing his studies in Economics (lic. rer. pol.) in Basel, Switzerland, he began his career in finance and controlling at Sandoz Pharma AG (today Novartis).',
+            'Stefan Meister brings several decades of international leadership, governance and investment experience. After completing his studies in Economics (lic. rer. pol.) in Basel, Switzerland, he began his career in finance and controlling at Sandoz Pharma AG (today Novartis).',
             'He later joined Celesio AG (today PHOENIX Pharma SE), where he initially served as CFO of the UK operations and played a key role in the acquisition and integration of the UK pharmaceutical wholesale and pharmacy business. In 1999, he was appointed to the Management Board of the group in Stuttgart, holding responsibility for finance and key central functions, including the rapidly expanding international pharmacy business.',
             'Subsequently, he joined the Management Board of Franz Haniel & Cie. GmbH in Germany as CFO, overseeing multiple business units and group-wide functions.',
-            'From 2011 to 2024, Stefan Meister served as Chief Operating Officer of Waypoint Capital (today B-FLEXION) in Geneva. In this role, he was also Managing Director, Board Member, and Vice Chairman across the group and its portfolio companies, managing a globally diversified multi-asset investment portfolio.',
+            'From 2011 to 2024, Stefan Meister served as Chief Operating Officer of Waypoint Capital (today B-FLEXION) in Geneva. In this role, he was also Managing Director, Board Member and Vice Chairman across the group and its portfolio companies, managing a globally diversified multi-asset investment portfolio.',
             'He currently serves on the Board of Directors of Institut Straumann AG and is Chairman of the Board of Grand Hotel Les Trois Rois in Basel. He is also engaged in various initiatives at the University of St. Gallen.',
-        ],
-        'highlights_label': 'Leadership & Governance',
-        'highlights': [
-            ('2019 – Present', 'Founder & President, Silverpine AG'),
-            ('2011 – 2024', 'Chief Operating Officer & Vice Chairman, Waypoint Capital (B-FLEXION), Geneva'),
-            ('Management Board', 'Chief Financial Officer, Franz Haniel & Cie. GmbH, Germany'),
-            ('Management Board', 'Group Finance & International Operations, Celesio AG (PHOENIX Pharma SE)'),
-            ('Board Mandates', 'Board of Directors, Institut Straumann AG · Chairman, Grand Hotel Les Trois Rois'),
         ],
     },
     {
@@ -50,27 +34,11 @@ TEAM_PROFILES = [
         'role': 'Managing Partner',
         'photo': 'assets/images/Daniel-Meister-hs.webp',
         'meta_desc': 'Daniel Meister — Managing Partner & Head of Real Estate at Silverpine AG. International entrepreneurship and Swiss wealth management expertise.',
-        'facts': [
-            ('Position', 'Managing Partner · Head of Real Estate'),
-            ('Education', 'MSc Wealth Management (Université de Genève / SFI) · BSc Entrepreneurship (Babson College)'),
-            ('Oversight', 'Silverpine Real Estate Division & Fortis Capital (Luxembourg)'),
-            ('Languages', 'German, English, French, Spanish, Italian'),
-        ],
-        'quote': '“What unites us is simple: we care about what we build, and who we build it for.”',
-        'quote_attr': 'Daniel Meister — Managing Partner',
         'bio': [
             'Daniel Meister holds a Bachelor’s degree in Entrepreneurship from Babson College, Massachusetts (2019), during which he was also a visiting student at Università Bocconi, and a Master’s degree in Wealth Management from the Université de Genève (2022), completed within the Swiss Finance Institute program (SFI).',
             'He began his career at Silverpine AG in 2019, where he has been actively involved in the firm’s asset management activities, including Fortis Capital in Luxembourg, which he oversees. In 2022, he completed a professional internship at Comgest Asset Management in Paris, focusing on U.S. equities.',
             'Since 2023, Daniel heads the Real Estate division at Silverpine AG. With an international academic and professional background, he combines an entrepreneurial mindset with solid investment expertise.',
             'He is fluent in German, English, French, Spanish, and Italian, enabling him to work effectively with a diverse, international client base.',
-        ],
-        'highlights_label': 'Experience & Education',
-        'highlights': [
-            ('2023 – Present', 'Head of Real Estate Division & Managing Partner, Silverpine AG'),
-            ('2019 – Present', 'Asset Management & Oversight of Fortis Capital (Luxembourg), Silverpine AG'),
-            ('2022', 'U.S. Equities Internship, Comgest Asset Management, Paris'),
-            ('2022', 'Master’s in Wealth Management, Université de Genève (Swiss Finance Institute)'),
-            ('2019', 'Bachelor’s in Entrepreneurship, Babson College · Visiting Student, Università Bocconi'),
         ],
     },
     {
@@ -79,26 +47,11 @@ TEAM_PROFILES = [
         'role': 'Managing Partner',
         'photo': 'assets/images/Marco-Meister.webp',
         'meta_desc': 'Marco Meister — Managing Partner at Silverpine AG. Technology entrepreneur, inventor, and University of St. Gallen economics graduate.',
-        'facts': [
-            ('Position', 'Managing Partner, Silverpine AG'),
-            ('Education', 'BA Economics, University of St. Gallen (HSG)'),
-            ('Entrepreneurship', 'Founder, atwork Corporate AG (2018)'),
-            ('Languages', 'German, English, Spanish'),
-        ],
-        'quote': None,
-        'quote_attr': None,
         'bio': [
             'Marco Meister holds a Bachelor’s degree in Economics from the University of St. Gallen (2018). During his studies, he was a visiting student at Brown University, Columbia University, the Wharton School of the University of Pennsylvania, as well as at the National University of Singapore.',
             'He is an accomplished technology entrepreneur and inventor, having founded atwork Corporate AG in 2018, a leading provider of advanced people analytics solutions.',
             'Since 2026, Marco Meister has been active at Silverpine in asset management. He combines a strong entrepreneurial mindset with international academic exposure and a technology-driven perspective on investment processes.',
-            'He is fluent in German, English, and Spanish.',
-        ],
-        'highlights_label': 'Experience & Education',
-        'highlights': [
-            ('2026 – Present', 'Managing Partner, Asset Management, Silverpine AG'),
-            ('2018 – Present', 'Founder, atwork Corporate AG — Advanced People Analytics'),
-            ('2018', 'Bachelor’s in Economics, University of St. Gallen (HSG)'),
-            ('Global Studies', 'Visiting Student — Wharton (UPenn), Columbia University, Brown University & NUS Singapore'),
+            'He is fluent in German, English and Spanish.',
         ],
     },
 ]
@@ -163,7 +116,7 @@ PROFILE_CSS = f"""
       color: var(--sp-subtle);
     }}
 
-    /* Unified Image 3 Editorial Button (LABEL   ↗ / LINE) */
+    /* Unified Editorial Button (LABEL   ↗ / LINE) */
     .sp-proj-btn {{
       display: inline-flex;
       align-items: center;
@@ -217,10 +170,11 @@ PROFILE_CSS = f"""
     .sp-proj-btn--light::after, .sp-menu-top-contact::after {{ background-color: #ffffff !important; }}
     .sp-proj-btn--light span.arr, .sp-menu-top-contact span.arr {{ color: #ffffff !important; }}
 
-    /* Top Breadcrumb Bar (sits cleanly beneath header) */
+    /* Top Breadcrumb Bar — Closed cleanly at top & bottom with full-width horizontal hairlines */
     .sp-profile-top-bar {{
-      padding-top: 108px;
+      margin-top: 86px;
       background-color: var(--sp-white);
+      border-top: 1px solid var(--sp-hairline);
       border-bottom: 1px solid var(--sp-hairline);
     }}
 
@@ -229,11 +183,9 @@ PROFILE_CSS = f"""
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 18px 0;
+      padding: 18px clamp(24px, 3.2vw, 44px);
       border-left: 1px solid var(--sp-hairline);
       border-right: 1px solid var(--sp-hairline);
-      padding-left: clamp(24px, 3.2vw, 44px);
-      padding-right: clamp(24px, 3.2vw, 44px);
       flex-wrap: wrap;
     }}
 
@@ -269,7 +221,7 @@ PROFILE_CSS = f"""
     }}
     .sp-back-link:hover {{ opacity: 0.6; }}
 
-    /* Main Split Profile Section — Unbroken Edge-to-Edge Vertical Hairlines */
+    /* Main Split Profile Section — Unbroken Full-Height Architectural Hairlines */
     .sp-profile-main {{
       background-color: var(--sp-white);
       border-bottom: 1px solid var(--sp-hairline);
@@ -277,20 +229,15 @@ PROFILE_CSS = f"""
 
     .sp-profile-grid {{
       display: grid;
-      grid-template-columns: 0.88fr 1.12fr;
+      grid-template-columns: 0.85fr 1.15fr;
       border-left: 1px solid var(--sp-hairline);
       border-right: 1px solid var(--sp-hairline);
     }}
 
-    /* Left Column: Sticky Portrait & Quick Facts */
+    /* Left Column: Clean Portrait */
     .sp-profile-left {{
       border-right: 1px solid var(--sp-hairline);
-      padding: clamp(44px, 6vh, 72px) clamp(24px, 3.2vw, 44px) clamp(64px, 8vh, 96px);
-    }}
-
-    .sp-profile-sticky {{
-      position: sticky;
-      top: 96px;
+      padding: clamp(48px, 6.5vh, 76px) clamp(24px, 3.2vw, 44px);
     }}
 
     .sp-profile-portrait {{
@@ -298,7 +245,6 @@ PROFILE_CSS = f"""
       aspect-ratio: 3 / 3.7;
       overflow: hidden;
       background-color: var(--sp-grey);
-      margin-bottom: 32px;
     }}
 
     .sp-profile-portrait img {{
@@ -308,37 +254,12 @@ PROFILE_CSS = f"""
       object-position: center top;
     }}
 
-    .sp-facts-list {{
-      border-top: 1px solid var(--sp-hairline);
-    }}
-
-    .sp-fact-row {{
-      padding: 15px 0;
-      border-bottom: 1px solid var(--sp-hairline);
-    }}
-
-    .sp-fact-label {{
-      display: block;
-      font-size: 9.5px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--sp-subtle);
-      margin-bottom: 5px;
-    }}
-
-    .sp-fact-val {{
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--sp-ink);
-      font-weight: 400;
-    }}
-
-    /* Right Column: Name, Editorial Quote, Full Bio, Milestones */
+    /* Right Column: Role, Name, Original Bio, Clean Actions */
     .sp-profile-right {{
-      padding: clamp(44px, 6vh, 72px) clamp(28px, 4vw, 60px) clamp(64px, 8vh, 96px);
+      padding: clamp(48px, 6.5vh, 76px) clamp(28px, 4vw, 64px);
       display: flex;
       flex-direction: column;
+      justify-content: center;
     }}
 
     .sp-profile-name {{
@@ -351,39 +272,11 @@ PROFILE_CSS = f"""
       margin: 14px 0 36px 0;
     }}
 
-    /* Editorial Quote Band (Zero italics, zero orange marks, crisp light grey #f8f8f8) */
-    .sp-profile-quote {{
-      background-color: var(--sp-grey);
-      border-left: 2px solid var(--sp-ink);
-      padding: clamp(24px, 3vw, 36px) clamp(24px, 3.2vw, 40px);
-      margin: 0 0 40px 0;
-    }}
-
-    .sp-profile-quote blockquote {{
-      font-family: var(--font-display);
-      font-size: clamp(21px, 2vw, 28px);
-      font-weight: 300;
-      font-style: normal;
-      line-height: 1.38;
-      color: var(--sp-ink);
-      margin: 0 0 14px 0;
-    }}
-
-    .sp-profile-quote cite {{
-      display: block;
-      font-style: normal;
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--sp-subtle);
-    }}
-
     .sp-bio-paragraphs {{
       display: flex;
       flex-direction: column;
       gap: 20px;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }}
 
     .sp-bio-paragraphs p {{
@@ -391,43 +284,7 @@ PROFILE_CSS = f"""
       line-height: 1.88;
       color: var(--sp-muted);
       margin: 0;
-      max-width: 640px;
-    }}
-
-    /* Career & Academic Milestones */
-    .sp-milestones {{
-      border-top: 1px solid var(--sp-hairline);
-      padding-top: 34px;
-      margin-bottom: 44px;
-    }}
-
-    .sp-milestones-list {{
-      margin-top: 20px;
-      border-top: 1px solid var(--sp-hairline);
-    }}
-
-    .sp-milestone-item {{
-      display: grid;
-      grid-template-columns: 145px 1fr;
-      gap: 20px;
-      padding: 15px 0;
-      border-bottom: 1px solid var(--sp-hairline);
-      align-items: baseline;
-    }}
-
-    .sp-milestone-period {{
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--sp-subtle);
-    }}
-
-    .sp-milestone-text {{
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--sp-ink);
-      font-weight: 400;
+      max-width: 620px;
     }}
 
     .sp-profile-actions {{
@@ -447,7 +304,7 @@ PROFILE_CSS = f"""
       border-left: 1px solid var(--sp-hairline);
       border-right: 1px solid var(--sp-hairline);
       border-bottom: 1px solid var(--sp-hairline);
-      padding: clamp(44px, 5.5vh, 64px) clamp(24px, 3.2vw, 44px) 28px;
+      padding: clamp(40px, 5vh, 56px) clamp(24px, 3.2vw, 44px) 26px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -472,9 +329,9 @@ PROFILE_CSS = f"""
     }}
 
     .sp-other-card {{
-      padding: clamp(32px, 4vw, 48px) clamp(24px, 3.2vw, 44px) clamp(52px, 6.5vh, 76px);
+      padding: clamp(32px, 4vw, 48px) clamp(24px, 3.2vw, 44px) clamp(48px, 6vh, 68px);
       display: grid;
-      grid-template-columns: 150px 1fr;
+      grid-template-columns: 140px 1fr;
       gap: 28px;
       align-items: center;
       transition: background-color 0.35s ease;
@@ -483,7 +340,7 @@ PROFILE_CSS = f"""
       border-right: 1px solid var(--sp-hairline);
     }}
     .sp-other-card:hover {{
-      background-color: rgba(255, 255, 255, 0.55);
+      background-color: rgba(255, 255, 255, 0.6);
     }}
 
     .sp-other-thumb {{
@@ -491,7 +348,7 @@ PROFILE_CSS = f"""
       width: 100%;
       aspect-ratio: 3 / 3.8;
       overflow: hidden;
-      background-color: #e8e8e8;
+      background-color: #f0f0f0;
     }}
     .sp-other-thumb img {{
       width: 100%;
@@ -530,20 +387,19 @@ PROFILE_CSS = f"""
         border-right: none;
         border-bottom: 1px solid var(--sp-hairline);
       }}
-      .sp-profile-sticky {{
-        position: static;
-      }}
       .sp-other-card:first-child {{
         border-right: none;
         border-bottom: 1px solid var(--sp-hairline);
       }}
     }}
 
-    @media (max-width: 600px) {{
-      .sp-milestone-item {{
-        grid-template-columns: 1fr;
-        gap: 4px;
+    @media (max-width: 768px) {{
+      .sp-profile-top-bar {{
+        margin-top: 66px;
       }}
+    }}
+
+    @media (max-width: 600px) {{
       .sp-other-card {{
         grid-template-columns: 100px 1fr;
         gap: 18px;
@@ -555,26 +411,7 @@ PROFILE_CSS = f"""
 """
 
 for person in TEAM_PROFILES:
-    facts_html = "".join([
-        f'<div class="sp-fact-row"><span class="sp-fact-label">{lbl}</span><div class="sp-fact-val">{val}</div></div>'
-        for lbl, val in person['facts']
-    ])
-
-    quote_html = ""
-    if person['quote']:
-        quote_html = f"""
-            <div class="sp-profile-quote">
-              <blockquote>{person['quote']}</blockquote>
-              <cite>{person['quote_attr']}</cite>
-            </div>
-"""
-
     bio_html = "".join([f'<p>{para}</p>' for para in person['bio']])
-
-    milestones_html = "".join([
-        f'<div class="sp-milestone-item"><span class="sp-milestone-period">{period}</span><div class="sp-milestone-text">{desc}</div></div>'
-        for period, desc in person['highlights']
-    ])
 
     others = [p for p in TEAM_PROFILES if p['slug'] != person['slug']]
     others_html = "".join([
@@ -623,7 +460,7 @@ for person in TEAM_PROFILES:
   {springs_menu_html}
 
   <main>
-    <!-- Top Breadcrumb Navigation -->
+    <!-- Top Breadcrumb Bar (clean top & bottom border closing the architectural grid) -->
     <div class="sp-profile-top-bar">
       <div class="sp-container">
         <div class="sp-profile-crumb-row">
@@ -641,36 +478,21 @@ for person in TEAM_PROFILES:
       </div>
     </div>
 
-    <!-- Main Architectural Profile Split -->
+    <!-- Main Architectural Profile Split (Clean Portrait + Original Bio Only) -->
     <section class="sp-profile-main">
       <div class="sp-container">
         <div class="sp-profile-grid">
-          <!-- Left: Sticky Portrait & Quick Facts -->
           <div class="sp-profile-left">
-            <div class="sp-profile-sticky">
-              <div class="sp-profile-portrait">
-                <img src="{person['photo']}" alt="{person['name']} — {person['role']}" fetchpriority="high" />
-              </div>
-              <div class="sp-facts-list">
-                {facts_html}
-              </div>
+            <div class="sp-profile-portrait">
+              <img src="{person['photo']}" alt="{person['name']} — {person['role']}" fetchpriority="high" />
             </div>
           </div>
 
-          <!-- Right: Heading, Editorial Quote, Biography, Milestones -->
           <div class="sp-profile-right">
             <span class="sp-eyebrow">{person['role']}</span>
             <h1 class="sp-profile-name">{person['name']}</h1>
-            {quote_html}
             <div class="sp-bio-paragraphs">
               {bio_html}
-            </div>
-
-            <div class="sp-milestones">
-              <span class="sp-eyebrow">{person['highlights_label']}</span>
-              <div class="sp-milestones-list">
-                {milestones_html}
-              </div>
             </div>
 
             <div class="sp-profile-actions">

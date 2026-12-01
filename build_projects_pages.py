@@ -1735,10 +1735,6 @@ def build_project_page(cfg):
           <span>/</span>
           <span>{cfg['title']}</span>
         </div>
-        <div class="sp-hero-status-pill">
-          <span class="{dot_cls}"></span>
-          <span>{cfg['status_badge']}</span>
-        </div>
       </div>
 
       <div class="sp-hero-center-block">

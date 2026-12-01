@@ -553,42 +553,40 @@ styles_and_scripts = """
 
 
 /* ==========================================================================
-   HOME SCROLL WORD-BY-WORD REVEAL STATEMENT (EXACT ABOUT-US EFFECT)
+   HOME SCROLL WORD-BY-WORD REVEAL STATEMENT (COMPACT, NON-BLOCKING)
    Pure white background (#ffffff), centered Ivy Mode text illuminating word-by-word on scroll
    ========================================================================== */
 .sp-home-scroll-quote {
   position: relative !important;
-  height: 185vh !important;
+  height: auto !important;
   background-color: #ffffff !important;
   color: #2d2d2d !important;
   border-bottom: 1px solid #e6e6e6 !important;
 }
 
 .sp-home-scroll-sticky {
-  position: sticky !important;
-  top: 0 !important;
-  height: 100vh !important;
+  position: relative !important;
+  height: auto !important;
   width: 100% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: clamp(84px, 10vh, 130px) clamp(24px, 5vw, 56px) !important;
+  padding: clamp(88px, 11vh, 136px) clamp(24px, 5vw, 56px) !important;
   background-color: #ffffff !important;
   box-sizing: border-box !important;
-  overflow: hidden !important;
 }
 
 .sp-home-scroll-inner {
-  max-width: 960px !important;
+  max-width: 920px !important;
   margin: 0 auto !important;
   text-align: center !important;
 }
 
 .sp-home-scroll-text {
   font-family: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif !important;
-  font-size: clamp(26px, 3.1vw, 46px) !important;
+  font-size: clamp(25px, 2.85vw, 42px) !important;
   font-weight: 300 !important;
-  line-height: 1.32 !important;
+  line-height: 1.34 !important;
   letter-spacing: -0.015em !important;
   color: #2d2d2d !important;
   margin: 0 !important;
@@ -601,13 +599,8 @@ styles_and_scripts = """
 }
 
 @media (max-width: 900px) {
-  .sp-home-scroll-quote {
-    height: auto !important;
-  }
   .sp-home-scroll-sticky {
-    position: relative !important;
-    height: auto !important;
-    padding: 96px 24px !important;
+    padding: 72px 24px !important;
   }
 }
 
@@ -1879,18 +1872,9 @@ document.addEventListener('DOMContentLoaded', function () {
   function updateHomeQuote() {
     var rect = sec.getBoundingClientRect();
     var vh = window.innerHeight || 900;
-    var progress = 0;
-
-    if (window.innerWidth <= 900) {
-      var startY = vh * 0.88;
-      var endY = vh * 0.22;
-      progress = (startY - rect.top) / (startY - endY);
-    } else {
-      var startY = vh * 0.55;
-      var scrollable = Math.max(1, rect.height - vh);
-      var endY = -scrollable * 0.88;
-      progress = (startY - rect.top) / (startY - endY);
-    }
+    var startY = vh * 0.88;
+    var endY = vh * 0.28;
+    var progress = (startY - rect.top) / (startY - endY);
 
     progress = Math.min(1, Math.max(0, progress));
     var cursor = progress * (total + 2);
