@@ -59,21 +59,19 @@ hero_video_html = """
   <!-- Springs Caption Stage (100vh) -->
   <div class="sp-springs-hero-caption">
     
-    <!-- Middle-Left: Narrative text (Springs text-t1 positioning) -->
+    <!-- Middle-Left: Narrative text (Springs text-t1 positioning, clean without eyebrow) -->
     <div class="sp-springs-hero-narrative">
-      <span class="sp-springs-hero-eyebrow">SWISS ARCHITECTURAL RESIDENCES</span>
       <p class="sp-springs-hero-desc">
         We are a real estate developer in Switzerland, creating homes defined by quality, design, and a thoughtful approach to modern living.
       </p>
       <div class="sp-springs-hero-links">
-        <a href="our-projects.html" class="sp-springs-hero-btn-pill">
-          <span>OUR PROJECTS</span>
-          <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+        <a href="our-projects.html" class="sp-proj-btn sp-proj-btn--light">
+          <span>Our Projects</span>
+          <span class="arr">&rarr;</span>
         </a>
-        <a href="about-us.html" class="sp-springs-hero-btn-ghost">
-          <span>ABOUT US</span>
+        <a href="about-us.html" class="sp-proj-btn sp-proj-btn--light">
+          <span>About Us</span>
+          <span class="arr">&rarr;</span>
         </a>
       </div>
     </div>
@@ -135,11 +133,9 @@ springs_menu_html = """
     </div>
     
     <div class="sp-menu-top-right">
-      <a href="contact-us.html" class="sp-menu-top-contact">
-        <span>GET IN TOUCH</span>
-        <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
-          <path d="M1 11L11 1M11 1H3M11 1V9" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+      <a href="contact-us.html" class="sp-proj-btn sp-proj-btn--light sp-menu-top-contact">
+        <span>Get in Touch</span>
+        <span class="arr">&rarr;</span>
       </a>
     </div>
   </div>
@@ -567,6 +563,281 @@ styles_and_scripts = """
   }
 }
 
+
+
+/* ==========================================================================
+   SHOWCASE IMAGE UNDER "SHAPING EXCEPTIONAL LIVING"
+   Exact same size & proportions as original silverpine.ch:
+   80% viewport width (1152px at 1440px), 16:9 natural ratio (1152x648)
+   ========================================================================== */
+.sp-scroll-showcase-section .sp-intro-row {
+  width: 80% !important;
+  max-width: 1152px !important;
+  margin: 0 auto clamp(32px, 4vw, 64px) !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.sp-showcase-image-row {
+  width: 80% !important;
+  max-width: 1152px !important;
+  margin: 0 auto 70px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.sp-showcase-image-wrap {
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  overflow: hidden !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  position: relative !important;
+  background-color: #ebe8e2 !important;
+}
+
+.sp-showcase-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+  transition: transform 0.9s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
+}
+
+.sp-showcase-image-wrap:hover .sp-showcase-image {
+  transform: scale(1.02) !important;
+}
+
+@media (max-width: 980px) {
+  .sp-scroll-showcase-section .sp-intro-row,
+  .sp-showcase-image-row {
+    width: 88% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .sp-scroll-showcase-section .sp-intro-row,
+  .sp-showcase-image-row {
+    width: 90% !important;
+    padding: 0 !important;
+  }
+  .sp-showcase-image-row {
+    margin-bottom: 44px !important;
+  }
+}
+
+/* ==========================================================================
+   UNIFIED EDITORIAL BUTTON SYSTEM — MATCHING [Explore Domaine de Bellevue]
+   Ultra-delicate hairline underline + animated full hover sweep + arrow glide
+   ========================================================================== */
+.sp-proj-btn,
+.sp-tova-btn,
+.sp-insta-cta-btn,
+.sp-btn-gold,
+.sp-btn-outline-light,
+.sp-btn-submit-land,
+a.et_pb_button,
+.et_pb_button_module_wrapper a.et_pb_button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 8px 0 10px 0 !important;
+  border: none !important;
+  border-bottom: 1px solid #ded9d0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: #1c1c1a !important;
+  text-decoration: none !important;
+  line-height: 1.3 !important;
+  position: relative !important;
+  cursor: pointer !important;
+  transition: color 0.35s ease !important;
+  margin-top: 0 !important;
+}
+
+.sp-proj-btn::before,
+.sp-tova-btn::before,
+.sp-insta-cta-btn::before,
+a.et_pb_button::before {
+  display: none !important;
+  content: none !important;
+}
+
+.sp-proj-btn::after,
+.sp-tova-btn::after,
+.sp-insta-cta-btn::after,
+.sp-btn-gold::after,
+.sp-btn-outline-light::after,
+.sp-btn-submit-land::after,
+a.et_pb_button::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  bottom: -1px !important;
+  left: 0 !important;
+  right: auto !important;
+  top: auto !important;
+  width: 0 !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 1 !important;
+  background-color: #1c1c1a !important;
+  transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+.sp-proj-btn:hover,
+.sp-tova-btn:hover,
+.sp-insta-cta-btn:hover,
+.sp-btn-gold:hover,
+.sp-btn-outline-light:hover,
+.sp-btn-submit-land:hover,
+a.et_pb_button:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #1c1c1a !important;
+  transform: none !important;
+  box-shadow: none !important;
+  padding: 8px 0 10px 0 !important;
+}
+
+.sp-proj-btn:hover::after,
+.sp-tova-btn:hover::after,
+.sp-insta-cta-btn:hover::after,
+.sp-btn-gold:hover::after,
+.sp-btn-outline-light:hover::after,
+.sp-btn-submit-land:hover::after,
+a.et_pb_button:hover::after {
+  width: 100% !important;
+}
+
+.sp-proj-btn span.arr,
+.sp-tova-btn span.arr,
+.sp-insta-cta-btn span.arr,
+.sp-btn-gold span.arr,
+.sp-btn-outline-light span.arr,
+.sp-btn-submit-land span.arr,
+a.et_pb_button span.arr {
+  display: inline-block !important;
+  font-size: 15px !important;
+  font-weight: 300 !important;
+  color: #8e877e !important;
+  line-height: 1 !important;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), color 0.35s ease !important;
+}
+
+.sp-proj-btn:hover span.arr,
+.sp-tova-btn:hover span.arr,
+.sp-insta-cta-btn:hover span.arr,
+.sp-btn-gold:hover span.arr,
+.sp-btn-outline-light:hover span.arr,
+.sp-btn-submit-land:hover span.arr,
+a.et_pb_button:hover span.arr {
+  transform: translateX(8px) !important;
+  color: #1c1c1a !important;
+}
+
+/* Light-on-Dark variant (Home Hero, Off-Screen Menu, Dark Sections, Land Hero) */
+.sp-proj-btn--light,
+.sp-menu-top-contact,
+.sp-springs-hero .sp-proj-btn,
+.sp-land-hero .sp-btn-gold,
+.sp-land-hero .sp-btn-outline-light,
+.sp-dark-section .sp-proj-btn {
+  color: #f7f6f4 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.36) !important;
+  margin-bottom: 0 !important;
+}
+
+.sp-proj-btn--light::after,
+.sp-menu-top-contact::after,
+.sp-springs-hero .sp-proj-btn::after,
+.sp-land-hero .sp-btn-gold::after,
+.sp-land-hero .sp-btn-outline-light::after,
+.sp-dark-section .sp-proj-btn::after {
+  background-color: #ffffff !important;
+}
+
+.sp-proj-btn--light:hover,
+.sp-menu-top-contact:hover,
+.sp-springs-hero .sp-proj-btn:hover,
+.sp-land-hero .sp-btn-gold:hover,
+.sp-land-hero .sp-btn-outline-light:hover,
+.sp-dark-section .sp-proj-btn:hover {
+  color: #ffffff !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+}
+
+.sp-proj-btn--light span.arr,
+.sp-menu-top-contact span.arr,
+.sp-springs-hero .sp-proj-btn span.arr,
+.sp-land-hero .sp-btn-gold span.arr,
+.sp-land-hero .sp-btn-outline-light span.arr,
+.sp-dark-section .sp-proj-btn span.arr {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.sp-proj-btn--light:hover span.arr,
+.sp-menu-top-contact:hover span.arr,
+.sp-springs-hero .sp-proj-btn:hover span.arr,
+.sp-land-hero .sp-btn-gold:hover span.arr,
+.sp-land-hero .sp-btn-outline-light:hover span.arr,
+.sp-dark-section .sp-proj-btn:hover span.arr {
+  color: #ffffff !important;
+  transform: translateX(8px) !important;
+}
+
+/* Contact Form 7 Submit Inputs — same ultra-delicate editorial hairline aesthetic */
+input.wpcf7-submit,
+input[type="submit"].wpcf7-form-control {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 8px 0 10px 0 !important;
+  border: none !important;
+  border-bottom: 1px solid #ded9d0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: #1c1c1a !important;
+  cursor: pointer !important;
+  transition: border-color 0.35s ease, color 0.35s ease, letter-spacing 0.35s ease !important;
+  width: auto !important;
+}
+
+input.wpcf7-submit:hover,
+input[type="submit"].wpcf7-form-control:hover {
+  border-bottom-color: #1c1c1a !important;
+  color: #000000 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Spacing between hero editorial links */
+.sp-springs-hero-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 32px !important;
+  flex-wrap: wrap !important;
+}
 
 /* Biskoui Cookie Consent: Centered Bottom Bar so it never covers bottom-right headline */
 #biskoui-mount {
@@ -1197,6 +1468,16 @@ document.addEventListener('DOMContentLoaded', function () {
 """
 
 html = html.replace('</body>', styles_and_scripts + '\n</body>')
+
+
+# Ensure Tova About Us & Instagram buttons have exact [Explore Domaine de Bellevue] arrow span
+html = html.replace('<a href="about-us.html" class="sp-tova-btn">About Us</a>', '<a href="about-us.html" class="sp-tova-btn"><span>About Us</span><span class="arr">&rarr;</span></a>')
+html = re.sub(
+    r'(<a[^>]*class="sp-insta-cta-btn"[^>]*>)(.*?)(</a>)',
+    lambda m: m.group(1) + '<span>' + re.sub(r'<svg.*?</svg>', '', m.group(2), flags=re.DOTALL).strip() + '</span><span class="arr">&rarr;</span>' + m.group(3) if 'class="arr"' not in m.group(2) else m.group(0),
+    html,
+    flags=re.DOTALL
+)
 
 with open('index.html', 'w', encoding='utf-8') as f:
     f.write(html)
