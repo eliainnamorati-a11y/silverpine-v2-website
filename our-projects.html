@@ -1011,7 +1011,7 @@ body.sp-menu-locked [class*="cookie"] {
       background-color: var(--sp-white);
       border-bottom: 1px solid var(--sp-hairline);
       position: sticky;
-      top: 56px;
+      top: 64px;
       z-index: 40;
     }
 
@@ -1090,15 +1090,36 @@ body.sp-menu-locked [class*="cookie"] {
     }
 
     .sp-status-group-head-left {
-      padding: clamp(48px, 6vh, 72px) clamp(24px, 3.2vw, 44px) clamp(28px, 3.5vh, 40px);
+      padding: 16px clamp(24px, 3.2vw, 44px);
       border-right: 1px solid var(--sp-hairline);
+      display: flex;
+      align-items: center;
     }
 
     .sp-status-group-head-right {
-      padding: clamp(48px, 6vh, 72px) clamp(24px, 3.2vw, 44px) clamp(28px, 3.5vh, 40px);
+      padding: 16px clamp(24px, 3.2vw, 44px);
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .sp-status-divider-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sp-ink);
+      margin: 0;
+    }
+
+    .sp-status-divider-count {
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sp-subtle);
     }
 
     .sp-status-group-title {
@@ -1293,11 +1314,12 @@ body.sp-menu-locked [class*="cookie"] {
     }
 
     @media (max-width: 1024px) {
-      .sp-status-group-head,
       .sp-project-row {
         grid-template-columns: 1fr;
       }
-      .sp-status-group-head-left,
+      .sp-status-group-head-left {
+        border-right: none;
+      }
       .sp-project-row-media {
         border-right: none;
         border-bottom: 1px solid var(--sp-hairline);
@@ -1510,11 +1532,10 @@ body.sp-menu-locked [class*="cookie"] {
         <div class="sp-status-group-inner">
           <div class="sp-status-group-head sp-reveal">
             <div class="sp-status-group-head-left">
-              <span class="sp-eyebrow">Active Developments</span>
-              <h2 class="sp-status-group-title">In Progress</h2>
+              <h2 class="sp-status-divider-label">In Progress</h2>
             </div>
             <div class="sp-status-group-head-right">
-              <p class="sp-status-group-note">Active Swiss residential developments currently under construction or available for private acquisition along Lake Geneva and La C&ocirc;te.</p>
+              <span class="sp-status-divider-count">3 Projects</span>
             </div>
           </div>
 
@@ -1652,11 +1673,10 @@ body.sp-menu-locked [class*="cookie"] {
         <div class="sp-status-group-inner">
           <div class="sp-status-group-head sp-reveal">
             <div class="sp-status-group-head-left">
-              <span class="sp-eyebrow">Upcoming Releases</span>
-              <h2 class="sp-status-group-title">Coming Soon</h2>
+              <h2 class="sp-status-divider-label">Coming Soon</h2>
             </div>
             <div class="sp-status-group-head-right">
-              <p class="sp-status-group-note">Future architectural releases in prime Swiss locations currently in planning and private pre-registration.</p>
+              <span class="sp-status-divider-count">1 Project</span>
             </div>
           </div>
 
@@ -1712,11 +1732,10 @@ body.sp-menu-locked [class*="cookie"] {
         <div class="sp-status-group-inner">
           <div class="sp-status-group-head sp-reveal">
             <div class="sp-status-group-head-left">
-              <span class="sp-eyebrow">Delivered Landmarks</span>
-              <h2 class="sp-status-group-title">Completed</h2>
+              <h2 class="sp-status-divider-label">Completed</h2>
             </div>
             <div class="sp-status-group-head-right">
-              <p class="sp-status-group-note">Completed Swiss properties demonstrating our long-term dedication to craftsmanship, restoration, and enduring value.</p>
+              <span class="sp-status-divider-count">1 Project</span>
             </div>
           </div>
 
