@@ -48,9 +48,11 @@ html = re.sub(r'<script[^>]*fluid-cursor\.js[^>]*></script>', '', html)
 hero_video_html = """
 <!-- SPRINGS.ESTATE-STYLE LUXURY HERO (EXACT TEXT POSITIONING & VIDEO BACKGROUND) -->
 <section class="sp-springs-hero" id="sp-hero-section">
-  <!-- Original Silverpine.ch Hero Image (Lake & Swiss Alps Modern Residence) -->
+  <!-- Cinematic Video Background behind Home Hero -->
   <div class="sp-springs-hero-media">
-    <img src="assets/images/silverpine-s1.webp" alt="Silverpine Swiss Lakefront Architecture" class="sp-springs-hero-video" fetchpriority="high" />
+    <video autoplay muted loop playsinline poster="assets/images/silverpine-s1.webp" class="sp-springs-hero-video" preload="auto">
+      <source src="assets/video/domaine-de-bellevue-project.mp4" type="video/mp4" />
+    </video>
     <div class="sp-springs-hero-vignette"></div>
   </div>
 
@@ -312,7 +314,7 @@ styles_and_scripts = """
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
-  background-color: #121316 !important;
+  background-color: #2d2d2d !important;
   box-sizing: border-box !important;
 }
 
@@ -337,10 +339,10 @@ styles_and_scripts = """
   position: absolute !important;
   inset: 0 !important;
   background:
-    radial-gradient(ellipse at 85% 85%, rgba(18, 19, 22, 0.45) 0%, transparent 60%),
-    radial-gradient(ellipse at 15% 50%, rgba(18, 19, 22, 0.5) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(18, 19, 22, 0.45) 0%, rgba(18, 19, 22, 0.1) 40%, rgba(18, 19, 22, 0.72) 100%),
-    linear-gradient(90deg, rgba(18, 19, 22, 0.55) 0%, transparent 55%, rgba(18, 19, 22, 0.45) 100%) !important;
+    radial-gradient(ellipse at 85% 85%, rgba(32, 32, 32, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse at 15% 50%, rgba(32, 32, 32, 0.5) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(32, 32, 32, 0.45) 0%, rgba(32, 32, 32, 0.1) 40%, rgba(32, 32, 32, 0.72) 100%),
+    linear-gradient(90deg, rgba(32, 32, 32, 0.55) 0%, transparent 55%, rgba(32, 32, 32, 0.45) 100%) !important;
   z-index: 2 !important;
   pointer-events: none !important;
 }
@@ -384,7 +386,7 @@ styles_and_scripts = """
   font-weight: 300 !important;
   line-height: 1.55 !important;
   letter-spacing: -0.015em !important;
-  color: #f7f6f4 !important;
+  color: #ffffff !important;
   margin: 0 0 28px 0 !important;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5) !important;
 }
@@ -401,7 +403,7 @@ styles_and_scripts = """
   align-items: center !important;
   gap: 10px !important;
   background-color: #ffffff !important;
-  color: #121316 !important;
+  color: #2d2d2d !important;
   padding: 13px 26px !important;
   border-radius: 2px !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
@@ -415,7 +417,7 @@ styles_and_scripts = """
 }
 
 .sp-springs-hero-btn-pill:hover {
-  background-color: #1c1c1a !important;
+  background-color: #2d2d2d !important;
   color: #ffffff !important;
   transform: translateY(-2px) !important;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35) !important;
@@ -424,7 +426,7 @@ styles_and_scripts = """
 .sp-springs-hero-btn-ghost {
   display: inline-flex !important;
   align-items: center !important;
-  background-color: rgba(18, 19, 22, 0.3) !important;
+  background-color: rgba(32, 32, 32, 0.3) !important;
   color: #ffffff !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
@@ -482,11 +484,11 @@ styles_and_scripts = """
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  color: #f7f6f4 !important;
+  color: #ffffff !important;
   text-decoration: none !important;
   pointer-events: auto !important;
   z-index: 6 !important;
-  background: rgba(18, 19, 22, 0.25) !important;
+  background: rgba(32, 32, 32, 0.25) !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   transition: all 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
@@ -495,7 +497,7 @@ styles_and_scripts = """
 .sp-springs-hero-scroll-btn:hover {
   border-color: #ffffff !important;
   color: #ffffff !important;
-  background: rgba(18, 19, 22, 0.55) !important;
+  background: rgba(32, 32, 32, 0.55) !important;
   transform: translateY(4px) !important;
 }
 
@@ -574,7 +576,7 @@ styles_and_scripts = """
   border-radius: 0 !important;
   box-shadow: none !important;
   position: relative !important;
-  background-color: #ebe8e2 !important;
+  background-color: #ebebeb !important;
 }
 
 .sp-showcase-image {
@@ -626,7 +628,7 @@ a.et_pb_button,
   gap: 36px !important;
   padding: 8px 0 9px 0 !important;
   border: none !important;
-  border-bottom: 1px solid rgba(28, 28, 26, 0.35) !important;
+  border-bottom: 1px solid rgba(45, 45, 45, 0.35) !important;
   border-radius: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
@@ -638,7 +640,7 @@ a.et_pb_button,
   font-weight: 500 !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
-  color: #1c1c1a !important;
+  color: #2d2d2d !important;
   text-decoration: none !important;
   line-height: 1.25 !important;
   position: relative !important;
@@ -674,7 +676,7 @@ a.et_pb_button::after {
   margin: 0 !important;
   padding: 0 !important;
   opacity: 1 !important;
-  background-color: #1c1c1a !important;
+  background-color: #2d2d2d !important;
   transition: width 0.38s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
 }
 
@@ -713,7 +715,7 @@ a.et_pb_button span.arr {
   display: inline-block !important;
   font-size: 13px !important;
   font-weight: 400 !important;
-  color: #1c1c1a !important;
+  color: #2d2d2d !important;
   line-height: 1 !important;
   transition: transform 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99), color 0.35s ease !important;
 }
@@ -737,7 +739,7 @@ a.et_pb_button:hover span.arr {
 .sp-land-hero .sp-btn-gold,
 .sp-land-hero .sp-btn-outline-light,
 .sp-dark-section .sp-proj-btn {
-  color: #f7f6f4 !important;
+  color: #ffffff !important;
   border-bottom-color: rgba(255, 255, 255, 0.45) !important;
   margin-bottom: 0 !important;
 }
@@ -795,7 +797,7 @@ input[type="submit"].wpcf7-form-control {
   min-width: 185px !important;
   padding: 8px 0 9px 0 !important;
   border: none !important;
-  border-bottom: 1px solid rgba(28, 28, 26, 0.45) !important;
+  border-bottom: 1px solid rgba(45, 45, 45, 0.45) !important;
   border-radius: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
@@ -805,7 +807,7 @@ input[type="submit"].wpcf7-form-control {
   font-weight: 500 !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
-  color: #1c1c1a !important;
+  color: #2d2d2d !important;
   cursor: pointer !important;
   transition: border-color 0.35s ease, color 0.35s ease !important;
   width: auto !important;
@@ -813,7 +815,7 @@ input[type="submit"].wpcf7-form-control {
 
 input.wpcf7-submit:hover,
 input[type="submit"].wpcf7-form-control:hover {
-  border-bottom-color: #1c1c1a !important;
+  border-bottom-color: #2d2d2d !important;
   color: #000000 !important;
   background: transparent !important;
   background-color: transparent !important;
@@ -847,7 +849,7 @@ input[type="submit"].wpcf7-form-control:hover {
   font-style: normal !important;
 }
 .sp-expand-eyebrow {
-  color: #f7f6f4 !important;
+  color: #ffffff !important;
 }
 
 /* ==========================================================================
@@ -861,7 +863,7 @@ input[type="submit"].wpcf7-form-control:hover {
   display: flex !important;
   align-items: center !important;
   overflow: hidden !important;
-  background-color: #141518 !important;
+  background-color: #2d2d2d !important;
   padding: clamp(96px, 12vh, 160px) clamp(24px, 5vw, 64px) !important;
   box-sizing: border-box !important;
 }
@@ -885,8 +887,8 @@ input[type="submit"].wpcf7-form-control:hover {
   inset: 0 !important;
   z-index: 2 !important;
   background:
-    linear-gradient(90deg, rgba(18, 19, 22, 0.12) 0%, rgba(18, 19, 22, 0.42) 48%, rgba(18, 19, 22, 0.68) 100%),
-    linear-gradient(180deg, rgba(18, 19, 22, 0.38) 0%, rgba(18, 19, 22, 0.22) 50%, rgba(18, 19, 22, 0.56) 100%) !important;
+    linear-gradient(90deg, rgba(32, 32, 32, 0.12) 0%, rgba(32, 32, 32, 0.42) 48%, rgba(32, 32, 32, 0.68) 100%),
+    linear-gradient(180deg, rgba(32, 32, 32, 0.38) 0%, rgba(32, 32, 32, 0.22) 50%, rgba(32, 32, 32, 0.56) 100%) !important;
   pointer-events: none !important;
 }
 
@@ -1005,15 +1007,30 @@ input[type="submit"].wpcf7-form-control:hover {
   transform: scaleY(1) !important;
 }
 
-/* Current Projects: Continuous center hairline from header border to very bottom of section (zero gaps) */
+/* Current Projects: Full-bleed left-to-right horizontal lines & continuous center vertical hairline */
 .sp-projects-showcase-section {
   padding-top: 90px !important;
   padding-bottom: 0 !important;
-  border-bottom: 1px solid #dedbce !important;
+  border-bottom: 1px solid #e2e2e2 !important;
+  overflow-x: clip !important;
 }
 
 .sp-projects-section-header {
+  position: relative !important;
   margin-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+.sp-projects-section-header::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  transform: translateX(-50%) !important;
+  height: 1px !important;
+  background-color: #e2e2e2 !important;
+  pointer-events: none !important;
 }
 
 .sp-gallery-project {
@@ -1023,7 +1040,19 @@ input[type="submit"].wpcf7-form-control:hover {
 }
 
 .sp-gallery-project:not(:last-child) {
-  border-bottom: 1px solid #dedbce !important;
+  border-bottom: none !important;
+}
+
+.sp-gallery-project:not(:last-child)::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  transform: translateX(-50%) !important;
+  height: 1px !important;
+  background-color: #e2e2e2 !important;
+  pointer-events: none !important;
 }
 
 .sp-gallery-project:last-child {
@@ -1035,6 +1064,7 @@ input[type="submit"].wpcf7-form-control:hover {
   top: 0 !important;
   bottom: 0 !important;
   height: 100% !important;
+  background-color: #e2e2e2 !important;
 }
 
 @media (max-width: 980px) {
@@ -1125,7 +1155,7 @@ body.sp-menu-locked [class*="cookie"] {
   width: 100vw !important;
   height: 100vh !important;
   z-index: 1000000000 !important;
-  background-color: #121316 !important;
+  background-color: #2d2d2d !important;
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
@@ -1187,7 +1217,7 @@ body.sp-menu-locked [class*="cookie"] {
   display: inline-flex !important;
   align-items: center !important;
   gap: 10px !important;
-  color: #f7f6f4 !important;
+  color: #ffffff !important;
   padding: 8px 0 !important;
   transition: color 0.3s ease, transform 0.3s ease !important;
 }
@@ -1237,7 +1267,7 @@ body.sp-menu-locked [class*="cookie"] {
   justify-content: space-between !important;
   min-width: 170px !important;
   gap: 28px !important;
-  color: #f7f6f4 !important;
+  color: #ffffff !important;
   text-decoration: none !important;
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   font-size: 11px !important;
@@ -1280,7 +1310,7 @@ body.sp-menu-locked [class*="cookie"] {
   padding: 100px clamp(32px, 6vw, 100px) 40px !important;
   box-sizing: border-box !important;
   z-index: 5 !important;
-  background-color: #121316 !important;
+  background-color: #2d2d2d !important;
   clip-path: polygon(0 0, 0 0, 0 100%, 0 100%) !important;
   transform: translateX(-4%) !important;
   opacity: 0 !important;
@@ -1351,7 +1381,7 @@ body.sp-menu-locked [class*="cookie"] {
   font-weight: 300 !important;
   letter-spacing: -0.01em !important;
   line-height: 1.12 !important;
-  color: #e5e2dc !important;
+  color: #f0f0f0 !important;
   text-decoration: none !important;
   padding: 4px 0 !important;
   opacity: 1 !important;
@@ -1427,8 +1457,8 @@ body.sp-menu-locked [class*="cookie"] {
 .sp-menu-img-overlay {
   position: absolute !important;
   inset: 0 !important;
-  background: linear-gradient(90deg, rgba(18, 19, 22, 0.35) 0%, rgba(18, 19, 22, 0.05) 50%, rgba(18, 19, 22, 0.2) 100%),
-              linear-gradient(180deg, rgba(18, 19, 22, 0.25) 0%, transparent 40%, rgba(18, 19, 22, 0.35) 100%) !important;
+  background: linear-gradient(90deg, rgba(32, 32, 32, 0.35) 0%, rgba(32, 32, 32, 0.05) 50%, rgba(32, 32, 32, 0.2) 100%),
+              linear-gradient(180deg, rgba(32, 32, 32, 0.25) 0%, transparent 40%, rgba(32, 32, 32, 0.35) 100%) !important;
   pointer-events: none !important;
 }
 
@@ -1449,8 +1479,8 @@ body.sp-menu-locked [class*="cookie"] {
    ORIGINAL SILVERPINE WEBSITE FOOTER
    ========================================================================== */
 .sp-original-footer {
-  background-color: #121316 !important;
-  color: #c2bfb9 !important;
+  background-color: #2d2d2d !important;
+  color: #d8d8d8 !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
   padding: 80px 0 36px 0 !important;
   border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -1490,7 +1520,7 @@ body.sp-menu-locked [class*="cookie"] {
 .sp-footer-brand-desc {
   font-size: 14px !important;
   line-height: 1.7 !important;
-  color: #8c8983 !important;
+  color: #b8b8b8 !important;
   max-width: 320px !important;
   margin: 0 !important;
 }
@@ -1508,7 +1538,7 @@ body.sp-menu-locked [class*="cookie"] {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  color: #e5e2dc !important;
+  color: #f0f0f0 !important;
   text-decoration: none !important;
   transition: all 0.3s ease !important;
 }
@@ -1516,7 +1546,7 @@ body.sp-menu-locked [class*="cookie"] {
 .sp-footer-social-link:hover {
   background-color: #ffffff !important;
   border-color: #ffffff !important;
-  color: #121316 !important;
+  color: #2d2d2d !important;
   transform: translateY(-2px) !important;
 }
 
@@ -1526,7 +1556,7 @@ body.sp-menu-locked [class*="cookie"] {
   font-weight: 400 !important;
   letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
-  color: #f7f6f4 !important;
+  color: #ffffff !important;
   margin: 0 0 24px 0 !important;
 }
 
@@ -1541,7 +1571,7 @@ body.sp-menu-locked [class*="cookie"] {
 
 .sp-footer-nav-list a {
   font-size: 14px !important;
-  color: #a8a59f !important;
+  color: #cccccc !important;
   text-decoration: none !important;
   transition: color 0.25s ease, transform 0.25s ease !important;
   display: inline-block !important;
@@ -1555,12 +1585,12 @@ body.sp-menu-locked [class*="cookie"] {
 .sp-footer-address-block p {
   font-size: 14px !important;
   line-height: 1.7 !important;
-  color: #a8a59f !important;
+  color: #cccccc !important;
   margin: 0 0 16px 0 !important;
 }
 
 .sp-footer-address-block a {
-  color: #a8a59f !important;
+  color: #cccccc !important;
   text-decoration: none !important;
   transition: color 0.25s ease !important;
 }
@@ -1575,11 +1605,11 @@ body.sp-menu-locked [class*="cookie"] {
   justify-content: space-between !important;
   padding-top: 32px !important;
   font-size: 13px !important;
-  color: #6d6b66 !important;
+  color: #9a9a9a !important;
 }
 
 .sp-footer-bottom-bar a {
-  color: #8c8983 !important;
+  color: #b8b8b8 !important;
   text-decoration: none !important;
   transition: color 0.25s ease !important;
 }
@@ -1771,9 +1801,18 @@ html = re.sub(r'<div class="et_pb_row_13 et_pb_row.*?(?=<div class="et_pb_row_14
 # Remove Home project feature bullet lists for both Domaine de Bellevue and Villas du Vallon
 html = re.sub(r'<ul class="sp-feature-list">.*?</ul>', '', html, flags=re.DOTALL)
 
+# Unify legacy warm beige backgrounds to authentic silverpine.ch light grey (#f4f4f4) & cool neutral hairlines
+for _old, _new in [
+    ("#f7f6f2", "#f4f4f4"), ("#faf8f5", "#f4f4f4"), ("#f6f4ee", "#f4f4f4"),
+    ("#f9f4ee", "#f4f4f4"), ("#f5f4f0", "#f4f4f4"), ("#f7f5f0", "#f4f4f4"),
+    ("#dedbce", "#e2e2e2"), ("#ded9d0", "#e2e2e2"), ("#eeece6", "#e2e2e2"),
+    ("#ebe8e2", "#ebebeb"), ("#4b4944", "#555555"), ("#8a847b", "#80837f"),
+]:
+    html = html.replace(_old, _new).replace(_old.upper(), _new)
+
 # Remove any remaining inline gold/orange hex accents
-html = html.replace('#dfc888', '#f7f6f4')
-html = html.replace('#DFC888', '#f7f6f4')
+html = html.replace('#dfc888', '#ffffff')
+html = html.replace('#DFC888', '#ffffff')
 
 html = html.replace('<span class="arr">→</span>', '<span class="arr">&#8599;</span>')
 html = html.replace('<span class="arr">&rarr;</span>', '<span class="arr">&#8599;</span>')

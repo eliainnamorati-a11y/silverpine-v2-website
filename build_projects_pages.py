@@ -29,13 +29,13 @@ BASE_SYSTEM_CSS = f"""
 
     :root {{
       --sp-white: #ffffff;
-      --sp-ivory: #f6f4ee;
-      --sp-offwhite: #f7f6f2;
-      --sp-charcoal: #141518;
-      --sp-ink: #1c1c1a;
-      --sp-muted: #4b4944;
-      --sp-subtle: #8a847b;
-      --sp-hairline: #ded9d0;
+      --sp-ivory: #f4f4f4;
+      --sp-offwhite: #f4f4f4;
+      --sp-charcoal: #2d2d2d;
+      --sp-ink: #2d2d2d;
+      --sp-muted: #5a5a5a;
+      --sp-subtle: #80837f;
+      --sp-hairline: #e2e2e2;
       --font-display: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif;
       --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }}
@@ -82,7 +82,7 @@ BASE_SYSTEM_CSS = f"""
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       padding: 16px clamp(24px, 4vw, 56px);
-      border-bottom-color: rgba(28, 28, 26, 0.08);
+      border-bottom-color: rgba(45, 45, 45, 0.08);
     }}
 
     .sp-site-header.is-on-dark {{
@@ -93,7 +93,7 @@ BASE_SYSTEM_CSS = f"""
     }}
 
     .sp-site-header.is-scrolled.is-on-dark {{
-      background-color: rgba(20, 21, 24, 0.86);
+      background-color: rgba(45, 45, 45, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom-color: rgba(255, 255, 255, 0.08);
@@ -144,7 +144,7 @@ BASE_SYSTEM_CSS = f"""
       gap: 36px;
       padding: 8px 0 9px 0;
       border: none;
-      border-bottom: 1px solid rgba(28, 28, 26, 0.38);
+      border-bottom: 1px solid rgba(45, 45, 45, 0.38);
       border-radius: 0;
       background: transparent;
       font-family: var(--font-body);
@@ -152,7 +152,7 @@ BASE_SYSTEM_CSS = f"""
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #1c1c1a;
+      color: #2d2d2d;
       text-decoration: none;
       line-height: 1.25;
       position: relative;
@@ -166,7 +166,7 @@ BASE_SYSTEM_CSS = f"""
       left: 0;
       width: 0;
       height: 1.5px;
-      background-color: #1c1c1a;
+      background-color: #2d2d2d;
       transition: width 0.38s cubic-bezier(0.25, 0.74, 0.22, 0.99);
     }}
     .sp-proj-btn:hover::after {{ width: 100%; }}
@@ -174,7 +174,7 @@ BASE_SYSTEM_CSS = f"""
       display: inline-block;
       font-size: 13px;
       font-weight: 400;
-      color: #1c1c1a;
+      color: #2d2d2d;
       line-height: 1;
       transition: transform 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99), color 0.35s ease;
     }}
@@ -182,7 +182,7 @@ BASE_SYSTEM_CSS = f"""
 
     .sp-proj-btn--light,
     .sp-menu-top-contact {{
-      color: #f7f6f4 !important;
+      color: #ffffff !important;
       border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
       background: transparent !important;
       border-top: none !important;
@@ -318,7 +318,7 @@ BASE_SYSTEM_CSS = f"""
       color: #ffffff;
       padding: 8px 16px;
       border: 1px solid rgba(255, 255, 255, 0.34);
-      background: rgba(18, 19, 22, 0.32);
+      background: rgba(32, 32, 32, 0.32);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }}
@@ -406,7 +406,7 @@ BASE_SYSTEM_CSS = f"""
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: linear-gradient(180deg, rgba(18, 19, 22, 0.72) 0%, rgba(18, 19, 22, 0.66) 50%, rgba(18, 19, 22, 0.86) 100%);
+      background: linear-gradient(180deg, rgba(32, 32, 32, 0.72) 0%, rgba(32, 32, 32, 0.66) 50%, rgba(32, 32, 32, 0.86) 100%);
     }}
     .sp-inquiry-grid {{
       position: relative;
@@ -480,8 +480,8 @@ BASE_SYSTEM_CSS = f"""
       grid-column: 1 / -1;
       padding: 18px 22px;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(18, 19, 22, 0.65);
-      color: #f7f6f4;
+      background: rgba(32, 32, 32, 0.65);
+      color: #ffffff;
       font-size: 13.5px;
       line-height: 1.65;
     }}
@@ -717,6 +717,7 @@ our_projects_css = """
       border-bottom: 1px solid var(--sp-hairline);
     }
     .sp-project-row:last-child { border-bottom: none; }
+    .sp-project-row.is-hidden { display: none; }
 
     .sp-project-row-media {
       padding: clamp(32px, 4vw, 52px) clamp(24px, 3.2vw, 44px);
@@ -736,7 +737,7 @@ our_projects_css = """
       width: 100%;
       aspect-ratio: 16 / 11;
       overflow: hidden;
-      background-color: #e9e6df;
+      background-color: #ebebeb;
     }
 
     .sp-project-img-box img {
@@ -865,7 +866,7 @@ our_projects_css = """
       transition: background-color 0.35s ease;
     }
     .sp-reflect-card:last-child { border-right: 1px solid var(--sp-hairline); }
-    .sp-reflect-card:hover { background-color: rgba(246, 244, 238, 0.7); }
+    .sp-reflect-card:hover { background-color: rgba(244, 244, 244, 0.85); }
 
     .sp-reflect-name {
       font-family: var(--font-display);
@@ -1001,22 +1002,14 @@ our_projects_html = f"""<!DOCTYPE html>
     </div>
 
     <!-- ==================================================================
-         STATUS GROUP: IN PROGRESS (3 PROJECTS)
+         UNIFIED STATUS-SORTED PORTFOLIO LIST (IN PROGRESS -> COMING SOON -> COMPLETED)
          ================================================================== -->
-    <section class="sp-status-group" data-status-group="in-progress">
+    <section class="sp-status-group" style="background-color: #f4f4f4;">
       <div class="sp-status-group-frame">
         <div class="sp-status-group-inner">
-          <div class="sp-status-group-head sp-reveal">
-            <div class="sp-status-group-head-left">
-              <h2 class="sp-status-divider-label">In Progress</h2>
-            </div>
-            <div class="sp-status-group-head-right">
-              <span class="sp-status-divider-count">3 Projects</span>
-            </div>
-          </div>
 
-          <!-- Project 1: Domaine de Bellevue -->
-          <article class="sp-project-row sp-reveal">
+          <!-- Project 1: Domaine de Bellevue (In Progress) -->
+          <article class="sp-project-row sp-reveal" data-project-status="in-progress">
             <div class="sp-project-row-media">
               <a href="domaine-de-bellevue.html" class="sp-project-img-box">
                 <img src="assets/images/Domaine-de-Bellevue-Project.webp" alt="Domaine de Bellevue — Trélex, Switzerland" loading="lazy" />
@@ -1056,8 +1049,8 @@ our_projects_html = f"""<!DOCTYPE html>
             </div>
           </article>
 
-          <!-- Project 2: Villas du Vallon -->
-          <article class="sp-project-row sp-reveal">
+          <!-- Project 2: Villas du Vallon (In Progress) -->
+          <article class="sp-project-row sp-reveal" data-project-status="in-progress">
             <div class="sp-project-row-media">
               <a href="villas-de-vallon.html" class="sp-project-img-box">
                 <img src="assets/images/Villas-de-Vallon-project.webp" alt="Villas du Vallon — Nyon, Switzerland" loading="lazy" />
@@ -1097,8 +1090,8 @@ our_projects_html = f"""<!DOCTYPE html>
             </div>
           </article>
 
-          <!-- Project 3: Panorama House -->
-          <article class="sp-project-row sp-reveal">
+          <!-- Project 3: Panorama House (In Progress) -->
+          <article class="sp-project-row sp-reveal" data-project-status="in-progress">
             <div class="sp-project-row-media">
               <a href="#register-interest" class="sp-project-img-box">
                 <img src="assets/images/Copy-of-Copy-of-Copy-of-Brand-Proposal-3_cropped_processed_by_imagy.png" alt="Panorama House — Givrins, Switzerland" loading="lazy" />
@@ -1137,27 +1130,9 @@ our_projects_html = f"""<!DOCTYPE html>
               </div>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- ==================================================================
-         STATUS GROUP: COMING SOON (1 PROJECT)
-         ================================================================== -->
-    <section class="sp-status-group" data-status-group="coming-soon">
-      <div class="sp-status-group-frame">
-        <div class="sp-status-group-inner">
-          <div class="sp-status-group-head sp-reveal">
-            <div class="sp-status-group-head-left">
-              <h2 class="sp-status-divider-label">Coming Soon</h2>
-            </div>
-            <div class="sp-status-group-head-right">
-              <span class="sp-status-divider-count">1 Project</span>
-            </div>
-          </div>
-
-          <!-- Project 4: Clos de Tannay -->
-          <article class="sp-project-row sp-reveal">
+          <!-- Project 4: Clos de Tannay (Coming Soon) -->
+          <article class="sp-project-row sp-reveal" data-project-status="coming-soon">
             <div class="sp-project-row-media">
               <a href="#register-interest" class="sp-project-img-box">
                 <img src="assets/images/Clos-de-Tannay-thumb.webp" alt="Clos de Tannay — Tannay, Switzerland" loading="lazy" />
@@ -1196,27 +1171,9 @@ our_projects_html = f"""<!DOCTYPE html>
               </div>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- ==================================================================
-         STATUS GROUP: COMPLETED (1 PROJECT)
-         ================================================================== -->
-    <section class="sp-status-group" data-status-group="completed">
-      <div class="sp-status-group-frame">
-        <div class="sp-status-group-inner">
-          <div class="sp-status-group-head sp-reveal">
-            <div class="sp-status-group-head-left">
-              <h2 class="sp-status-divider-label">Completed</h2>
-            </div>
-            <div class="sp-status-group-head-right">
-              <span class="sp-status-divider-count">1 Project</span>
-            </div>
-          </div>
-
-          <!-- Project 5: The Manor of Coinsins -->
-          <article class="sp-project-row sp-reveal">
+          <!-- Project 5: The Manor of Coinsins (Completed) -->
+          <article class="sp-project-row sp-reveal" data-project-status="completed">
             <div class="sp-project-row-media">
               <div class="sp-project-img-box">
                 <img src="assets/images/Untitled-design-69.png" alt="The Manor of Coinsins — Coinsins, Switzerland" loading="lazy" />
@@ -1255,6 +1212,7 @@ our_projects_html = f"""<!DOCTYPE html>
               </div>
             </div>
           </article>
+
         </div>
       </div>
     </section>
@@ -1356,7 +1314,7 @@ our_projects_html = f"""<!DOCTYPE html>
   <script>
     document.addEventListener('DOMContentLoaded', function () {{
       const tabs = document.querySelectorAll('.sp-status-tab');
-      const groups = document.querySelectorAll('.sp-status-group');
+      const rows = document.querySelectorAll('[data-project-status]');
       tabs.forEach(function (tab) {{
         tab.addEventListener('click', function () {{
           const filter = this.getAttribute('data-status-filter');
@@ -1365,13 +1323,19 @@ our_projects_html = f"""<!DOCTYPE html>
             t.classList.toggle('is-active', active);
             t.setAttribute('aria-selected', active ? 'true' : 'false');
           }});
-          groups.forEach(function (g) {{
-            if (filter === 'all' || g.getAttribute('data-status-group') === filter) {{
-              g.classList.remove('is-hidden');
-            }} else {{
-              g.classList.add('is-hidden');
+          const visibleRows = [];
+          rows.forEach(function (row) {{
+            const show = (filter === 'all' || row.getAttribute('data-project-status') === filter);
+            row.classList.toggle('is-hidden', !show);
+            row.style.borderBottom = '';
+            if (show) {{
+              row.classList.add('is-visible');
+              visibleRows.push(row);
             }}
           }});
+          if (visibleRows.length) {{
+            visibleRows[visibleRows.length - 1].style.borderBottom = 'none';
+          }}
         }});
       }});
     }});
@@ -1513,7 +1477,7 @@ project_detail_css = """
     .sp-gal-item {
       position: relative;
       overflow: hidden;
-      background-color: #efece6;
+      background-color: #ebebeb;
       cursor: pointer;
     }
 
@@ -1572,7 +1536,7 @@ project_detail_css = """
       width: 100%;
       aspect-ratio: 4 / 4.8;
       overflow: hidden;
-      background-color: #e6e2da;
+      background-color: #e2e2e2;
       margin-bottom: 6px;
     }
     .sp-hl-img img {
@@ -1624,7 +1588,7 @@ project_detail_css = """
     .sp-location-map-wrap {
       min-height: 460px;
       position: relative;
-      background-color: #ece9e2;
+      background-color: #ebebeb;
     }
 
     .sp-location-map-wrap iframe {

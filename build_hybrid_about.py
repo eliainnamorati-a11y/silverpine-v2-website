@@ -59,14 +59,14 @@ about_html = f"""<!DOCTYPE html>
     }}
 
     :root {{
-      --sp-stone-hero: #c8c4bc;
+      --sp-stone-hero: #d8d8d8;
       --sp-white: #ffffff;
-      --sp-ivory-paper: #f6f4ee;
-      --sp-charcoal: #141518;
-      --sp-ink: #1c1c1a;
-      --sp-muted: #4b4944;
-      --sp-subtle: #8a847b;
-      --sp-hairline: #ded9d0;
+      --sp-ivory-paper: #f4f4f4;
+      --sp-charcoal: #2d2d2d;
+      --sp-ink: #2d2d2d;
+      --sp-muted: #555555;
+      --sp-subtle: #80837f;
+      --sp-hairline: #e2e2e2;
       --font-display: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif;
       --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }}
@@ -120,7 +120,7 @@ about_html = f"""<!DOCTYPE html>
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       padding: 16px clamp(24px, 4vw, 56px);
-      border-bottom-color: rgba(28, 28, 26, 0.08);
+      border-bottom-color: rgba(45, 45, 45, 0.08);
     }}
 
     .sp-site-header.is-on-dark {{
@@ -130,7 +130,7 @@ about_html = f"""<!DOCTYPE html>
       border-bottom-color: transparent;
     }}
     .sp-site-header.is-scrolled.is-on-dark {{
-      background-color: rgba(20, 21, 24, 0.86);
+      background-color: rgba(45, 45, 45, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom-color: rgba(255, 255, 255, 0.08);
@@ -238,7 +238,7 @@ about_html = f"""<!DOCTYPE html>
       gap: 36px;
       padding: 8px 0 9px 0;
       border: none;
-      border-bottom: 1px solid rgba(28, 28, 26, 0.38);
+      border-bottom: 1px solid rgba(45, 45, 45, 0.38);
       border-radius: 0;
       background: transparent;
       font-family: var(--font-body);
@@ -246,7 +246,7 @@ about_html = f"""<!DOCTYPE html>
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #1c1c1a;
+      color: #2d2d2d;
       text-decoration: none;
       line-height: 1.25;
       position: relative;
@@ -261,7 +261,7 @@ about_html = f"""<!DOCTYPE html>
       left: 0;
       width: 0;
       height: 1.5px;
-      background-color: #1c1c1a;
+      background-color: #2d2d2d;
       transition: width 0.38s cubic-bezier(0.25, 0.74, 0.22, 0.99);
     }}
 
@@ -273,7 +273,7 @@ about_html = f"""<!DOCTYPE html>
       display: inline-block;
       font-size: 13px;
       font-weight: 400;
-      color: #1c1c1a;
+      color: #2d2d2d;
       line-height: 1;
       transition: transform 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99), color 0.35s ease;
     }}
@@ -285,7 +285,7 @@ about_html = f"""<!DOCTYPE html>
 
     .sp-proj-btn--light,
     .sp-menu-top-contact {{
-      color: #f7f6f4 !important;
+      color: #ffffff !important;
       border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
       background: transparent !important;
       border-top: none !important;
@@ -534,7 +534,7 @@ about_html = f"""<!DOCTYPE html>
 
     .sp-scroll-word {{
       display: inline;
-      color: rgba(28, 28, 26, 0.14);
+      color: rgba(45, 45, 45, 0.14);
       will-change: color;
     }}
 
@@ -575,7 +575,7 @@ about_html = f"""<!DOCTYPE html>
     /* ========================================================================
        SECTION 3: IMAGE 2 EXACT PINNED SCROLL SLIDER ("WHAT WE DO")
        - 300vh scroll runway with 100vh sticky viewport
-       - PURE WHITE BACKGROUND (#ffffff) & DARK TEXT (#1c1c1a)
+       - PURE WHITE BACKGROUND (#ffffff) & DARK TEXT (#2d2d2d)
        - Live animated vertical scroll progress bar along center seam
        - Subtle diagonal hairline on left half
        - Text positioned DIRECTLY UNDER THE IMAGE (never cut off at far left)
@@ -611,7 +611,7 @@ about_html = f"""<!DOCTYPE html>
       bottom: 0;
       left: 50%;
       width: 1px;
-      background-color: #e6e2da;
+      background-color: #e2e2e2;
     }}
 
     .sp-wwd-progress-bar {{
@@ -663,7 +663,7 @@ about_html = f"""<!DOCTYPE html>
       width: 100%;
       aspect-ratio: 3 / 3.55;
       overflow: hidden;
-      background-color: #f3f1ec;
+      background-color: #f4f4f4;
       margin-bottom: 24px;
     }}
 
@@ -761,13 +761,13 @@ about_html = f"""<!DOCTYPE html>
 
     .sp-wwd-tab {{
       padding: clamp(22px, 3vh, 34px) clamp(24px, 3.8vw, 56px);
-      border-top: 1px solid #e6e2da;
+      border-top: 1px solid #e2e2e2;
       cursor: pointer;
       transition: background-color 0.35s ease;
     }}
 
     .sp-wwd-tab:last-child {{
-      border-bottom: 1px solid #e6e2da;
+      border-bottom: 1px solid #e2e2e2;
     }}
 
     .sp-wwd-tab-kicker {{
@@ -809,7 +809,7 @@ about_html = f"""<!DOCTYPE html>
 
     /* ========================================================================
        SECTION 4: IMAGE 3 EXACT FORMAT & SKETCH DRAW-IN LOAD EFFECT ("OUR HISTORY")
-       - Warm ivory paper (#f6f4ee) + dappled leaf shadows top-right
+       - Warm ivory paper (#f4f4f4) + dappled leaf shadows top-right
        - Real hand-drawn ink villa sketch video (assets/sketch/sketch-drawing.mp4)
          with mix-blend-mode: multiply drawing itself on scroll into view!
        - Full-width horizontal hairline + subtle top diagonal hairline
@@ -867,16 +867,18 @@ about_html = f"""<!DOCTYPE html>
       display: block;
     }}
 
-    /* Architectural ink sketch (left 62% width, exact Image 3 overlap + draw-in video!) */
+    /* Architectural ink sketch (cleanly framed in left 44% — zero text overlap & seamless multiply blend on #f4f4f4!) */
     .sp-bespoke-sketch-wrap {{
       position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-48%);
-      width: 62%;
+      left: 2%;
+      top: 52%;
+      transform: translateY(-50%);
+      width: 44%;
+      max-width: 610px;
       z-index: 3;
       mix-blend-mode: multiply;
       pointer-events: none;
+      overflow: hidden;
     }}
 
     .sp-bespoke-sketch-video {{
@@ -885,9 +887,11 @@ about_html = f"""<!DOCTYPE html>
       display: block;
       aspect-ratio: 1718 / 1258;
       object-fit: contain;
+      filter: grayscale(100%) contrast(1.12) brightness(1.09);
+      clip-path: inset(2px 2px 2px 18px);
     }}
 
-    /* Right-half editorial column aligned cleanly with Image 3 */
+    /* Right-half editorial column aligned cleanly with clear separation from sketch */
     .sp-bespoke-content {{
       position: relative;
       z-index: 5;
@@ -901,6 +905,7 @@ about_html = f"""<!DOCTYPE html>
 
     .sp-bespoke-right {{
       grid-column: 2 / 3;
+      padding-left: clamp(24px, 3vw, 48px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -936,7 +941,7 @@ about_html = f"""<!DOCTYPE html>
     .sp-bespoke-col p {{
       font-size: 13px;
       line-height: 1.7;
-      color: #2c2b28;
+      color: #2d2d2d;
       margin: 0 0 14px 0;
       font-weight: 400;
     }}
@@ -1042,7 +1047,7 @@ about_html = f"""<!DOCTYPE html>
     }}
 
     .sp-team-col:hover {{
-      background-color: rgba(246, 244, 238, 0.7);
+      background-color: rgba(244, 244, 244, 0.85);
     }}
 
     .sp-team-photo-link {{
@@ -1119,7 +1124,7 @@ about_html = f"""<!DOCTYPE html>
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: linear-gradient(180deg, rgba(18, 19, 22, 0.62) 0%, rgba(18, 19, 22, 0.5) 50%, rgba(18, 19, 22, 0.84) 100%);
+      background: linear-gradient(180deg, rgba(32, 32, 32, 0.62) 0%, rgba(32, 32, 32, 0.5) 50%, rgba(32, 32, 32, 0.84) 100%);
     }}
 
     .sp-partnership-content {{
@@ -1311,7 +1316,7 @@ about_html = f"""<!DOCTYPE html>
           <div class="sp-wwd-center-line"></div>
           <div class="sp-wwd-progress-bar" id="spWwdProgress"></div>
           <svg class="sp-wwd-diag-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
-            <line x1="0" y1="900" x2="720" y2="0" stroke="rgba(28,28,26,0.06)" stroke-width="1" />
+            <line x1="0" y1="900" x2="720" y2="0" stroke="rgba(45,45,45,0.06)" stroke-width="1" />
           </svg>
         </div>
 
@@ -1319,7 +1324,7 @@ about_html = f"""<!DOCTYPE html>
           <!-- Left Column: Image + Description directly underneath -->
           <div class="sp-wwd-left">
             <div>
-              <span class="sp-eyebrow" style="color: #1c1c1a;">What We Do</span>
+              <span class="sp-eyebrow" style="color: #2d2d2d;">What We Do</span>
             </div>
 
             <div class="sp-wwd-media-stack">
@@ -1401,7 +1406,7 @@ about_html = f"""<!DOCTYPE html>
       <div class="sp-bespoke-geo" aria-hidden="true">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
           <line x1="0" y1="450" x2="1440" y2="450" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
-          <line x1="0" y1="450" x2="1440" y2="0" stroke="rgba(28,28,26,0.07)" stroke-width="1" />
+          <line x1="0" y1="450" x2="1440" y2="0" stroke="rgba(45,45,45,0.07)" stroke-width="1" />
         </svg>
       </div>
 
@@ -1737,7 +1742,7 @@ about_html = f"""<!DOCTYPE html>
           wordSpans.forEach(function (span, idx) {{
             const local = Math.min(1, Math.max(0, (cursor - idx) / 1.8));
             const alpha = (0.14 + local * 0.86).toFixed(3);
-            span.style.color = 'rgba(28, 28, 26, ' + alpha + ')';
+            span.style.color = 'rgba(45, 45, 45, ' + alpha + ')';
           }});
 
           if (quoteAuthor) {{
