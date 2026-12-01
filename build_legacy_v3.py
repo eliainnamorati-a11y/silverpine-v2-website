@@ -67,11 +67,11 @@ hero_video_html = """
       <div class="sp-springs-hero-links">
         <a href="our-projects.html" class="sp-proj-btn sp-proj-btn--light">
           <span>Our Projects</span>
-          <span class="arr">&rarr;</span>
+          <span class="arr">&#8599;</span>
         </a>
         <a href="about-us.html" class="sp-proj-btn sp-proj-btn--light">
           <span>About Us</span>
-          <span class="arr">&rarr;</span>
+          <span class="arr">&#8599;</span>
         </a>
       </div>
     </div>
@@ -135,7 +135,7 @@ springs_menu_html = """
     <div class="sp-menu-top-right">
       <a href="contact-us.html" class="sp-proj-btn sp-proj-btn--light sp-menu-top-contact">
         <span>Get in Touch</span>
-        <span class="arr">&rarr;</span>
+        <span class="arr">&#8599;</span>
       </a>
     </div>
   </div>
@@ -381,7 +381,7 @@ styles_and_scripts = """
   top: 50% !important;
   transform: translateY(-50%) !important;
   left: clamp(28px, 6vw, 90px) !important;
-  max-width: clamp(280px, 26vw, 410px) !important;
+  max-width: clamp(320px, 31vw, 450px) !important;
   box-sizing: border-box !important;
   pointer-events: auto !important;
   z-index: 6 !important;
@@ -629,8 +629,7 @@ styles_and_scripts = """
 }
 
 /* ==========================================================================
-   UNIFIED EDITORIAL BUTTON SYSTEM — MATCHING [Explore Domaine de Bellevue]
-   Ultra-delicate hairline underline + animated full hover sweep + arrow glide
+   UNIFIED EDITORIAL BUTTON SYSTEM — EXACT IMAGE 3 STYLE (LABEL     ↗ / LINE)
    ========================================================================== */
 .sp-proj-btn,
 .sp-tova-btn,
@@ -642,10 +641,12 @@ a.et_pb_button,
 .et_pb_button_module_wrapper a.et_pb_button {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 16px !important;
-  padding: 8px 0 10px 0 !important;
+  justify-content: space-between !important;
+  min-width: 175px !important;
+  gap: 36px !important;
+  padding: 8px 0 9px 0 !important;
   border: none !important;
-  border-bottom: 1px solid #ded9d0 !important;
+  border-bottom: 1px solid rgba(28, 28, 26, 0.35) !important;
   border-radius: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
@@ -653,16 +654,16 @@ a.et_pb_button,
   -webkit-backdrop-filter: none !important;
   box-shadow: none !important;
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-  font-size: 11.5px !important;
+  font-size: 11px !important;
   font-weight: 500 !important;
-  letter-spacing: 0.18em !important;
+  letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: #1c1c1a !important;
   text-decoration: none !important;
-  line-height: 1.3 !important;
+  line-height: 1.25 !important;
   position: relative !important;
   cursor: pointer !important;
-  transition: color 0.35s ease !important;
+  transition: color 0.35s ease, border-color 0.35s ease !important;
   margin-top: 0 !important;
 }
 
@@ -689,12 +690,12 @@ a.et_pb_button::after {
   right: auto !important;
   top: auto !important;
   width: 0 !important;
-  height: 1px !important;
+  height: 1.5px !important;
   margin: 0 !important;
   padding: 0 !important;
   opacity: 1 !important;
   background-color: #1c1c1a !important;
-  transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1) !important;
+  transition: width 0.38s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
 }
 
 .sp-proj-btn:hover,
@@ -706,10 +707,10 @@ a.et_pb_button::after {
 a.et_pb_button:hover {
   background: transparent !important;
   background-color: transparent !important;
-  color: #1c1c1a !important;
+  color: #000000 !important;
   transform: none !important;
   box-shadow: none !important;
-  padding: 8px 0 10px 0 !important;
+  padding: 8px 0 9px 0 !important;
 }
 
 .sp-proj-btn:hover::after,
@@ -730,11 +731,11 @@ a.et_pb_button:hover::after {
 .sp-btn-submit-land span.arr,
 a.et_pb_button span.arr {
   display: inline-block !important;
-  font-size: 15px !important;
-  font-weight: 300 !important;
-  color: #8e877e !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #1c1c1a !important;
   line-height: 1 !important;
-  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), color 0.35s ease !important;
+  transition: transform 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99), color 0.35s ease !important;
 }
 
 .sp-proj-btn:hover span.arr,
@@ -744,25 +745,27 @@ a.et_pb_button span.arr {
 .sp-btn-outline-light:hover span.arr,
 .sp-btn-submit-land:hover span.arr,
 a.et_pb_button:hover span.arr {
-  transform: translateX(8px) !important;
-  color: #1c1c1a !important;
+  transform: translate(3px, -3px) !important;
+  color: #000000 !important;
 }
 
-/* Light-on-Dark variant (Home Hero, Off-Screen Menu, Dark Sections, Land Hero) */
+/* Light-on-Dark variant (Home Hero, Dream Section, Off-Screen Menu, Dark Sections) */
 .sp-proj-btn--light,
 .sp-menu-top-contact,
 .sp-springs-hero .sp-proj-btn,
+.sp-dream-cta-section .sp-proj-btn,
 .sp-land-hero .sp-btn-gold,
 .sp-land-hero .sp-btn-outline-light,
 .sp-dark-section .sp-proj-btn {
   color: #f7f6f4 !important;
-  border-bottom-color: rgba(255, 255, 255, 0.36) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.45) !important;
   margin-bottom: 0 !important;
 }
 
 .sp-proj-btn--light::after,
 .sp-menu-top-contact::after,
 .sp-springs-hero .sp-proj-btn::after,
+.sp-dream-cta-section .sp-proj-btn::after,
 .sp-land-hero .sp-btn-gold::after,
 .sp-land-hero .sp-btn-outline-light::after,
 .sp-dark-section .sp-proj-btn::after {
@@ -772,54 +775,59 @@ a.et_pb_button:hover span.arr {
 .sp-proj-btn--light:hover,
 .sp-menu-top-contact:hover,
 .sp-springs-hero .sp-proj-btn:hover,
+.sp-dream-cta-section .sp-proj-btn:hover,
 .sp-land-hero .sp-btn-gold:hover,
 .sp-land-hero .sp-btn-outline-light:hover,
 .sp-dark-section .sp-proj-btn:hover {
   color: #ffffff !important;
   background: transparent !important;
   background-color: transparent !important;
-  border-color: rgba(255, 255, 255, 0.36) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
 }
 
 .sp-proj-btn--light span.arr,
 .sp-menu-top-contact span.arr,
 .sp-springs-hero .sp-proj-btn span.arr,
+.sp-dream-cta-section .sp-proj-btn span.arr,
 .sp-land-hero .sp-btn-gold span.arr,
 .sp-land-hero .sp-btn-outline-light span.arr,
 .sp-dark-section .sp-proj-btn span.arr {
-  color: rgba(255, 255, 255, 0.65) !important;
+  color: #ffffff !important;
 }
 
 .sp-proj-btn--light:hover span.arr,
 .sp-menu-top-contact:hover span.arr,
 .sp-springs-hero .sp-proj-btn:hover span.arr,
+.sp-dream-cta-section .sp-proj-btn:hover span.arr,
 .sp-land-hero .sp-btn-gold:hover span.arr,
 .sp-land-hero .sp-btn-outline-light:hover span.arr,
 .sp-dark-section .sp-proj-btn:hover span.arr {
   color: #ffffff !important;
-  transform: translateX(8px) !important;
+  transform: translate(3px, -3px) !important;
 }
 
-/* Contact Form 7 Submit Inputs — same ultra-delicate editorial hairline aesthetic */
+/* Contact Form 7 Submit Inputs — same Image 3 crisp bottom-line aesthetic */
 input.wpcf7-submit,
 input[type="submit"].wpcf7-form-control {
   display: inline-flex !important;
   align-items: center !important;
-  padding: 8px 0 10px 0 !important;
+  justify-content: space-between !important;
+  min-width: 185px !important;
+  padding: 8px 0 9px 0 !important;
   border: none !important;
-  border-bottom: 1px solid #ded9d0 !important;
+  border-bottom: 1px solid rgba(28, 28, 26, 0.45) !important;
   border-radius: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
   box-shadow: none !important;
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  font-size: 11.5px !important;
+  font-size: 11px !important;
   font-weight: 500 !important;
-  letter-spacing: 0.18em !important;
+  letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: #1c1c1a !important;
   cursor: pointer !important;
-  transition: border-color 0.35s ease, color 0.35s ease, letter-spacing 0.35s ease !important;
+  transition: border-color 0.35s ease, color 0.35s ease !important;
   width: auto !important;
 }
 
@@ -838,7 +846,6 @@ input[type="submit"].wpcf7-form-control:hover {
   gap: 32px !important;
   flex-wrap: wrap !important;
 }
-
 
 /* ==========================================================================
    HOME FULL-BLEED ARCHITECTURAL STATEMENT (Dream Home Process)
@@ -1603,10 +1610,10 @@ html = html.replace('</body>', styles_and_scripts + '\n</body>')
 
 
 # Ensure Tova About Us & Instagram buttons have exact [Explore Domaine de Bellevue] arrow span
-html = html.replace('<a href="about-us.html" class="sp-tova-btn">About Us</a>', '<a href="about-us.html" class="sp-tova-btn"><span>About Us</span><span class="arr">&rarr;</span></a>')
+html = html.replace('<a href="about-us.html" class="sp-tova-btn">About Us</a>', '<a href="about-us.html" class="sp-tova-btn"><span>About Us</span><span class="arr">&#8599;</span></a>')
 html = re.sub(
     r'(<a[^>]*class="sp-insta-cta-btn"[^>]*>)(.*?)(</a>)',
-    lambda m: m.group(1) + '<span>' + re.sub(r'<svg.*?</svg>', '', m.group(2), flags=re.DOTALL).strip() + '</span><span class="arr">&rarr;</span>' + m.group(3) if 'class="arr"' not in m.group(2) else m.group(0),
+    lambda m: m.group(1) + '<span>' + re.sub(r'<svg.*?</svg>', '', m.group(2), flags=re.DOTALL).strip() + '</span><span class="arr">&#8599;</span>' + m.group(3) if 'class="arr"' not in m.group(2) else m.group(0),
     html,
     flags=re.DOTALL
 )
@@ -1636,7 +1643,7 @@ dream_cta_html = """
       <div class="sp-dream-cta-action">
         <a href="about-us.html" class="sp-proj-btn sp-proj-btn--light">
           <span>About Us</span>
-          <span class="arr">&rarr;</span>
+          <span class="arr">&#8599;</span>
         </a>
       </div>
     </div>
@@ -1650,6 +1657,8 @@ if m_tova_top:
     html = html[:m_tova_top.start()] + html[m_tova_top.end():]
 html = html.replace('<section class="sp-tova-editorial-section"', dream_cta_html + '\n<section class="sp-tova-editorial-section"', 1)
 
+html = html.replace('<span class="arr">→</span>', '<span class="arr">&#8599;</span>')
+html = html.replace('<span class="arr">&rarr;</span>', '<span class="arr">&#8599;</span>')
 with open('index.html', 'w', encoding='utf-8') as f:
     f.write(html)
 
