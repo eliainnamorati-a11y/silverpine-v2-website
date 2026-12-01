@@ -1,5 +1,6 @@
 import re
 import os
+from shared_springs_header import make_springs_header, SPRINGS_HEADER_CSS, SPRINGS_HEADER_JS
 
 with open('index-legacy.html', 'r', encoding='utf-8') as f:
     html = f.read()
@@ -205,9 +206,13 @@ springs_menu_html = """
 </div>
 """
 
-m_menu = re.search(r'(<div class=\"et_pb_section_1_tb_header et_pb_section.*?)(</header>)', html, re.DOTALL)
-if m_menu:
-    html = html[:m_menu.start(1)] + springs_menu_html + html[m_menu.start(2):]
+m_header = re.search(r'<header class="et-l et-l--header">.*?</header>', html, re.DOTALL)
+if m_header:
+    html = html[:m_header.start()] + make_springs_header("index.html", start_dark=True) + "\n" + springs_menu_html + html[m_header.end():]
+else:
+    m_menu = re.search(r'(<div class="et_pb_section_1_tb_header et_pb_section.*?)(</header>)', html, re.DOTALL)
+    if m_menu:
+        html = html[:m_menu.start(1)] + springs_menu_html + html[m_menu.start(2):]
 
 # -------------------------------------------------------------------------
 # 4. Footer: Authentic Original Silverpine Footer
@@ -1740,7 +1745,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 """
 
-html = html.replace('</body>', styles_and_scripts + '\n</body>')
+html = html.replace('</body>', '<style id="sp-springs-header-styles">' + SPRINGS_HEADER_CSS + '</style>\n' + styles_and_scripts + '\n' + SPRINGS_HEADER_JS + '\n</body>')
 
 
 # Ensure Tova About Us & Instagram buttons have exact [Explore Domaine de Bellevue] arrow span

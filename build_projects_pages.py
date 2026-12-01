@@ -6,6 +6,7 @@ with open('build_legacy_v3.py', 'r', encoding='utf-8') as f:
     v3_code = f.read()
 
 from build_legacy_v3 import springs_menu_html, original_footer_html
+from shared_springs_header import make_springs_header, SPRINGS_HEADER_CSS, SPRINGS_HEADER_JS
 
 menu_css_start = v3_code.find("/* ==========================================================================\n   SPRINGS.ESTATE-STYLE OFF-SCREEN MENU")
 footer_css_end = v3_code.find("</style>", menu_css_start)
@@ -493,35 +494,15 @@ BASE_SYSTEM_CSS = f"""
       .sp-inquiry-grid, .sp-inquiry-form {{ grid-template-columns: 1fr; }}
     }}
 
+    {SPRINGS_HEADER_CSS}
     {shared_menu_footer_css}
 """
 
 def make_header(lang_path):
-    return f"""
-  <header class="sp-site-header is-on-dark" id="spSiteHeader">
-    <a href="index.html" class="sp-header-logo" aria-label="Silverpine Home">
-      <img src="assets/images/Silverpine-logo.webp" alt="Silverpine Logo" />
-    </a>
-    <div class="sp-header-right">
-      <div class="sp-lang-switcher" aria-label="Language selection">
-        <span class="sp-lang-link is-active">EN</span>
-        <span class="sp-lang-divider">|</span>
-        <a href="fr/{lang_path}" class="sp-lang-link" title="Français">FR</a>
-        <span class="sp-lang-divider">|</span>
-        <a href="de/{lang_path}" class="sp-lang-link" title="Deutsch">DE</a>
-      </div>
-      <button class="sp-menu-toggle" aria-label="Open menu">
-        <svg viewBox="0 0 32 12" fill="none" stroke="currentColor" stroke-width="1.35">
-          <line x1="1" y1="2" x2="31" y2="2" />
-          <line x1="1" y1="10" x2="31" y2="10" />
-        </svg>
-      </button>
-    </div>
-  </header>
-  {springs_menu_html}
-"""
+    return make_springs_header(lang_path, start_dark=True) + "\n" + springs_menu_html
 
 SHARED_PAGE_JS = f"""
+  {SPRINGS_HEADER_JS}
   {shared_menu_js}
   <script>
     document.addEventListener('DOMContentLoaded', function () {{
@@ -581,7 +562,7 @@ our_projects_css = """
       background-color: var(--sp-white);
       border-bottom: 1px solid var(--sp-hairline);
       position: sticky;
-      top: 64px;
+      top: 60px;
       z-index: 40;
     }
 

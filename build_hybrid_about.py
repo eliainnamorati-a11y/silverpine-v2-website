@@ -6,6 +6,7 @@ with open('build_legacy_v3.py', 'r', encoding='utf-8') as f:
     v3_code = f.read()
 
 from build_legacy_v3 import springs_menu_html, original_footer_html
+from shared_springs_header import make_springs_header, SPRINGS_HEADER_CSS, SPRINGS_HEADER_JS
 
 menu_css_start = v3_code.find("/* ==========================================================================\n   SPRINGS.ESTATE-STYLE OFF-SCREEN MENU")
 footer_css_end = v3_code.find("</style>", menu_css_start)
@@ -1222,34 +1223,15 @@ about_html = f"""<!DOCTYPE html>
     }}
 
     /* ========================================================================
-       SHARED SPRINGS OFF-SCREEN MENU & AUTHENTIC ORIGINAL SILVERPINE FOOTER
+       SHARED SPRINGS FROSTED HEADER, OFF-SCREEN MENU & ORIGINAL SILVERPINE FOOTER
        ======================================================================== */
+    {SPRINGS_HEADER_CSS}
     {shared_menu_footer_css}
   </style>
 </head>
 <body>
 
-  <!-- Consistent Floating Header -->
-  <header class="sp-site-header" id="spSiteHeader">
-    <a href="index.html" class="sp-header-logo" aria-label="Silverpine Home">
-      <img src="assets/images/Silverpine-logo.webp" alt="Silverpine Logo" />
-    </a>
-    <div class="sp-header-right">
-      <div class="sp-lang-switcher" aria-label="Language selection">
-        <span class="sp-lang-link is-active">EN</span>
-        <span class="sp-lang-divider">|</span>
-        <a href="fr/about-us.html" class="sp-lang-link" title="Français">FR</a>
-        <span class="sp-lang-divider">|</span>
-        <a href="de/about-us.html" class="sp-lang-link" title="Deutsch">DE</a>
-      </div>
-      <button class="sp-menu-toggle" aria-label="Open menu">
-        <svg viewBox="0 0 32 12" fill="none" stroke="currentColor" stroke-width="1.35">
-          <line x1="1" y1="2" x2="31" y2="2" />
-          <line x1="1" y1="10" x2="31" y2="10" />
-        </svg>
-      </button>
-    </div>
-  </header>
+  {make_springs_header("about-us.html", start_dark=True)}
 
   <!-- Springs.estate Off-Screen Navigation Menu -->
   {springs_menu_html}
@@ -1557,7 +1539,8 @@ about_html = f"""<!DOCTYPE html>
   <!-- Authentic Original Silverpine 4-Column Footer -->
   {original_footer_html}
 
-  <!-- Shared Springs Off-Screen Menu Script -->
+  <!-- Shared Springs Header & Off-Screen Menu Scripts -->
+  {SPRINGS_HEADER_JS}
   {shared_menu_js}
 
   <!-- About Page Engines: Scroll-Pinned What We Do, Auto-Drawing Architectural Sketch, Adaptive Header -->
