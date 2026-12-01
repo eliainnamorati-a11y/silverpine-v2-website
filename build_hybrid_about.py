@@ -344,7 +344,7 @@ about_html = f"""<!DOCTYPE html>
     }}
 
     /* ========================================================================
-       SECTION 1: LENVAL-INSPIRED WARM STONE SUNLIT EDITORIAL HERO
+       SECTION 1: EDITORIAL WARM STONE SUNLIT EDITORIAL HERO
        ======================================================================== */
     .sp-about-hero {{
       position: relative;
@@ -358,7 +358,7 @@ about_html = f"""<!DOCTYPE html>
       overflow: hidden;
     }}
 
-    /* Sunlit organic architectural shadow video (from Lenval About design) */
+    /* Sunlit organic architectural shadow video (subtle architectural sunlight) */
     .sp-hero-shadow-wrap {{
       position: absolute;
       inset: 0;
@@ -376,7 +376,7 @@ about_html = f"""<!DOCTYPE html>
       filter: contrast(1.06) brightness(1.04);
     }}
 
-    /* Subtle architectural vertical grid lines (Lenval + TØVA homage) */
+    /* Subtle architectural vertical grid lines (Swiss architectural grid) */
     .sp-grid-lines {{
       position: absolute;
       inset: 0;
@@ -477,7 +477,7 @@ about_html = f"""<!DOCTYPE html>
     }}
 
     /* ========================================================================
-       SECTION 2: DARK CHARCOAL FOUNDER PHILOSOPHY INTERLUDE (Lenval Signature)
+       SECTION 2: DARK CHARCOAL FOUNDER PHILOSOPHY INTERLUDE (Founder Manifesto)
        ======================================================================== */
     .sp-philosophy-section {{
       position: relative;
@@ -562,7 +562,7 @@ about_html = f"""<!DOCTYPE html>
     }}
 
     /* ========================================================================
-       SECTION 3: INTERACTIVE "WHAT WE DO" PILLARS (Lenval + Springs imageClipIn)
+       SECTION 3: INTERACTIVE "WHAT WE DO" PILLARS (Interactive Pillar Showcase)
        ======================================================================== */
     .sp-pillars-section {{
       background-color: var(--sp-offwhite);
@@ -976,7 +976,7 @@ about_html = f"""<!DOCTYPE html>
     }}
 
     /* ========================================================================
-       SECTION 7: FULL-BLEED ARCHITECTURAL PARTNERSHIP INTERLUDE (Lenval Finale)
+       SECTION 7: FULL-BLEED ARCHITECTURAL PARTNERSHIP INTERLUDE (Swiss Partnership Finale)
        ======================================================================== */
     .sp-partnership-section {{
       position: relative;
@@ -1177,7 +1177,7 @@ about_html = f"""<!DOCTYPE html>
 
   <main>
 
-    <!-- SECTION 1: WARM STONE SUNLIT EDITORIAL HERO (Lenval Serenity + Swiss Elegance) -->
+    <!-- SECTION 1: WARM STONE SUNLIT EDITORIAL HERO (Warm Stone Editorial Hero) -->
     <section class="sp-about-hero" id="about-hero">
       <div class="sp-hero-shadow-wrap" aria-hidden="true">
         <video autoplay muted loop playsinline poster="assets/images/shadow_about_01.webp" class="sp-hero-shadow-video">
@@ -1238,7 +1238,7 @@ about_html = f"""<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- SECTION 3: INTERACTIVE "WHAT WE DO" PILLAR SHOWCASE (Lenval + Springs imageClipIn) -->
+    <!-- SECTION 3: INTERACTIVE "WHAT WE DO" PILLAR SHOWCASE (Interactive Pillar Showcase) -->
     <section class="sp-pillars-section" id="what-we-do">
       <div class="sp-container">
         <div class="sp-pillars-header sp-reveal">
@@ -1464,7 +1464,7 @@ about_html = f"""<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- SECTION 7: FULL-BLEED ARCHITECTURAL PARTNERSHIP INTERLUDE (Lenval Finale) -->
+    <!-- SECTION 7: FULL-BLEED ARCHITECTURAL PARTNERSHIP INTERLUDE (Swiss Partnership Finale) -->
     <section class="sp-partnership-section" id="partnership" data-header-theme="dark">
       <div class="sp-partnership-bg" aria-hidden="true">
         <img src="assets/images/Domaine-de-Bellevue-Project.webp" alt="Domaine de Bellevue — Silverpine Architecture" loading="lazy" />
@@ -1620,4 +1620,4 @@ about_html = f"""<!DOCTYPE html>
 with open('about-us.html', 'w', encoding='utf-8') as f:
     f.write(about_html)
 
-print(f"SUCCESS: Built hybrid luxury Swiss + Lenval about-us.html ({len(about_html)} bytes)")
+print(f"SUCCESS: Built hybrid luxury Editorial Swiss about-us.html ({len(about_html)} bytes)")
