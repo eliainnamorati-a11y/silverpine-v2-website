@@ -834,16 +834,21 @@ input[type="submit"].wpcf7-form-control:hover {
   flex-wrap: wrap !important;
 }
 
-/* Home Hero buttons: Arrow hidden at rest, smoothly revealed on hover */
+/* Home Hero buttons: Tight underline hugging label + visible arrow */
+.sp-springs-hero .sp-proj-btn {
+  min-width: 0 !important;
+  gap: 14px !important;
+}
+
 .sp-springs-hero .sp-proj-btn span.arr {
-  opacity: 0 !important;
-  transform: translate(-8px, 6px) !important;
-  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99), color 0.35s ease !important;
+  opacity: 1 !important;
+  transform: translate(0, 0) !important;
+  transition: transform 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99), color 0.35s ease !important;
 }
 
 .sp-springs-hero .sp-proj-btn:hover span.arr {
   opacity: 1 !important;
-  transform: translate(0, 0) !important;
+  transform: translate(3px, -3px) !important;
 }
 
 /* Remove all orange/gold decorative marks & italics on Home page quote */
