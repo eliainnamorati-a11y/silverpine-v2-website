@@ -374,7 +374,7 @@ styles_and_scripts = """
   font-weight: 600 !important;
   letter-spacing: 0.22em !important;
   text-transform: uppercase !important;
-  color: #c5a059 !important;
+  color: rgba(247, 246, 244, 0.78) !important;
   margin-bottom: 16px !important;
 }
 
@@ -415,10 +415,10 @@ styles_and_scripts = """
 }
 
 .sp-springs-hero-btn-pill:hover {
-  background-color: #c5a059 !important;
+  background-color: #1c1c1a !important;
   color: #ffffff !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 8px 22px rgba(197, 160, 89, 0.35) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35) !important;
 }
 
 .sp-springs-hero-btn-ghost {
@@ -446,23 +446,23 @@ styles_and_scripts = """
   transform: translateY(-2px) !important;
 }
 
-/* Bottom-Right: Springs h0 text-right positioning */
+/* Bottom-Right: Springs h0 text-right positioning (Refined balanced scale) */
 .sp-springs-hero-title-col {
   position: absolute !important;
   bottom: clamp(36px, 6vh, 76px) !important;
   right: clamp(28px, 6vw, 90px) !important;
   text-align: right !important;
-  max-width: clamp(520px, 62vw, 920px) !important;
+  max-width: clamp(440px, 54vw, 760px) !important;
   pointer-events: auto !important;
   z-index: 6 !important;
 }
 
 .sp-springs-hero-heading {
   font-family: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", "Playfair Display", Georgia, serif !important;
-  font-size: clamp(48px, 6.8vw, 104px) !important;
+  font-size: clamp(34px, 4.1vw, 58px) !important;
   font-weight: 300 !important;
-  line-height: 0.92 !important;
-  letter-spacing: -0.025em !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.02em !important;
   color: #ffffff !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -493,9 +493,9 @@ styles_and_scripts = """
 }
 
 .sp-springs-hero-scroll-btn:hover {
-  border-color: #c5a059 !important;
-  color: #c5a059 !important;
-  background: rgba(18, 19, 22, 0.5) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  background: rgba(18, 19, 22, 0.55) !important;
   transform: translateY(4px) !important;
 }
 
@@ -825,6 +825,29 @@ input[type="submit"].wpcf7-form-control:hover {
   align-items: center !important;
   gap: 32px !important;
   flex-wrap: wrap !important;
+}
+
+/* Home Hero buttons: Arrow hidden at rest, smoothly revealed on hover */
+.sp-springs-hero .sp-proj-btn span.arr {
+  opacity: 0 !important;
+  transform: translate(-8px, 6px) !important;
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99), color 0.35s ease !important;
+}
+
+.sp-springs-hero .sp-proj-btn:hover span.arr {
+  opacity: 1 !important;
+  transform: translate(0, 0) !important;
+}
+
+/* Remove all orange/gold decorative marks & italics on Home page quote */
+.sp-tova-quote-line {
+  display: none !important;
+}
+.sp-tova-quote-text {
+  font-style: normal !important;
+}
+.sp-expand-eyebrow {
+  color: #f7f6f4 !important;
 }
 
 /* ==========================================================================
@@ -1170,7 +1193,7 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-menu-close-btn:hover {
-  color: #c5a059 !important;
+  color: rgba(255, 255, 255, 0.65) !important;
   transform: translateX(3px) !important;
 }
 
@@ -1196,35 +1219,45 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-menu-brand-logo {
-  height: 24px !important;
+  height: 36px !important;
   width: auto !important;
   filter: brightness(1.2) !important;
   display: block !important;
 }
 
+@media (max-width: 768px) {
+  .sp-menu-brand-logo {
+    height: 26px !important;
+  }
+}
+
 .sp-menu-top-contact {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 8px !important;
-  color: #e5e2dc !important;
+  justify-content: space-between !important;
+  min-width: 170px !important;
+  gap: 28px !important;
+  color: #f7f6f4 !important;
   text-decoration: none !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
-  letter-spacing: 0.16em !important;
+  letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
-  padding: 8px 16px !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  border-radius: 2px !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  transition: all 0.3s ease !important;
+  padding: 8px 0 9px 0 !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: color 0.3s ease, border-color 0.3s ease !important;
 }
 
 .sp-menu-top-contact:hover {
-  color: #121316 !important;
-  background-color: #ffffff !important;
-  border-color: #ffffff !important;
+  color: #ffffff !important;
+  background-color: transparent !important;
+  border-bottom-color: #ffffff !important;
 }
 
 /* Split View: Left List, Right Edge-to-Edge Full Screen Image */
@@ -1448,7 +1481,7 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-footer-logo-img {
-  width: 180px !important;
+  width: 210px !important;
   height: auto !important;
   display: block !important;
   filter: brightness(1.2) !important;
@@ -1481,19 +1514,19 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-footer-social-link:hover {
-  background-color: #c5a059 !important;
-  border-color: #c5a059 !important;
-  color: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #121316 !important;
   transform: translateY(-2px) !important;
 }
 
 .sp-footer-col h3 {
   font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
-  font-size: 15px !important;
+  font-size: 14px !important;
   font-weight: 400 !important;
-  letter-spacing: 0.15em !important;
+  letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
-  color: #c5a059 !important;
+  color: #f7f6f4 !important;
   margin: 0 0 24px 0 !important;
 }
 
@@ -1533,7 +1566,7 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-footer-address-block a:hover {
-  color: #c5a059 !important;
+  color: #ffffff !important;
 }
 
 .sp-footer-bottom-bar {
@@ -1734,6 +1767,13 @@ html = html.replace('<span class="arr">&#8599;</span>', '<span class="arr">&#859
 # Remove Partners section (et_pb_section_6 empty spacer + et_pb_row_13 Partners logos/text)
 html = re.sub(r'<div class="et_pb_section_6 et_pb_section.*?</div></div></div>(?=<div class="et_pb_section_7)', '', html, flags=re.DOTALL)
 html = re.sub(r'<div class="et_pb_row_13 et_pb_row.*?(?=<div class="et_pb_row_14)', '', html, flags=re.DOTALL)
+
+# Remove Home project feature bullet lists for both Domaine de Bellevue and Villas du Vallon
+html = re.sub(r'<ul class="sp-feature-list">.*?</ul>', '', html, flags=re.DOTALL)
+
+# Remove any remaining inline gold/orange hex accents
+html = html.replace('#dfc888', '#f7f6f4')
+html = html.replace('#DFC888', '#f7f6f4')
 
 html = html.replace('<span class="arr">→</span>', '<span class="arr">&#8599;</span>')
 html = html.replace('<span class="arr">&rarr;</span>', '<span class="arr">&#8599;</span>')

@@ -604,7 +604,7 @@ body,
   font-size: 11.5px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #dfc888;
+  color: #f7f6f4;
   margin-bottom: 22px;
   font-weight: 600;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
@@ -1805,14 +1805,7 @@ body.menu-open .sp-lang-switcher {
         <span class="sp-proj-tag">TRÉLEX · VAUD · SWITZERLAND</span>
         <p class="sp-proj-desc">A collection of eight individual contemporary villas in an exclusive private estate, offering exceptional peace and open horizons close to Geneva.</p>
         
-        <ul class="sp-feature-list">
-          <li>Private detached contemporary villas on expansive south-facing plots</li>
-          <li>Floor-to-ceiling panoramic glazing framing the surrounding countryside</li>
-          <li>Double-height living spaces with natural stone fireplaces</li>
-          <li>Custom Italian kitchens with marble islands and Gaggenau appliances</li>
-          <li>High-efficiency geothermal heat pump and photovoltaic solar arrays</li>
-          <li>Close proximity to Geneva Airport and international schools</li>
-        </ul>
+        
         
         <a href="domaine-de-bellevue.html" class="sp-proj-btn">
           <span>Explore Domaine de Bellevue</span>
@@ -1859,14 +1852,7 @@ body.menu-open .sp-lang-switcher {
         <span class="sp-proj-tag">NYON · LAKE GENEVA REGION</span>
         <p class="sp-proj-desc">Two refined private villas embodying countryside serenity within walking distance of Nyon’s historical centre and the shores of Lake Geneva.</p>
         
-        <ul class="sp-feature-list">
-          <li>Exclusive architect-designed residences in a private gated cul-de-sac</li>
-          <li>Sun-drenched south-facing gardens with private swimming pools</li>
-          <li>Open-plan living salons opening completely to limestone terraces</li>
-          <li>Private master suites with dedicated dressing rooms and en-suite baths</li>
-          <li>Underground parking with direct private elevator access to all levels</li>
-          <li>Prime residential setting steps from lakefront amenities and dining</li>
-        </ul>
+        
         
         <a href="villas-de-vallon.html" class="sp-proj-btn">
           <span>Explore Villas du Vallon</span>
@@ -2261,7 +2247,7 @@ var diviElementMultiViewData = [{"action":"setAttrs","moduleId":"divi/image-4","
   font-weight: 600 !important;
   letter-spacing: 0.22em !important;
   text-transform: uppercase !important;
-  color: #c5a059 !important;
+  color: rgba(247, 246, 244, 0.78) !important;
   margin-bottom: 16px !important;
 }
 
@@ -2302,10 +2288,10 @@ var diviElementMultiViewData = [{"action":"setAttrs","moduleId":"divi/image-4","
 }
 
 .sp-springs-hero-btn-pill:hover {
-  background-color: #c5a059 !important;
+  background-color: #1c1c1a !important;
   color: #ffffff !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 8px 22px rgba(197, 160, 89, 0.35) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35) !important;
 }
 
 .sp-springs-hero-btn-ghost {
@@ -2333,23 +2319,23 @@ var diviElementMultiViewData = [{"action":"setAttrs","moduleId":"divi/image-4","
   transform: translateY(-2px) !important;
 }
 
-/* Bottom-Right: Springs h0 text-right positioning */
+/* Bottom-Right: Springs h0 text-right positioning (Refined balanced scale) */
 .sp-springs-hero-title-col {
   position: absolute !important;
   bottom: clamp(36px, 6vh, 76px) !important;
   right: clamp(28px, 6vw, 90px) !important;
   text-align: right !important;
-  max-width: clamp(520px, 62vw, 920px) !important;
+  max-width: clamp(440px, 54vw, 760px) !important;
   pointer-events: auto !important;
   z-index: 6 !important;
 }
 
 .sp-springs-hero-heading {
   font-family: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", "Playfair Display", Georgia, serif !important;
-  font-size: clamp(48px, 6.8vw, 104px) !important;
+  font-size: clamp(34px, 4.1vw, 58px) !important;
   font-weight: 300 !important;
-  line-height: 0.92 !important;
-  letter-spacing: -0.025em !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.02em !important;
   color: #ffffff !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -2380,9 +2366,9 @@ var diviElementMultiViewData = [{"action":"setAttrs","moduleId":"divi/image-4","
 }
 
 .sp-springs-hero-scroll-btn:hover {
-  border-color: #c5a059 !important;
-  color: #c5a059 !important;
-  background: rgba(18, 19, 22, 0.5) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  background: rgba(18, 19, 22, 0.55) !important;
   transform: translateY(4px) !important;
 }
 
@@ -2712,6 +2698,29 @@ input[type="submit"].wpcf7-form-control:hover {
   align-items: center !important;
   gap: 32px !important;
   flex-wrap: wrap !important;
+}
+
+/* Home Hero buttons: Arrow hidden at rest, smoothly revealed on hover */
+.sp-springs-hero .sp-proj-btn span.arr {
+  opacity: 0 !important;
+  transform: translate(-8px, 6px) !important;
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99), color 0.35s ease !important;
+}
+
+.sp-springs-hero .sp-proj-btn:hover span.arr {
+  opacity: 1 !important;
+  transform: translate(0, 0) !important;
+}
+
+/* Remove all orange/gold decorative marks & italics on Home page quote */
+.sp-tova-quote-line {
+  display: none !important;
+}
+.sp-tova-quote-text {
+  font-style: normal !important;
+}
+.sp-expand-eyebrow {
+  color: #f7f6f4 !important;
 }
 
 /* ==========================================================================
@@ -3057,7 +3066,7 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-menu-close-btn:hover {
-  color: #c5a059 !important;
+  color: rgba(255, 255, 255, 0.65) !important;
   transform: translateX(3px) !important;
 }
 
@@ -3083,35 +3092,45 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-menu-brand-logo {
-  height: 24px !important;
+  height: 36px !important;
   width: auto !important;
   filter: brightness(1.2) !important;
   display: block !important;
 }
 
+@media (max-width: 768px) {
+  .sp-menu-brand-logo {
+    height: 26px !important;
+  }
+}
+
 .sp-menu-top-contact {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 8px !important;
-  color: #e5e2dc !important;
+  justify-content: space-between !important;
+  min-width: 170px !important;
+  gap: 28px !important;
+  color: #f7f6f4 !important;
   text-decoration: none !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
-  letter-spacing: 0.16em !important;
+  letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
-  padding: 8px 16px !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  border-radius: 2px !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  transition: all 0.3s ease !important;
+  padding: 8px 0 9px 0 !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: color 0.3s ease, border-color 0.3s ease !important;
 }
 
 .sp-menu-top-contact:hover {
-  color: #121316 !important;
-  background-color: #ffffff !important;
-  border-color: #ffffff !important;
+  color: #ffffff !important;
+  background-color: transparent !important;
+  border-bottom-color: #ffffff !important;
 }
 
 /* Split View: Left List, Right Edge-to-Edge Full Screen Image */
@@ -3335,7 +3354,7 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-footer-logo-img {
-  width: 180px !important;
+  width: 210px !important;
   height: auto !important;
   display: block !important;
   filter: brightness(1.2) !important;
@@ -3368,19 +3387,19 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-footer-social-link:hover {
-  background-color: #c5a059 !important;
-  border-color: #c5a059 !important;
-  color: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #121316 !important;
   transform: translateY(-2px) !important;
 }
 
 .sp-footer-col h3 {
   font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
-  font-size: 15px !important;
+  font-size: 14px !important;
   font-weight: 400 !important;
-  letter-spacing: 0.15em !important;
+  letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
-  color: #c5a059 !important;
+  color: #f7f6f4 !important;
   margin: 0 0 24px 0 !important;
 }
 
@@ -3420,7 +3439,7 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-footer-address-block a:hover {
-  color: #c5a059 !important;
+  color: #ffffff !important;
 }
 
 .sp-footer-bottom-bar {

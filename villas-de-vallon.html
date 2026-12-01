@@ -36,7 +36,6 @@
       --sp-muted: #4b4944;
       --sp-subtle: #8a847b;
       --sp-hairline: #ded9d0;
-      --sp-gold: #c5a059;
       --font-display: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif;
       --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
@@ -101,7 +100,8 @@
     }
 
     .sp-header-logo { display: inline-flex; align-items: center; text-decoration: none; }
-    .sp-header-logo img { height: 23px; width: auto; filter: brightness(0); transition: filter 0.35s ease; }
+    .sp-header-logo img { height: 32px; width: auto; filter: brightness(0); transition: filter 0.35s ease; }
+    @media (max-width: 768px) { .sp-header-logo img { height: 24px; } }
     .sp-site-header.is-on-dark .sp-header-logo img { filter: brightness(1.15); }
 
     .sp-header-right { display: flex; align-items: center; gap: 28px; }
@@ -327,10 +327,10 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background-color: var(--sp-gold);
+      background-color: #ffffff;
       display: inline-block;
     }
-    .sp-status-dot--sold { background-color: rgba(255, 255, 255, 0.55); }
+    .sp-status-dot--sold { background-color: rgba(255, 255, 255, 0.45); }
 
     .sp-hero-center-block {
       position: relative;
@@ -479,7 +479,7 @@
       display: none;
       grid-column: 1 / -1;
       padding: 18px 22px;
-      border: 1px solid rgba(197, 160, 89, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(18, 19, 22, 0.65);
       color: #f7f6f4;
       font-size: 13.5px;
@@ -586,7 +586,7 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-menu-close-btn:hover {
-  color: #c5a059 !important;
+  color: rgba(255, 255, 255, 0.65) !important;
   transform: translateX(3px) !important;
 }
 
@@ -612,35 +612,45 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-menu-brand-logo {
-  height: 24px !important;
+  height: 36px !important;
   width: auto !important;
   filter: brightness(1.2) !important;
   display: block !important;
 }
 
+@media (max-width: 768px) {
+  .sp-menu-brand-logo {
+    height: 26px !important;
+  }
+}
+
 .sp-menu-top-contact {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 8px !important;
-  color: #e5e2dc !important;
+  justify-content: space-between !important;
+  min-width: 170px !important;
+  gap: 28px !important;
+  color: #f7f6f4 !important;
   text-decoration: none !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
-  letter-spacing: 0.16em !important;
+  letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
-  padding: 8px 16px !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  border-radius: 2px !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  transition: all 0.3s ease !important;
+  padding: 8px 0 9px 0 !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: color 0.3s ease, border-color 0.3s ease !important;
 }
 
 .sp-menu-top-contact:hover {
-  color: #121316 !important;
-  background-color: #ffffff !important;
-  border-color: #ffffff !important;
+  color: #ffffff !important;
+  background-color: transparent !important;
+  border-bottom-color: #ffffff !important;
 }
 
 /* Split View: Left List, Right Edge-to-Edge Full Screen Image */
@@ -864,7 +874,7 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-footer-logo-img {
-  width: 180px !important;
+  width: 210px !important;
   height: auto !important;
   display: block !important;
   filter: brightness(1.2) !important;
@@ -897,19 +907,19 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-footer-social-link:hover {
-  background-color: #c5a059 !important;
-  border-color: #c5a059 !important;
-  color: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #121316 !important;
   transform: translateY(-2px) !important;
 }
 
 .sp-footer-col h3 {
   font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
-  font-size: 15px !important;
+  font-size: 14px !important;
   font-weight: 400 !important;
-  letter-spacing: 0.15em !important;
+  letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
-  color: #c5a059 !important;
+  color: #f7f6f4 !important;
   margin: 0 0 24px 0 !important;
 }
 
@@ -949,7 +959,7 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-footer-address-block a:hover {
-  color: #c5a059 !important;
+  color: #ffffff !important;
 }
 
 .sp-footer-bottom-bar {
@@ -1189,13 +1199,6 @@ body.sp-menu-locked [class*="cookie"] {
       transition: transform 0.8s cubic-bezier(0.25, 0.74, 0.22, 0.99);
     }
     .sp-hl-card:hover .sp-hl-img img { transform: scale(1.04); }
-
-    .sp-hl-num {
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      color: var(--sp-gold);
-    }
 
     .sp-hl-title {
       font-family: var(--font-display);
@@ -1541,22 +1544,18 @@ body.sp-menu-locked [class*="cookie"] {
         </div>
         <div class="sp-hl-grid sp-reveal">
           <div class="sp-hl-card">
-            <span class="sp-hl-num">01</span>
             <div class="sp-hl-img"><img src="assets/images/highend-vallon.webp" alt="High-End Finishes" loading="lazy" /></div>
             <h3 class="sp-hl-title">High-End Finishes</h3>
             <p class="sp-hl-desc">Refined materials and carefully selected finishes reflect a commitment to quality, durability, and timeless elegance.</p>
           </div><div class="sp-hl-card">
-            <span class="sp-hl-num">02</span>
             <div class="sp-hl-img"><img src="assets/images/outdoor-vallon.webp" alt="Private Outdoor Space" loading="lazy" /></div>
             <h3 class="sp-hl-title">Private Outdoor Space</h3>
             <p class="sp-hl-desc">Each villa opens onto a landscaped garden and terrace, offering a private outdoor retreat in a serene natural setting.</p>
           </div><div class="sp-hl-card">
-            <span class="sp-hl-num">03</span>
             <div class="sp-hl-img"><img src="assets/images/interiors-vallon.webp" alt="Customizable Interiors" loading="lazy" /></div>
             <h3 class="sp-hl-title">Customizable Interiors</h3>
             <p class="sp-hl-desc">Interior layouts and finishes can be tailored to suit individual preferences, allowing for a truly personalized living experience.</p>
           </div><div class="sp-hl-card">
-            <span class="sp-hl-num">04</span>
             <div class="sp-hl-img"><img src="assets/images/villon-g1.webp" alt="Modern Architecture" loading="lazy" /></div>
             <h3 class="sp-hl-title">Modern Architecture</h3>
             <p class="sp-hl-desc">A contemporary architectural design combines clean lines, generous volumes, and large openings to maximize light and views.</p>
@@ -1601,22 +1600,18 @@ body.sp-menu-locked [class*="cookie"] {
         </div>
         <div class="sp-hl-grid sp-reveal">
           <div class="sp-hl-card">
-            <span class="sp-hl-num">01</span>
             <div class="sp-hl-img"><img src="assets/images/Steps-from-the-Centre-Lake.webp" alt="Steps from the Centre &amp; Lake" loading="lazy" /></div>
             <h3 class="sp-hl-title">Steps from the Centre &amp; Lake</h3>
             <p class="sp-hl-desc">The town center, lakeside promenade, shops, and amenities are all within easy walking distance.</p>
           </div><div class="sp-hl-card">
-            <span class="sp-hl-num">02</span>
             <div class="sp-hl-img"><img src="assets/images/Premium-Residential-Setting.webp" alt="Premium Residential Setting" loading="lazy" /></div>
             <h3 class="sp-hl-title">Premium Residential Setting</h3>
             <p class="sp-hl-desc">Located in one of Nyon&rsquo;s most sought-after residential areas, the project offers both privacy and prestige.</p>
           </div><div class="sp-hl-card">
-            <span class="sp-hl-num">03</span>
             <div class="sp-hl-img"><img src="assets/images/Nature-at-Your-Doorstep.webp" alt="Nature at Your Doorstep" loading="lazy" /></div>
             <h3 class="sp-hl-title">Nature at Your Doorstep</h3>
             <p class="sp-hl-desc">Surrounded by greenery, forest, and a nearby stream, the villas enjoy a calm, natural environment rarely found so close to the city.</p>
           </div><div class="sp-hl-card">
-            <span class="sp-hl-num">04</span>
             <div class="sp-hl-img"><img src="assets/images/Excellent-Connectivity.webp" alt="Excellent Connectivity" loading="lazy" /></div>
             <h3 class="sp-hl-title">Excellent Connectivity</h3>
             <p class="sp-hl-desc">Quick access to public transport, major roads, and the train station ensures seamless connections to Geneva and beyond.</p>

@@ -36,7 +36,6 @@ BASE_SYSTEM_CSS = f"""
       --sp-muted: #4b4944;
       --sp-subtle: #8a847b;
       --sp-hairline: #ded9d0;
-      --sp-gold: #c5a059;
       --font-display: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif;
       --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }}
@@ -101,7 +100,8 @@ BASE_SYSTEM_CSS = f"""
     }}
 
     .sp-header-logo {{ display: inline-flex; align-items: center; text-decoration: none; }}
-    .sp-header-logo img {{ height: 23px; width: auto; filter: brightness(0); transition: filter 0.35s ease; }}
+    .sp-header-logo img {{ height: 32px; width: auto; filter: brightness(0); transition: filter 0.35s ease; }}
+    @media (max-width: 768px) {{ .sp-header-logo img {{ height: 24px; }} }}
     .sp-site-header.is-on-dark .sp-header-logo img {{ filter: brightness(1.15); }}
 
     .sp-header-right {{ display: flex; align-items: center; gap: 28px; }}
@@ -327,10 +327,10 @@ BASE_SYSTEM_CSS = f"""
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background-color: var(--sp-gold);
+      background-color: #ffffff;
       display: inline-block;
     }}
-    .sp-status-dot--sold {{ background-color: rgba(255, 255, 255, 0.55); }}
+    .sp-status-dot--sold {{ background-color: rgba(255, 255, 255, 0.45); }}
 
     .sp-hero-center-block {{
       position: relative;
@@ -479,7 +479,7 @@ BASE_SYSTEM_CSS = f"""
       display: none;
       grid-column: 1 / -1;
       padding: 18px 22px;
-      border: 1px solid rgba(197, 160, 89, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(18, 19, 22, 0.65);
       color: #f7f6f4;
       font-size: 13.5px;
@@ -757,8 +757,8 @@ our_projects_css = """
       background-color: rgba(255, 255, 255, 0.7);
     }
     .sp-project-badge--active {
-      border-color: var(--sp-gold);
-      color: #8c6d32;
+      border-color: var(--sp-ink);
+      color: var(--sp-ink);
     }
 
     .sp-project-name {
@@ -845,13 +845,6 @@ our_projects_css = """
     }
     .sp-reflect-card:last-child { border-right: 1px solid var(--sp-hairline); }
     .sp-reflect-card:hover { background-color: rgba(246, 244, 238, 0.7); }
-
-    .sp-reflect-num {
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      color: var(--sp-gold);
-    }
 
     .sp-reflect-name {
       font-family: var(--font-display);
@@ -976,24 +969,24 @@ our_projects_html = f"""<!DOCTYPE html>
     <div class="sp-status-bar-wrap" id="portfolio-status">
       <div class="sp-status-bar">
         <div class="sp-status-tabs" role="tablist" aria-label="Filter projects by status">
-          <button class="sp-status-tab is-active" data-status-filter="all" role="tab" aria-selected="true">All Projects <span class="sp-status-count">05</span></button>
-          <button class="sp-status-tab" data-status-filter="in-progress" role="tab" aria-selected="false">In Progress <span class="sp-status-count">03</span></button>
-          <button class="sp-status-tab" data-status-filter="coming-soon" role="tab" aria-selected="false">Coming Soon <span class="sp-status-count">01</span></button>
-          <button class="sp-status-tab" data-status-filter="completed" role="tab" aria-selected="false">Completed <span class="sp-status-count">01</span></button>
+          <button class="sp-status-tab is-active" data-status-filter="all" role="tab" aria-selected="true">All Projects <span class="sp-status-count">(5)</span></button>
+          <button class="sp-status-tab" data-status-filter="in-progress" role="tab" aria-selected="false">In Progress <span class="sp-status-count">(3)</span></button>
+          <button class="sp-status-tab" data-status-filter="coming-soon" role="tab" aria-selected="false">Coming Soon <span class="sp-status-count">(1)</span></button>
+          <button class="sp-status-tab" data-status-filter="completed" role="tab" aria-selected="false">Completed <span class="sp-status-count">(1)</span></button>
         </div>
         <span class="sp-eyebrow">Sorted by Development Status</span>
       </div>
     </div>
 
     <!-- ==================================================================
-         STATUS GROUP 01: IN PROGRESS (3 PROJECTS)
+         STATUS GROUP: IN PROGRESS (3 PROJECTS)
          ================================================================== -->
     <section class="sp-status-group" data-status-group="in-progress">
       <div class="sp-status-group-frame">
         <div class="sp-status-group-inner">
           <div class="sp-status-group-head sp-reveal">
             <div class="sp-status-group-head-left">
-              <span class="sp-eyebrow">Status 01 &middot; Active Developments</span>
+              <span class="sp-eyebrow">Active Developments</span>
               <h2 class="sp-status-group-title">In Progress</h2>
             </div>
             <div class="sp-status-group-head-right">
@@ -1128,14 +1121,14 @@ our_projects_html = f"""<!DOCTYPE html>
     </section>
 
     <!-- ==================================================================
-         STATUS GROUP 02: COMING SOON (1 PROJECT)
+         STATUS GROUP: COMING SOON (1 PROJECT)
          ================================================================== -->
     <section class="sp-status-group" data-status-group="coming-soon">
       <div class="sp-status-group-frame">
         <div class="sp-status-group-inner">
           <div class="sp-status-group-head sp-reveal">
             <div class="sp-status-group-head-left">
-              <span class="sp-eyebrow">Status 02 &middot; Upcoming Releases</span>
+              <span class="sp-eyebrow">Upcoming Releases</span>
               <h2 class="sp-status-group-title">Coming Soon</h2>
             </div>
             <div class="sp-status-group-head-right">
@@ -1188,14 +1181,14 @@ our_projects_html = f"""<!DOCTYPE html>
     </section>
 
     <!-- ==================================================================
-         STATUS GROUP 03: COMPLETED (1 PROJECT)
+         STATUS GROUP: COMPLETED (1 PROJECT)
          ================================================================== -->
     <section class="sp-status-group" data-status-group="completed">
       <div class="sp-status-group-frame">
         <div class="sp-status-group-inner">
           <div class="sp-status-group-head sp-reveal">
             <div class="sp-status-group-head-left">
-              <span class="sp-eyebrow">Status 03 &middot; Delivered Landmarks</span>
+              <span class="sp-eyebrow">Delivered Landmarks</span>
               <h2 class="sp-status-group-title">Completed</h2>
             </div>
             <div class="sp-status-group-head-right">
@@ -1264,22 +1257,18 @@ our_projects_html = f"""<!DOCTYPE html>
 
         <div class="sp-reflect-grid sp-reveal">
           <div class="sp-reflect-card">
-            <span class="sp-reflect-num">01</span>
             <h3 class="sp-reflect-name">Collaborative Process</h3>
             <p class="sp-reflect-desc">We work closely with architects, partners, and future owners to shape each project together with clarity and mutual trust.</p>
           </div>
           <div class="sp-reflect-card">
-            <span class="sp-reflect-num">02</span>
             <h3 class="sp-reflect-name">Crafted for Modern Living</h3>
             <p class="sp-reflect-desc">Spaces are designed around how families live today, balancing generous light, intuitive flow, and lasting flexibility.</p>
           </div>
           <div class="sp-reflect-card">
-            <span class="sp-reflect-num">03</span>
             <h3 class="sp-reflect-name">Quality Materials</h3>
             <p class="sp-reflect-desc">Natural stone, fine timber, and Swiss-engineered glazing are chosen for their durability, performance, and understated character.</p>
           </div>
           <div class="sp-reflect-card">
-            <span class="sp-reflect-num">04</span>
             <h3 class="sp-reflect-name">Intentional Design</h3>
             <p class="sp-reflect-desc">Every architectural decision is deliberate, harmonising contemporary form, everyday function, and the surrounding Swiss landscape.</p>
           </div>
@@ -1575,13 +1564,6 @@ project_detail_css = """
     }
     .sp-hl-card:hover .sp-hl-img img { transform: scale(1.04); }
 
-    .sp-hl-num {
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      color: var(--sp-gold);
-    }
-
     .sp-hl-title {
       font-family: var(--font-display);
       font-size: 24px;
@@ -1720,7 +1702,6 @@ def build_project_page(cfg):
 
     proj_hl_html = "".join([
         f'''<div class="sp-hl-card">
-            <span class="sp-hl-num">0{i+1}</span>
             <div class="sp-hl-img"><img src="{img}" alt="{title}" loading="lazy" /></div>
             <h3 class="sp-hl-title">{title}</h3>
             <p class="sp-hl-desc">{desc}</p>
@@ -1730,7 +1711,6 @@ def build_project_page(cfg):
 
     loc_hl_html = "".join([
         f'''<div class="sp-hl-card">
-            <span class="sp-hl-num">0{i+1}</span>
             <div class="sp-hl-img"><img src="{img}" alt="{title}" loading="lazy" /></div>
             <h3 class="sp-hl-title">{title}</h3>
             <p class="sp-hl-desc">{desc}</p>

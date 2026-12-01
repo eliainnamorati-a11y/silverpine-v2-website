@@ -1013,7 +1013,7 @@ body:not(.home) .menu-icon.sp-thin-burger .line {
   display: block;
   width: 44px;
   height: 1px;
-  background: #dfc888;
+  background: #1c1c1a; display: none;
   margin-bottom: 24px;
   transform-origin: left center;
   will-change: transform;

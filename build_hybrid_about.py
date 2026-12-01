@@ -67,7 +67,6 @@ about_html = f"""<!DOCTYPE html>
       --sp-muted: #4b4944;
       --sp-subtle: #8a847b;
       --sp-hairline: #ded9d0;
-      --sp-gold: #c5a059;
       --font-display: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif;
       --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }}
@@ -144,10 +143,16 @@ about_html = f"""<!DOCTYPE html>
     }}
 
     .sp-header-logo img {{
-      height: 23px;
+      height: 32px;
       width: auto;
       filter: brightness(0);
       transition: filter 0.35s ease;
+    }}
+
+    @media (max-width: 768px) {{
+      .sp-header-logo img {{
+        height: 24px;
+      }}
     }}
 
     .sp-site-header.is-on-dark .sp-header-logo img {{
@@ -475,18 +480,32 @@ about_html = f"""<!DOCTYPE html>
 
     /* ========================================================================
        SECTION 2: CENTERED FOUNDER QUOTE (Stefan Meister)
+       Pure white background (#ffffff), zero orange/gold marks, scroll-scrubbed
+       word-by-word illumination from muted stone to deep charcoal ink
        ======================================================================== */
     .sp-quote-section {{
       position: relative;
-      background-color: var(--sp-charcoal);
-      color: #f4f1eb;
-      padding: clamp(100px, 14vh, 170px) 0;
-      text-align: center;
+      height: 190vh;
+      background-color: var(--sp-white);
+      color: var(--sp-ink);
+      border-bottom: 1px solid var(--sp-hairline);
+    }}
+
+    .sp-quote-sticky {{
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(84px, 10vh, 130px) 0;
+      background-color: var(--sp-white);
       overflow: hidden;
     }}
 
     .sp-quote-centered {{
-      max-width: 940px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -494,40 +513,35 @@ about_html = f"""<!DOCTYPE html>
       text-align: center;
     }}
 
-    .sp-quote-glyph {{
-      font-family: var(--font-display);
-      font-size: 76px;
-      line-height: 0.65;
-      color: var(--sp-gold);
-      opacity: 0.8;
-      margin-bottom: 22px;
-      user-select: none;
-    }}
-
     .sp-quote-label {{
       font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: rgba(244, 241, 235, 0.5);
-      margin-bottom: 32px;
+      color: var(--sp-subtle);
+      margin-bottom: 34px;
     }}
 
     .sp-quote-statement {{
       font-family: var(--font-display);
-      font-size: clamp(25px, 3vw, 44px);
+      font-size: clamp(26px, 3.1vw, 46px);
       font-weight: 300;
-      line-height: 1.28;
+      line-height: 1.3;
       letter-spacing: -0.015em;
-      color: #f7f6f2;
+      color: var(--sp-ink);
       margin: 0 0 48px 0;
     }}
 
-    .sp-quote-divider {{
-      width: 48px;
-      height: 1px;
-      background-color: rgba(197, 160, 89, 0.55);
-      margin-bottom: 28px;
+    .sp-scroll-word {{
+      display: inline;
+      color: rgba(28, 28, 26, 0.14);
+      will-change: color;
+    }}
+
+    .sp-quote-author-wrap {{
+      opacity: 0.18;
+      transform: translateY(10px);
+      will-change: opacity, transform;
     }}
 
     .sp-quote-author-name {{
@@ -535,7 +549,7 @@ about_html = f"""<!DOCTYPE html>
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #ffffff;
+      color: var(--sp-ink);
       margin: 0 0 6px 0;
     }}
 
@@ -543,8 +557,19 @@ about_html = f"""<!DOCTYPE html>
       font-family: var(--font-display);
       font-size: 17px;
       font-weight: 300;
-      color: rgba(244, 241, 235, 0.64);
+      color: var(--sp-muted);
       margin: 0;
+    }}
+
+    @media (max-width: 900px) {{
+      .sp-quote-section {{
+        height: auto;
+      }}
+      .sp-quote-sticky {{
+        position: relative;
+        height: auto;
+        padding: 96px 0;
+      }}
     }}
 
     /* ========================================================================
@@ -1020,14 +1045,6 @@ about_html = f"""<!DOCTYPE html>
       background-color: rgba(246, 244, 238, 0.7);
     }}
 
-    .sp-team-col-index {{
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      color: var(--sp-subtle);
-      margin-bottom: 20px;
-    }}
-
     .sp-team-photo-link {{
       display: block;
       width: 100%;
@@ -1269,18 +1286,20 @@ about_html = f"""<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- SECTION 2: CENTERED FOUNDER QUOTE (Stefan Meister) -->
-    <section class="sp-quote-section" id="founder-quote" data-header-theme="dark">
-      <div class="sp-container">
-        <div class="sp-quote-centered sp-reveal">
-          <span class="sp-quote-glyph">&ldquo;</span>
-          <span class="sp-quote-label">Our Values</span>
-          <blockquote class="sp-quote-statement">
-            At Silverpine, integrity, quality, and discretion are the foundation of everything we do. We uphold the highest of Swiss standards: partnering with world-class architects, designers, and specialists, and pursuing excellence in every architectural detail.
-          </blockquote>
-          <span class="sp-quote-divider" aria-hidden="true"></span>
-          <div class="sp-quote-author-name">Stefan Meister</div>
-          <div class="sp-quote-author-role">Founder &amp; President, Silverpine Group AG</div>
+    <!-- SECTION 2: CENTERED FOUNDER QUOTE (Stefan Meister — White BG + Scroll Word-by-Word Reveal) -->
+    <section class="sp-quote-section" id="founder-quote">
+      <div class="sp-quote-sticky">
+        <div class="sp-container">
+          <div class="sp-quote-centered">
+            <span class="sp-quote-label">Our Values</span>
+            <blockquote class="sp-quote-statement" id="spScrollQuoteText">
+              At Silverpine, integrity, quality, and discretion are the foundation of everything we do. We uphold the highest of Swiss standards: partnering with world-class architects, designers, and specialists, and pursuing excellence in every architectural detail.
+            </blockquote>
+            <div class="sp-quote-author-wrap" id="spScrollQuoteAuthor">
+              <div class="sp-quote-author-name">Stefan Meister</div>
+              <div class="sp-quote-author-role">Founder &amp; President, Silverpine Group AG</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1444,12 +1463,9 @@ about_html = f"""<!DOCTYPE html>
 
           <div class="sp-team-head-grid">
             <div class="sp-team-head-cell">
-              <span class="sp-eyebrow">Our Team</span>
-              <h2 class="sp-team-heading">Family<br />Leadership</h2>
+              <h2 class="sp-team-heading" style="margin-top: 0;">Our Team</h2>
             </div>
-            <div class="sp-team-head-cell sp-team-head-mid">
-              <p class="sp-team-intro-copy">Every Silverpine development carries our family name and personal commitment from initial site acquisition through final key handover.</p>
-            </div>
+            <div class="sp-team-head-cell sp-team-head-mid" aria-hidden="true"></div>
             <div class="sp-team-quote-cell">
               <p class="sp-team-quote-text">&ldquo;What unites us is simple: we care about what we build, and who we build it for.&rdquo;</p>
               <span class="sp-team-quote-attr">Daniel Meister &mdash; Managing Partner</span>
@@ -1458,7 +1474,6 @@ about_html = f"""<!DOCTYPE html>
 
           <div class="sp-team-three-cols">
             <article class="sp-team-col">
-              <span class="sp-team-col-index">01</span>
               <a href="stefan-meister.html" class="sp-team-photo-link">
                 <img src="assets/images/Stefan-Meister-hs.webp" alt="Stefan Meister — Founder & President" loading="lazy" />
               </a>
@@ -1473,7 +1488,6 @@ about_html = f"""<!DOCTYPE html>
             </article>
 
             <article class="sp-team-col">
-              <span class="sp-team-col-index">02</span>
               <a href="daniel-meister.html" class="sp-team-photo-link">
                 <img src="assets/images/Daniel-Meister-hs.webp" alt="Daniel Meister — Managing Partner" loading="lazy" />
               </a>
@@ -1488,7 +1502,6 @@ about_html = f"""<!DOCTYPE html>
             </article>
 
             <article class="sp-team-col">
-              <span class="sp-team-col-index">03</span>
               <a href="marco-meister.html" class="sp-team-photo-link">
                 <img src="assets/images/Marco-Meister.webp" alt="Marco Meister — Managing Partner" loading="lazy" />
               </a>
@@ -1689,6 +1702,54 @@ about_html = f"""<!DOCTYPE html>
           }});
         }}, {{ threshold: 0.25 }});
         sketchObs.observe(historySec);
+      }}
+      // 5. Scroll-Scrubbed Word-by-Word Reveal for Founder Quote (#founder-quote)
+      const quoteSec = document.getElementById('founder-quote');
+      const quoteEl = document.getElementById('spScrollQuoteText');
+      const quoteAuthor = document.getElementById('spScrollQuoteAuthor');
+      if (quoteSec && quoteEl) {{
+        const rawWords = quoteEl.textContent.trim().split(/\s+/);
+        quoteEl.innerHTML = rawWords.map(function (w) {{
+          return '<span class="sp-scroll-word">' + w + '</span>';
+        }}).join(' ');
+        const wordSpans = quoteEl.querySelectorAll('.sp-scroll-word');
+        const totalWords = wordSpans.length;
+
+        function updateQuoteWords() {{
+          const rect = quoteSec.getBoundingClientRect();
+          const vh = window.innerHeight || 900;
+          let progress = 0;
+
+          if (window.innerWidth <= 900) {{
+            const startY = vh * 0.88;
+            const endY = vh * 0.22;
+            progress = (startY - rect.top) / (startY - endY);
+          }} else {{
+            const startY = vh * 0.55;
+            const scrollable = Math.max(1, rect.height - vh);
+            const endY = -scrollable * 0.88;
+            progress = (startY - rect.top) / (startY - endY);
+          }}
+
+          progress = Math.min(1, Math.max(0, progress));
+          const cursor = progress * (totalWords + 2);
+
+          wordSpans.forEach(function (span, idx) {{
+            const local = Math.min(1, Math.max(0, (cursor - idx) / 1.8));
+            const alpha = (0.14 + local * 0.86).toFixed(3);
+            span.style.color = 'rgba(28, 28, 26, ' + alpha + ')';
+          }});
+
+          if (quoteAuthor) {{
+            const authorProg = Math.min(1, Math.max(0, (progress - 0.82) / 0.16));
+            quoteAuthor.style.opacity = (0.18 + authorProg * 0.82).toFixed(3);
+            quoteAuthor.style.transform = 'translateY(' + ((1 - authorProg) * 10).toFixed(1) + 'px)';
+          }}
+        }}
+
+        window.addEventListener('scroll', updateQuoteWords, {{ passive: true }});
+        window.addEventListener('resize', updateQuoteWords, {{ passive: true }});
+        updateQuoteWords();
       }}
     }});
   </script>
