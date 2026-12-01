@@ -571,7 +571,7 @@ styles_and_scripts = """
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: clamp(88px, 11vh, 136px) clamp(24px, 5vw, 56px) clamp(40px, 5vh, 64px) !important;
+  padding: clamp(96px, 12vh, 144px) clamp(24px, 5vw, 56px) clamp(88px, 11vh, 132px) !important;
   background-color: #ffffff !important;
   box-sizing: border-box !important;
 }
@@ -600,7 +600,7 @@ styles_and_scripts = """
 
 @media (max-width: 900px) {
   .sp-home-scroll-sticky {
-    padding: 72px 24px 36px !important;
+    padding: 76px 24px 64px !important;
   }
 }
 
@@ -610,7 +610,8 @@ styles_and_scripts = """
    ========================================================================== */
 .sp-scroll-showcase-section {
   padding-top: 0 !important;
-  padding-bottom: clamp(56px, 7vh, 88px) !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
   background-color: #ffffff !important;
   overflow-x: clip !important;
 }
