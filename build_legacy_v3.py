@@ -48,11 +48,9 @@ html = re.sub(r'<script[^>]*fluid-cursor\.js[^>]*></script>', '', html)
 hero_video_html = """
 <!-- SPRINGS.ESTATE-STYLE LUXURY HERO (EXACT TEXT POSITIONING & VIDEO BACKGROUND) -->
 <section class="sp-springs-hero" id="sp-hero-section">
-  <!-- Looping Background Video -->
+  <!-- Original Silverpine.ch Hero Image (Lake & Swiss Alps Modern Residence) -->
   <div class="sp-springs-hero-media">
-    <video autoplay muted loop playsinline poster="assets/images/silverpine-s1.webp" class="sp-springs-hero-video" preload="auto">
-      <source src="assets/images/domaine-de-bellevue-project.mp4" type="video/mp4">
-    </video>
+    <img src="assets/images/silverpine-s1.webp" alt="Silverpine Swiss Lakefront Architecture" class="sp-springs-hero-video" fetchpriority="high" />
     <div class="sp-springs-hero-vignette"></div>
   </div>
 

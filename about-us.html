@@ -108,6 +108,12 @@
     }
 
     .sp-site-header.is-on-dark {
+      background-color: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom-color: transparent;
+    }
+    .sp-site-header.is-scrolled.is-on-dark {
       background-color: rgba(20, 21, 24, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -346,13 +352,19 @@
       overflow: hidden;
     }
 
-    .sp-hero-shadow-video {
+    .sp-hero-bg-photo {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.48;
-      mix-blend-mode: multiply;
-      filter: contrast(1.06);
+      object-position: center 45%;
+    }
+
+    .sp-hero-photo-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(16, 22, 30, 0.44) 0%, rgba(16, 22, 30, 0.24) 45%, rgba(16, 22, 30, 0.56) 100%),
+        radial-gradient(ellipse at center, rgba(16, 22, 30, 0.22) 0%, rgba(16, 22, 30, 0.05) 70%);
     }
 
     /* Exact geometric architectural construction lines from Image 1 */
@@ -382,19 +394,21 @@
     .sp-hero-kicker {
       font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--sp-ink);
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28);
     }
 
     .sp-hero-manifesto {
       font-size: clamp(12.5px, 0.95vw, 14px);
-      line-height: 1.58;
-      color: #262522;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.92);
       margin: 0;
-      max-width: 340px;
+      max-width: 350px;
       margin-right: clamp(0px, 6vw, 90px);
       font-weight: 400;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.32);
     }
 
     .sp-about-hero-center {
@@ -404,16 +418,17 @@
       text-align: center;
     }
 
-    /* Exact 4-line sculptural stacked title from Image 1 */
+    /* Exact 4-line sculptural stacked title from Image 1 over original Swiss lake hero */
     .sp-about-hero-title {
       font-family: var(--font-display);
-      font-size: clamp(44px, 5.4vw, 76px);
-      font-weight: 400;
-      line-height: 0.92;
-      letter-spacing: -0.025em;
-      color: var(--sp-ink);
+      font-size: clamp(46px, 5.6vw, 80px);
+      font-weight: 300;
+      line-height: 0.93;
+      letter-spacing: -0.02em;
+      color: #ffffff;
       margin: 0;
       text-align: center;
+      text-shadow: 0 4px 32px rgba(0, 0, 0, 0.34);
     }
 
     .sp-about-hero-bottom {
@@ -427,14 +442,14 @@
     }
 
     .sp-scroll-explore-link {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--sp-ink);
+      color: rgba(255, 255, 255, 0.9);
       text-decoration: none;
-      opacity: 0.85;
       transition: opacity 0.25s ease;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
     }
 
     .sp-scroll-explore-link:hover {
@@ -1807,17 +1822,16 @@ body.sp-menu-locked [class*="cookie"] {
   <main>
 
     <!-- SECTION 1: IMAGE 1 EXACT HERO -->
-    <section class="sp-about-hero" id="about-hero">
+    <section class="sp-about-hero" id="about-hero" data-header-theme="dark">
       <div class="sp-hero-shadow-wrap" aria-hidden="true">
-        <video autoplay muted loop playsinline poster="assets/images/shadow_about_01.webp" class="sp-hero-shadow-video">
-          <source src="assets/video/shadow_about.webm" type="video/webm" />
-        </video>
+        <img src="assets/images/Generated-Image-February-09-2026-7_28PM-scaled.webp" alt="Swiss Alps & Lake Geneva — Silverpine" class="sp-hero-bg-photo" fetchpriority="high" />
+        <div class="sp-hero-photo-scrim"></div>
       </div>
       <div class="sp-hero-geo-lines" aria-hidden="true">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
-          <line x1="720" y1="0" x2="720" y2="900" stroke="rgba(28,28,26,0.09)" stroke-width="1" />
-          <line x1="0" y1="900" x2="680" y2="0" stroke="rgba(28,28,26,0.08)" stroke-width="1" />
-          <line x1="720" y1="900" x2="1440" y2="0" stroke="rgba(28,28,26,0.08)" stroke-width="1" />
+          <line x1="720" y1="0" x2="720" y2="900" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+          <line x1="0" y1="900" x2="680" y2="0" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+          <line x1="720" y1="900" x2="1440" y2="0" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
         </svg>
       </div>
 
@@ -1954,7 +1968,7 @@ body.sp-menu-locked [class*="cookie"] {
       <!-- Exact Image 3 horizontal & diagonal architectural hairlines -->
       <div class="sp-bespoke-geo" aria-hidden="true">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
-          <line x1="0" y1="450" x2="1440" y2="450" stroke="rgba(28,28,26,0.08)" stroke-width="1" />
+          <line x1="0" y1="450" x2="1440" y2="450" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
           <line x1="0" y1="450" x2="1440" y2="0" stroke="rgba(28,28,26,0.07)" stroke-width="1" />
         </svg>
       </div>
