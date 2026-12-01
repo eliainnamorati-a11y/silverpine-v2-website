@@ -561,7 +561,7 @@ styles_and_scripts = """
   height: auto !important;
   background-color: #ffffff !important;
   color: #2d2d2d !important;
-  border-bottom: 1px solid #e6e6e6 !important;
+  border-bottom: none !important;
 }
 
 .sp-home-scroll-sticky {
@@ -571,7 +571,7 @@ styles_and_scripts = """
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: clamp(88px, 11vh, 136px) clamp(24px, 5vw, 56px) !important;
+  padding: clamp(88px, 11vh, 136px) clamp(24px, 5vw, 56px) clamp(40px, 5vh, 64px) !important;
   background-color: #ffffff !important;
   box-sizing: border-box !important;
 }
@@ -600,19 +600,19 @@ styles_and_scripts = """
 
 @media (max-width: 900px) {
   .sp-home-scroll-sticky {
-    padding: 72px 24px !important;
+    padding: 72px 24px 36px !important;
   }
 }
 
 /* ==========================================================================
    SHOWCASE IMAGE UNDER HOME SCROLL STATEMENT
-   Exact same size & proportions as original silverpine.ch:
-   80% viewport width (1152px at 1440px), 16:9 natural ratio (1152x648)
+   Pure white canvas (#ffffff) + scroll-driven expansion to full 100vw edge-to-edge & zoom
    ========================================================================== */
 .sp-scroll-showcase-section {
-  padding-top: clamp(56px, 7vh, 88px) !important;
-  padding-bottom: clamp(48px, 6vh, 72px) !important;
-  background-color: #f8f8f8 !important;
+  padding-top: 0 !important;
+  padding-bottom: clamp(56px, 7vh, 88px) !important;
+  background-color: #ffffff !important;
+  overflow-x: clip !important;
 }
 
 .sp-scroll-showcase-section .sp-intro-row {
@@ -620,22 +620,28 @@ styles_and_scripts = """
 }
 
 .sp-showcase-image-row {
-  width: 80% !important;
-  max-width: 1152px !important;
-  margin: 0 auto !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin: 0 !important;
   padding: 0 !important;
   box-sizing: border-box !important;
+  position: relative !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
 }
 
 .sp-showcase-image-wrap {
   width: 100% !important;
   aspect-ratio: 16 / 9 !important;
+  max-height: 88vh !important;
   height: auto !important;
   overflow: hidden !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   position: relative !important;
   background-color: #f0f0f0 !important;
+  clip-path: inset(0 10% 0 10%);
+  will-change: clip-path;
 }
 
 .sp-showcase-image {
@@ -644,28 +650,19 @@ styles_and_scripts = """
   object-fit: cover !important;
   object-position: center !important;
   display: block !important;
-  transition: transform 0.9s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
-}
-
-.sp-showcase-image-wrap:hover .sp-showcase-image {
-  transform: scale(1.02) !important;
+  transform: scale(1);
+  will-change: transform;
 }
 
 @media (max-width: 980px) {
-  .sp-scroll-showcase-section .sp-intro-row,
-  .sp-showcase-image-row {
-    width: 88% !important;
+  .sp-showcase-image-wrap {
+    clip-path: inset(0 6% 0 6%);
   }
 }
 
 @media (max-width: 768px) {
-  .sp-scroll-showcase-section .sp-intro-row,
-  .sp-showcase-image-row {
-    width: 90% !important;
-    padding: 0 !important;
-  }
-  .sp-showcase-image-row {
-    margin-bottom: 44px !important;
+  .sp-showcase-image-wrap {
+    clip-path: inset(0 4% 0 4%);
   }
 }
 
@@ -1886,9 +1883,36 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  window.addEventListener('scroll', updateHomeQuote, { passive: true });
-  window.addEventListener('resize', updateHomeQuote, { passive: true });
-  updateHomeQuote();
+  var showcaseWrap = document.querySelector('.sp-showcase-image-wrap');
+  var showcaseImg = document.querySelector('.sp-showcase-image');
+
+  function updateShowcaseExpand() {
+    if (!showcaseWrap) return;
+    var rect = showcaseWrap.getBoundingClientRect();
+    var vh = window.innerHeight || 900;
+    var startY = vh * 0.92;
+    var endY = vh * 0.16;
+    var p = (startY - rect.top) / (startY - endY);
+    p = Math.min(1, Math.max(0, p));
+    // Smooth ease-out curve
+    var eased = 1 - Math.pow(1 - p, 2);
+    var baseInset = window.innerWidth <= 768 ? 4 : (window.innerWidth <= 980 ? 6 : 10);
+    var currentInset = (baseInset * (1 - eased)).toFixed(3);
+    showcaseWrap.style.clipPath = 'inset(0 ' + currentInset + '% 0 ' + currentInset + '%)';
+    if (showcaseImg) {
+      var sc = (1 + eased * 0.08).toFixed(4);
+      showcaseImg.style.transform = 'scale(' + sc + ')';
+    }
+  }
+
+  function onScrollUpdate() {
+    updateHomeQuote();
+    updateShowcaseExpand();
+  }
+
+  window.addEventListener('scroll', onScrollUpdate, { passive: true });
+  window.addEventListener('resize', onScrollUpdate, { passive: true });
+  onScrollUpdate();
 });
 </script>
 """
