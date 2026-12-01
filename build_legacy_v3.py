@@ -839,6 +839,138 @@ input[type="submit"].wpcf7-form-control:hover {
   flex-wrap: wrap !important;
 }
 
+
+/* ==========================================================================
+   HOME FULL-BLEED ARCHITECTURAL STATEMENT (Dream Home Process)
+   Modeled after full-bleed outdoor architectural interlude (right-half editorial column + center vertical/diagonal hairlines)
+   ========================================================================== */
+.sp-dream-cta-section {
+  position: relative !important;
+  width: 100% !important;
+  min-height: 92vh !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  background-color: #141518 !important;
+  padding: clamp(96px, 12vh, 160px) clamp(24px, 5vw, 64px) !important;
+  box-sizing: border-box !important;
+}
+
+.sp-dream-cta-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+}
+
+.sp-dream-cta-bg img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}
+
+.sp-dream-cta-scrim {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  background:
+    linear-gradient(90deg, rgba(18, 19, 22, 0.12) 0%, rgba(18, 19, 22, 0.42) 48%, rgba(18, 19, 22, 0.68) 100%),
+    linear-gradient(180deg, rgba(18, 19, 22, 0.38) 0%, rgba(18, 19, 22, 0.22) 50%, rgba(18, 19, 22, 0.56) 100%) !important;
+  pointer-events: none !important;
+}
+
+.sp-dream-cta-lines {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+.sp-dream-v-line {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  width: 1px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.14) 100%) !important;
+}
+
+.sp-dream-d-line {
+  position: absolute !important;
+  top: 0 !important;
+  left: 50% !important;
+  width: 1px !important;
+  height: 150% !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 80%) !important;
+  transform-origin: top left !important;
+  transform: rotate(-32deg) translateY(-10%) !important;
+}
+
+.sp-dream-cta-inner {
+  position: relative !important;
+  z-index: 5 !important;
+  width: 100% !important;
+  max-width: 1360px !important;
+  margin: 0 auto !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  box-sizing: border-box !important;
+}
+
+.sp-dream-cta-col {
+  grid-column: 2 / 3 !important;
+  padding-left: clamp(28px, 4vw, 64px) !important;
+  max-width: 600px !important;
+  box-sizing: border-box !important;
+}
+
+.sp-dream-cta-title {
+  font-family: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif !important;
+  font-size: clamp(32px, 4vw, 58px) !important;
+  font-weight: 300 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.015em !important;
+  color: #ffffff !important;
+  margin: 0 0 clamp(32px, 5vh, 52px) 0 !important;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.35) !important;
+}
+
+.sp-dream-cta-desc {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: clamp(14px, 1.1vw, 15.5px) !important;
+  font-weight: 300 !important;
+  line-height: 1.8 !important;
+  color: rgba(247, 246, 244, 0.92) !important;
+  margin: 0 0 34px 0 !important;
+  max-width: 470px !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+.sp-dream-cta-action {
+  display: flex !important;
+  align-items: center !important;
+}
+
+@media (max-width: 960px) {
+  .sp-dream-cta-section {
+    min-height: 75vh !important;
+  }
+  .sp-dream-v-line,
+  .sp-dream-d-line {
+    display: none !important;
+  }
+  .sp-dream-cta-inner {
+    grid-template-columns: 1fr !important;
+  }
+  .sp-dream-cta-col {
+    grid-column: 1 / 2 !important;
+    padding-left: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
 /* Biskoui Cookie Consent: Centered Bottom Bar so it never covers bottom-right headline */
 #biskoui-mount {
   z-index: 99999 !important;
@@ -1478,6 +1610,45 @@ html = re.sub(
     html,
     flags=re.DOTALL
 )
+
+
+# Transform Top Editorial Lead into Full-Bleed Architectural Statement (exact outdoor-vallon composition)
+dream_cta_html = """
+<!-- FULL-BLEED ARCHITECTURAL STATEMENT: DREAM HOME PROCESS -->
+<section class="sp-dream-cta-section" id="spDreamProcessSection">
+  <div class="sp-dream-cta-bg" aria-hidden="true">
+    <img src="assets/images/outdoor-vallon.webp" alt="Silverpine Swiss Villa Architecture" loading="lazy" />
+  </div>
+  <div class="sp-dream-cta-scrim" aria-hidden="true"></div>
+  <div class="sp-dream-cta-lines" aria-hidden="true">
+    <span class="sp-dream-v-line"></span>
+    <span class="sp-dream-d-line"></span>
+  </div>
+
+  <div class="sp-dream-cta-inner">
+    <div class="sp-dream-cta-col">
+      <h2 class="sp-dream-cta-title">
+        &ldquo;We believe building your dream home should be as rewarding as living in it.&rdquo;
+      </h2>
+      <p class="sp-dream-cta-desc">
+        Our process is personal, transparent, and efficient. From identifying rare Swiss opportunities and selecting leading partners to managing construction and delivering completed residences, every decision is guided by clarity and accountability.
+      </p>
+      <div class="sp-dream-cta-action">
+        <a href="about-us.html" class="sp-proj-btn sp-proj-btn--light">
+          <span>About Us</span>
+          <span class="arr">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+
+# Remove the old unboxed .sp-tova-editorial-top block and place dream_cta_html right before <section class="sp-tova-editorial-section"
+m_tova_top = re.search(r'<div class="sp-tova-editorial-top">.*?</div>\s*</div>', html, re.DOTALL)
+if m_tova_top:
+    html = html[:m_tova_top.start()] + html[m_tova_top.end():]
+html = html.replace('<section class="sp-tova-editorial-section"', dream_cta_html + '\n<section class="sp-tova-editorial-section"', 1)
 
 with open('index.html', 'w', encoding='utf-8') as f:
     f.write(html)

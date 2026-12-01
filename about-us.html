@@ -10,7 +10,7 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="About Us | Silverpine — Swiss Architectural Residences" />
+  <meta property="og:title" content="About Us | Silverpine — Creating Generational Spaces in Switzerland" />
   <meta property="og:description" content="Family-owned Swiss real estate developer creating generational residences defined by craftsmanship, precision, and enduring design." />
   <meta property="og:url" content="https://silverpine.ch/about-us.html" />
   <meta property="og:image" content="assets/images/silverpine-open-graph.jpg" />
@@ -19,7 +19,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="About Us | Silverpine — Swiss Architectural Residences" />
+  <meta name="twitter:title" content="About Us | Silverpine — Creating Generational Spaces in Switzerland" />
   <meta name="twitter:description" content="Family-owned Swiss real estate developer creating generational residences defined by craftsmanship, precision, and enduring design." />
   <meta name="twitter:image" content="assets/images/silverpine-open-graph.jpg" />
 
@@ -43,15 +43,14 @@
 
     :root {
       --sp-stone-hero: #e4e0d8;
+      --sp-white: #ffffff;
       --sp-offwhite: #f7f6f2;
-      --sp-linen: #efece6;
       --sp-charcoal: #141518;
-      --sp-charcoal-deep: #121316;
       --sp-ink: #1c1c1a;
-      --sp-muted: #5b5954;
+      --sp-muted: #55534e;
       --sp-subtle: #8e877e;
       --sp-hairline: #ded9d0;
-      --sp-hairline-dark: rgba(255, 255, 255, 0.12);
+      --sp-hairline-soft: #e7e3dc;
       --sp-gold: #c5a059;
       --font-display: "Ivy Mode", "IvyMode-Light", Didot, "Cinzel", Georgia, serif;
       --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -63,7 +62,7 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--sp-offwhite);
+      background-color: var(--sp-white);
       color: var(--sp-ink);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -75,7 +74,7 @@
       font-family: var(--font-body);
       font-weight: 300;
       color: var(--sp-ink);
-      background-color: var(--sp-offwhite);
+      background-color: var(--sp-white);
       overflow-x: hidden;
     }
 
@@ -85,7 +84,7 @@
     }
 
     /* ========================================================================
-       FIXED SITE HEADER (Consistent with silverpine.ch, adapts to scroll)
+       FIXED SITE HEADER (Consistent Silverpine Header + Springs Menu Trigger)
        ======================================================================== */
     .sp-site-header {
       position: fixed;
@@ -102,7 +101,7 @@
     }
 
     .sp-site-header.is-scrolled {
-      background-color: rgba(247, 246, 242, 0.92);
+      background-color: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       padding: 18px clamp(24px, 4.5vw, 64px);
@@ -255,7 +254,7 @@
     }
 
     .sp-about-hero .sp-proj-btn {
-      border-bottom-color: rgba(28, 28, 26, 0.3);
+      border-bottom-color: rgba(28, 28, 26, 0.32);
     }
 
     .sp-proj-btn--light,
@@ -297,9 +296,9 @@
     /* Scroll reveal utility */
     .sp-reveal {
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.9s cubic-bezier(0.25, 0.74, 0.22, 0.99),
-                  transform 0.9s cubic-bezier(0.25, 0.74, 0.22, 0.99);
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.25, 0.74, 0.22, 0.99),
+                  transform 0.85s cubic-bezier(0.25, 0.74, 0.22, 0.99);
     }
 
     .sp-reveal.is-visible {
@@ -307,12 +306,11 @@
       transform: translateY(0);
     }
 
-    /* Shared editorial container */
     .sp-container {
       width: 100%;
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 0 clamp(24px, 5vw, 64px);
+      padding: 0 clamp(24px, 4.5vw, 64px);
     }
 
     .sp-eyebrow {
@@ -326,7 +324,7 @@
     }
 
     /* ========================================================================
-       SECTION 1: EDITORIAL WARM STONE SUNLIT EDITORIAL HERO
+       SECTION 1: WARM STONE SUNLIT EDITORIAL HERO (Same calm architecture)
        ======================================================================== */
     .sp-about-hero {
       position: relative;
@@ -336,11 +334,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 120px clamp(24px, 5vw, 64px) clamp(36px, 5vh, 56px);
+      padding: 120px clamp(24px, 4.5vw, 64px) clamp(36px, 5vh, 56px);
       overflow: hidden;
     }
 
-    /* Sunlit organic architectural shadow video (subtle architectural sunlight) */
     .sp-hero-shadow-wrap {
       position: absolute;
       inset: 0;
@@ -358,36 +355,35 @@
       filter: contrast(1.06) brightness(1.04);
     }
 
-    /* Subtle architectural vertical grid lines (Swiss architectural grid) */
-    .sp-grid-lines {
+    .sp-hero-lines {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      padding: 0 clamp(24px, 5vw, 64px);
+      padding: 0 clamp(24px, 4.5vw, 64px);
     }
 
-    .sp-grid-lines span {
+    .sp-hero-lines span {
       border-right: 1px solid rgba(28, 28, 26, 0.06);
       height: 100%;
     }
 
-    .sp-grid-lines span:first-child {
+    .sp-hero-lines span:first-child {
       border-left: 1px solid rgba(28, 28, 26, 0.06);
     }
 
     .sp-about-hero-top {
       position: relative;
       z-index: 5;
-      max-width: 1320px;
+      max-width: 1360px;
       width: 100%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr minmax(280px, 420px);
+      grid-template-columns: 1fr minmax(280px, 430px);
       gap: 40px;
       align-items: start;
     }
@@ -431,7 +427,7 @@
     .sp-about-hero-bottom {
       position: relative;
       z-index: 5;
-      max-width: 1320px;
+      max-width: 1360px;
       width: 100%;
       margin: 0 auto;
       display: flex;
@@ -459,212 +455,131 @@
     }
 
     /* ========================================================================
-       SECTION 2: DARK CHARCOAL FOUNDER PHILOSOPHY INTERLUDE (Founder Manifesto)
+       SECTION 2: CENTERED FOUNDER QUOTE (Stefan Meister)
        ======================================================================== */
-    .sp-philosophy-section {
+    .sp-quote-section {
       position: relative;
       background-color: var(--sp-charcoal);
       color: #f4f1eb;
-      padding: clamp(96px, 13vh, 165px) 0;
+      padding: clamp(100px, 14vh, 170px) 0;
+      text-align: center;
       overflow: hidden;
     }
 
-    .sp-philosophy-inner {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: clamp(32px, 6vw, 96px);
-      align-items: start;
-    }
-
-    .sp-philosophy-meta {
+    .sp-quote-centered {
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      padding-top: 12px;
+      align-items: center;
+      text-align: center;
     }
 
     .sp-quote-glyph {
       font-family: var(--font-display);
-      font-size: 84px;
-      line-height: 0.6;
+      font-size: 76px;
+      line-height: 0.65;
       color: var(--sp-gold);
-      opacity: 0.75;
+      opacity: 0.8;
+      margin-bottom: 22px;
       user-select: none;
     }
 
-    .sp-philosophy-label {
+    .sp-quote-label {
       font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: rgba(244, 241, 235, 0.52);
+      color: rgba(244, 241, 235, 0.5);
+      margin-bottom: 32px;
     }
 
-    .sp-philosophy-quote {
+    .sp-quote-statement {
       font-family: var(--font-display);
-      font-size: clamp(26px, 3.2vw, 46px);
+      font-size: clamp(25px, 3vw, 44px);
       font-weight: 300;
-      line-height: 1.24;
+      line-height: 1.28;
       letter-spacing: -0.015em;
       color: #f7f6f2;
-      margin: 0 0 42px 0;
+      margin: 0 0 48px 0;
     }
 
-    .sp-philosophy-author {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      padding-top: 28px;
-      border-top: 1px solid var(--sp-hairline-dark);
+    .sp-quote-divider {
+      width: 48px;
+      height: 1px;
+      background-color: rgba(197, 160, 89, 0.55);
+      margin-bottom: 28px;
     }
 
-    .sp-author-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .sp-author-name {
+    .sp-quote-author-name {
       font-size: 13px;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: #ffffff;
-      margin: 0 0 4px 0;
+      margin: 0 0 6px 0;
     }
 
-    .sp-author-role {
+    .sp-quote-author-role {
       font-family: var(--font-display);
-      font-size: 16px;
-      color: rgba(244, 241, 235, 0.62);
+      font-size: 17px;
+      font-weight: 300;
+      color: rgba(244, 241, 235, 0.64);
       margin: 0;
     }
 
     /* ========================================================================
-       SECTION 3: INTERACTIVE "WHAT WE DO" PILLARS (Interactive Pillar Showcase)
+       SECTION 3: "WHAT WE DO" — WHITE BACKGROUND, DARK TEXT,
+       TEXT DIRECTLY UNDER THE IMAGE (NOT FAR LEFT), SPLIT WITH 3 LARGE TITLES
        ======================================================================== */
-    .sp-pillars-section {
-      background-color: var(--sp-offwhite);
-      padding: clamp(96px, 12vh, 150px) 0;
-      border-bottom: 1px solid var(--sp-hairline);
-    }
-
-    .sp-pillars-header {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: clamp(24px, 5vw, 80px);
-      align-items: end;
-      margin-bottom: clamp(48px, 7vh, 84px);
-      padding-bottom: 36px;
-      border-bottom: 1px solid var(--sp-hairline);
-    }
-
-    .sp-pillars-lead {
-      font-family: var(--font-display);
-      font-size: clamp(26px, 3vw, 42px);
-      font-weight: 300;
-      line-height: 1.2;
-      letter-spacing: -0.015em;
+    .sp-whatwedo-section {
+      position: relative;
+      background-color: var(--sp-white);
       color: var(--sp-ink);
-      margin: 0;
-      max-width: 720px;
+      border-bottom: 1px solid var(--sp-hairline);
+      overflow: hidden;
     }
 
-    .sp-pillars-grid {
+    .sp-whatwedo-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: clamp(40px, 6vw, 96px);
-      align-items: center;
+      min-height: 88vh;
+      max-width: 1440px;
+      margin: 0 auto;
     }
 
-    .sp-pillar-tabs {
+    /* Left Half: Eyebrow top-left, then Image + Description aligned directly under image */
+    .sp-whatwedo-left {
+      padding: clamp(56px, 7vh, 88px) clamp(24px, 4.5vw, 64px) clamp(64px, 8vh, 96px);
+      border-right: 1px solid var(--sp-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sp-whatwedo-top-label {
+      margin-bottom: clamp(32px, 5vh, 52px);
+    }
+
+    /* Centered stack so description sits directly under the image (exact same left/right edge!) */
+    .sp-whatwedo-media-stack {
+      width: 100%;
+      max-width: 440px;
+      margin: auto;
       display: flex;
       flex-direction: column;
     }
 
-    .sp-pillar-item {
-      border-bottom: 1px solid var(--sp-hairline);
-      padding: 26px 0;
-      cursor: pointer;
-      transition: opacity 0.35s ease;
-    }
-
-    .sp-pillar-item:first-child {
-      border-top: 1px solid var(--sp-hairline);
-    }
-
-    .sp-pillar-item-head {
-      display: flex;
-      align-items: baseline;
-      gap: 24px;
-    }
-
-    .sp-pillar-num {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      color: var(--sp-subtle);
-      transition: color 0.35s ease;
-    }
-
-    .sp-pillar-item.is-active .sp-pillar-num {
-      color: var(--sp-gold);
-    }
-
-    .sp-pillar-title {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 2.4vw, 34px);
-      font-weight: 300;
-      line-height: 1.15;
-      color: var(--sp-ink);
-      opacity: 0.42;
-      margin: 0;
-      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.25, 0.74, 0.22, 0.99);
-    }
-
-    .sp-pillar-item:hover .sp-pillar-title,
-    .sp-pillar-item.is-active .sp-pillar-title {
-      opacity: 1;
-      transform: translateX(6px);
-    }
-
-    .sp-pillar-body {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      padding-left: 42px;
-      transition: max-height 0.55s cubic-bezier(0.25, 0.74, 0.22, 0.99),
-                  opacity 0.45s ease,
-                  margin-top 0.45s ease;
-    }
-
-    .sp-pillar-item.is-active .sp-pillar-body {
-      max-height: 300px;
-      opacity: 1;
-      margin-top: 18px;
-    }
-
-    .sp-pillar-text {
-      font-size: 14.5px;
-      line-height: 1.8;
-      color: var(--sp-muted);
-      margin: 0 0 22px 0;
-      max-width: 480px;
-    }
-
-    /* Right column architectural image stage with exact Springs imageClipIn animation */
-    .sp-pillar-media-stage {
+    .sp-whatwedo-img-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 3 / 3.65;
       overflow: hidden;
-      background-color: var(--sp-linen);
+      background-color: #f3f1ec;
+      margin-bottom: 28px;
     }
 
-    .sp-pillar-slide {
+    .sp-whatwedo-slide {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -675,7 +590,7 @@
       clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);
     }
 
-    .sp-pillar-slide img {
+    .sp-whatwedo-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -683,249 +598,382 @@
       will-change: transform, clip-path;
     }
 
-    .sp-pillar-slide.is-active {
+    .sp-whatwedo-slide.is-active {
       visibility: visible;
       z-index: 3;
       clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
       transition: clip-path 0.8s cubic-bezier(0.25, 0.74, 0.22, 0.99);
     }
 
-    .sp-pillar-slide.is-active img {
+    .sp-whatwedo-slide.is-active img {
       transform: scale(1.0);
       transition: transform 0.8s cubic-bezier(0.25, 0.74, 0.22, 0.99);
     }
 
-    .sp-pillar-slide.was-active {
+    .sp-whatwedo-slide.was-active {
       visibility: visible;
       z-index: 2;
       clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
     }
 
-    /* ========================================================================
-       SECTION 4: OUR HERITAGE & SWISS ROOTS (Authentic silverpine.ch History)
-       ======================================================================== */
-    .sp-history-section {
-      background-color: var(--sp-linen);
-      padding: clamp(96px, 12vh, 148px) 0;
+    /* Description block directly under the image — exact width of image! */
+    .sp-whatwedo-desc-stage {
+      position: relative;
+      width: 100%;
     }
 
-    .sp-history-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(40px, 7vw, 110px);
-      align-items: center;
+    .sp-whatwedo-desc-panel {
+      display: none;
+      animation: spFadeSlideIn 0.45s cubic-bezier(0.25, 0.74, 0.22, 0.99) forwards;
     }
 
-    .sp-history-title {
-      font-family: var(--font-display);
-      font-size: clamp(32px, 3.8vw, 52px);
-      font-weight: 300;
-      line-height: 1.12;
-      letter-spacing: -0.015em;
-      color: var(--sp-ink);
-      margin: 18px 0 36px 0;
+    .sp-whatwedo-desc-panel.is-active {
+      display: block;
     }
 
-    .sp-history-copy {
-      font-size: 15px;
-      line-height: 1.85;
+    @keyframes spFadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sp-whatwedo-desc-panel p {
+      font-size: 14px;
+      line-height: 1.8;
       color: var(--sp-muted);
       margin: 0 0 22px 0;
     }
 
-    .sp-history-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 40px;
-      padding-top: 32px;
-      border-top: 1px solid #d5cfc4;
-    }
-
-    .sp-stat-val {
-      font-family: var(--font-display);
-      font-size: clamp(26px, 2.6vw, 36px);
-      font-weight: 300;
-      color: var(--sp-ink);
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    .sp-stat-lbl {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--sp-subtle);
-      line-height: 1.45;
-    }
-
-    .sp-history-visual {
+    /* Right Half: Ambition caption top + 3 sculptural stacked titles with horizontal hairlines */
+    .sp-whatwedo-right {
+      padding: clamp(56px, 7vh, 88px) clamp(24px, 4.5vw, 64px) clamp(64px, 8vh, 96px);
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      justify-content: space-between;
     }
 
-    .sp-history-photo-frame {
+    .sp-whatwedo-ambition {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      line-height: 1.75;
+      color: var(--sp-subtle);
+      max-width: 360px;
+      margin: 0 0 clamp(40px, 6vh, 72px) 0;
+    }
+
+    .sp-whatwedo-titles {
+      display: flex;
+      flex-direction: column;
+      margin: auto 0;
       width: 100%;
-      aspect-ratio: 4 / 4.4;
-      overflow: hidden;
-      background-color: #dcd7ce;
     }
 
-    .sp-history-photo-frame img {
+    .sp-wwd-tab {
+      padding: clamp(24px, 3.2vh, 36px) 0;
+      border-top: 1px solid var(--sp-hairline);
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+
+    .sp-wwd-tab:last-child {
+      border-bottom: 1px solid var(--sp-hairline);
+    }
+
+    .sp-wwd-tab-kicker {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sp-ink);
+      opacity: 0.25;
+      margin-bottom: 10px;
+      transition: opacity 0.35s ease, color 0.35s ease;
+    }
+
+    .sp-wwd-tab-heading {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.8vw, 56px);
+      font-weight: 300;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--sp-ink);
+      opacity: 0.18;
+      margin: 0;
+      transition: opacity 0.4s cubic-bezier(0.25, 0.74, 0.22, 0.99),
+                  transform 0.4s cubic-bezier(0.25, 0.74, 0.22, 0.99);
+    }
+
+    .sp-wwd-tab:hover .sp-wwd-tab-kicker,
+    .sp-wwd-tab.is-active .sp-wwd-tab-kicker {
+      opacity: 0.85;
+      color: var(--sp-gold);
+    }
+
+    .sp-wwd-tab:hover .sp-wwd-tab-heading,
+    .sp-wwd-tab.is-active .sp-wwd-tab-heading {
+      opacity: 1;
+      transform: translateX(8px);
+    }
+
+    /* ========================================================================
+       SECTION 4: "OUR HISTORY" — MODELED AFTER "ARCHITECTURE FOR A BESPOKE LIFE"
+       (.arch-s layout: Split Top/Bottom horizontal hairline, Left visual anchor,
+       Right Monumental Serif Title above line + 2-Column Editorial Copy below line,
+       with dappled sunlit leaf shadows)
+       ======================================================================== */
+    .sp-history-arch-section {
+      position: relative;
+      background-color: var(--sp-offwhite);
+      color: var(--sp-ink);
+      overflow: hidden;
+      border-bottom: 1px solid var(--sp-hairline);
+    }
+
+    /* Dappled sunlit leaf shadow on top-right (signature .arch-w_shadow) */
+    .sp-arch-shadow-wrap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 65%;
+      height: 75%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.34;
+      mix-blend-mode: multiply;
+      transform: scaleX(-1);
+      overflow: hidden;
+    }
+
+    .sp-arch-shadow-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Full-width architectural stage */
+    .sp-arch-stage {
+      position: relative;
+      z-index: 4;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(84px, 11vh, 130px) clamp(24px, 4.5vw, 64px);
+    }
+
+    /* Top half: Left visual space, Right monumental heading ("Our History") */
+    .sp-arch-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: end;
+      padding-bottom: clamp(36px, 5vh, 56px);
+    }
+
+    .sp-arch-title-col {
+      grid-column: 2 / 3;
+    }
+
+    .sp-arch-title {
+      font-family: var(--font-display);
+      font-size: clamp(46px, 5.4vw, 82px);
+      font-weight: 300;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--sp-ink);
+      margin: 14px 0 0 0;
+    }
+
+    /* Signature continuous horizontal hairline across the section */
+    .sp-arch-axis-line {
+      width: 100%;
+      height: 1px;
+      background-color: var(--sp-hairline);
+      position: relative;
+    }
+
+    /* Bottom half: Left architectural visual + Right 2-column narrative copy */
+    .sp-arch-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 72px);
+      padding-top: clamp(40px, 5.5vh, 64px);
+      align-items: start;
+    }
+
+    /* Left side visual rises gently up into the top half (matching architectural composition) */
+    .sp-arch-left-visual {
+      position: relative;
+      z-index: 2;
+      margin-top: clamp(-180px, -16vw, -90px);
+      padding-right: clamp(0px, 3vw, 44px);
+    }
+
+    .sp-arch-photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      overflow: hidden;
+      background-color: #e6e2da;
+      margin-bottom: 24px;
+    }
+
+    .sp-arch-photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
     }
 
-    .sp-daniel-quote {
-      border-left: 1px solid var(--sp-gold);
-      padding-left: 22px;
-      margin: 0;
-    }
-
-    .sp-daniel-quote p {
-      font-family: var(--font-display);
-      font-size: clamp(19px, 1.7vw, 24px);
-      font-weight: 300;
-      line-height: 1.38;
-      color: var(--sp-ink);
-      margin: 0 0 10px 0;
-    }
-
-    .sp-daniel-quote footer {
+    .sp-arch-caption-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--sp-hairline);
       font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sp-subtle);
+    }
+
+    /* Right side: Exact 2-column editorial narrative (like .arch-s_desc_c) */
+    .sp-arch-copy-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(24px, 3.2vw, 44px);
+    }
+
+    .sp-arch-copy-col p {
+      font-size: 14px;
+      line-height: 1.82;
+      color: var(--sp-muted);
+      margin: 0 0 18px 0;
+    }
+
+    .sp-arch-copy-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sp-arch-action-row {
+      margin-top: 38px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    /* ========================================================================
+       SECTION 5: "OUR TEAM" — ARCHITECTURAL GRID WITH FOUR VERTICAL LINES
+       (4 continuous vertical hairlines framing the 3 Meister Family columns)
+       ======================================================================== */
+    .sp-team-grid-section {
+      background-color: var(--sp-white);
+      padding: clamp(92px, 11vh, 144px) 0;
+      border-bottom: 1px solid var(--sp-hairline);
+    }
+
+    /* Outer container holding the 4 vertical lines */
+    .sp-four-line-frame {
+      position: relative;
+      border-top: 1px solid var(--sp-hairline);
+      border-bottom: 1px solid var(--sp-hairline);
+    }
+
+    /* Header band inside the 4-line frame */
+    .sp-team-head-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--sp-hairline);
+    }
+
+    .sp-team-head-cell {
+      padding: clamp(32px, 4.5vh, 52px) clamp(20px, 2.8vw, 38px);
+      border-left: 1px solid var(--sp-hairline);
+    }
+
+    .sp-team-head-cell:last-child {
+      border-right: 1px solid var(--sp-hairline);
+    }
+
+    .sp-team-head-span2 {
+      grid-column: 1 / 3;
+      border-left: 1px solid var(--sp-hairline);
+      padding: clamp(32px, 4.5vh, 52px) clamp(20px, 2.8vw, 38px);
+    }
+
+    .sp-team-heading {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 3.8vw, 54px);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--sp-ink);
+      margin: 12px 0 0 0;
+    }
+
+    .sp-team-quote-cell {
+      border-left: 1px solid var(--sp-hairline);
+      border-right: 1px solid var(--sp-hairline);
+      padding: clamp(32px, 4.5vh, 52px) clamp(20px, 2.8vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .sp-team-quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 1.55vw, 22px);
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--sp-ink);
+      margin: 0 0 12px 0;
+    }
+
+    .sp-team-quote-attr {
+      font-size: 10.5px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--sp-subtle);
     }
 
-    /* ========================================================================
-       SECTION 5: FOUR CORE VALUES (Swiss Architectural Grid — No Clunky Accordions)
-       ======================================================================== */
-    .sp-values-section {
-      background-color: var(--sp-offwhite);
-      padding: clamp(92px, 11vh, 140px) 0;
-      border-bottom: 1px solid var(--sp-hairline);
-    }
-
-    .sp-values-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 32px;
-      margin-bottom: 56px;
-      flex-wrap: wrap;
-    }
-
-    .sp-values-heading {
-      font-family: var(--font-display);
-      font-size: clamp(32px, 3.6vw, 50px);
-      font-weight: 300;
-      line-height: 1.1;
-      color: var(--sp-ink);
-      margin: 14px 0 0 0;
-    }
-
-    .sp-values-grid {
+    /* 3 Columns bounded by 4 continuous vertical hairlines (Left, Mid-1, Mid-2, Right) */
+    .sp-team-three-cols {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--sp-hairline);
-      border-bottom: 1px solid var(--sp-hairline);
+      grid-template-columns: repeat(3, 1fr);
     }
 
-    .sp-value-card {
-      padding: 40px 30px 44px;
-      border-right: 1px solid var(--sp-hairline);
+    .sp-team-col {
+      border-left: 1px solid var(--sp-hairline);
+      padding: clamp(28px, 3.5vw, 44px) clamp(20px, 2.8vw, 38px) clamp(36px, 4.5vw, 56px);
       display: flex;
       flex-direction: column;
-      gap: 18px;
       transition: background-color 0.4s ease;
     }
 
-    .sp-value-card:last-child {
-      border-right: none;
+    .sp-team-col:last-child {
+      border-right: 1px solid var(--sp-hairline);
     }
 
-    .sp-value-card:hover {
-      background-color: rgba(239, 236, 230, 0.55);
+    .sp-team-col:hover {
+      background-color: rgba(247, 246, 242, 0.65);
     }
 
-    .sp-value-index {
-      font-size: 11px;
+    .sp-team-col-index {
+      font-size: 10.5px;
       font-weight: 500;
       letter-spacing: 0.22em;
-      color: var(--sp-gold);
-    }
-
-    .sp-value-name {
-      font-family: var(--font-display);
-      font-size: 28px;
-      font-weight: 300;
-      color: var(--sp-ink);
-      margin: 0;
-    }
-
-    .sp-value-desc {
-      font-size: 13.5px;
-      line-height: 1.8;
-      color: var(--sp-muted);
-      margin: 0;
-    }
-
-    /* ========================================================================
-       SECTION 6: LEADERSHIP — THE MEISTER FAMILY (Editorial Portrait Gallery)
-       ======================================================================== */
-    .sp-team-section {
-      background-color: var(--sp-offwhite);
-      padding: clamp(96px, 12vh, 148px) 0;
-    }
-
-    .sp-team-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 60px;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    .sp-team-heading {
-      font-family: var(--font-display);
-      font-size: clamp(32px, 3.8vw, 52px);
-      font-weight: 300;
-      line-height: 1.1;
-      color: var(--sp-ink);
-      margin: 14px 0 0 0;
-    }
-
-    .sp-team-sub {
-      font-size: 14.5px;
-      line-height: 1.75;
-      color: var(--sp-muted);
-      max-width: 420px;
-      margin: 0;
-    }
-
-    .sp-team-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(24px, 3.2vw, 44px);
-    }
-
-    .sp-team-card {
-      display: flex;
-      flex-direction: column;
+      color: var(--sp-subtle);
+      margin-bottom: 20px;
     }
 
     .sp-team-photo-link {
       display: block;
       width: 100%;
-      aspect-ratio: 3 / 3.85;
+      aspect-ratio: 3 / 3.8;
       overflow: hidden;
-      background-color: var(--sp-linen);
-      margin-bottom: 24px;
+      background-color: var(--sp-offwhite);
+      margin-bottom: 26px;
     }
 
     .sp-team-photo-link img {
@@ -936,13 +984,13 @@
       transition: transform 0.85s cubic-bezier(0.25, 0.74, 0.22, 0.99);
     }
 
-    .sp-team-card:hover .sp-team-photo-link img {
+    .sp-team-col:hover .sp-team-photo-link img {
       transform: scale(1.04);
     }
 
     .sp-team-name {
       font-family: var(--font-display);
-      font-size: 28px;
+      font-size: clamp(24px, 2.1vw, 30px);
       font-weight: 300;
       color: var(--sp-ink);
       margin: 0 0 6px 0;
@@ -951,22 +999,26 @@
     .sp-team-role {
       font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--sp-subtle);
-      margin: 0 0 20px 0;
+      margin: 0 0 22px 0;
+    }
+
+    .sp-team-link-wrap {
+      margin-top: auto;
     }
 
     /* ========================================================================
-       SECTION 7: FULL-BLEED ARCHITECTURAL PARTNERSHIP INTERLUDE (Swiss Partnership Finale)
+       SECTION 6: FULL-BLEED ARCHITECTURAL PARTNERSHIP INTERLUDE
        ======================================================================== */
     .sp-partnership-section {
       position: relative;
       width: 100%;
-      min-height: 82vh;
+      min-height: 76vh;
       display: flex;
       align-items: center;
-      padding: clamp(96px, 12vh, 148px) 0;
+      padding: clamp(90px, 11vh, 140px) 0;
       overflow: hidden;
       background-color: var(--sp-charcoal);
       color: #ffffff;
@@ -989,7 +1041,7 @@
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: linear-gradient(180deg, rgba(18, 19, 22, 0.62) 0%, rgba(18, 19, 22, 0.52) 50%, rgba(18, 19, 22, 0.82) 100%);
+      background: linear-gradient(180deg, rgba(18, 19, 22, 0.62) 0%, rgba(18, 19, 22, 0.5) 50%, rgba(18, 19, 22, 0.84) 100%);
     }
 
     .sp-partnership-content {
@@ -1000,13 +1052,13 @@
 
     .sp-partnership-statement {
       font-family: var(--font-display);
-      font-size: clamp(28px, 3.8vw, 54px);
+      font-size: clamp(28px, 3.6vw, 52px);
       font-weight: 300;
       line-height: 1.18;
       letter-spacing: -0.015em;
       color: #ffffff;
-      max-width: 920px;
-      margin: 22px 0 42px 0;
+      max-width: 900px;
+      margin: 20px 0 40px 0;
     }
 
     .sp-partnership-actions {
@@ -1014,83 +1066,30 @@
       align-items: center;
       gap: 36px;
       flex-wrap: wrap;
-      margin-bottom: 64px;
-    }
-
-    .sp-project-cards-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(260px, 380px));
-      gap: 20px;
-      padding-top: 40px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .sp-project-pill-card {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      padding: 18px 22px;
-      background: rgba(18, 19, 22, 0.45);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      text-decoration: none;
-      color: #ffffff;
-      transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s ease;
-    }
-
-    .sp-project-pill-card:hover {
-      border-color: rgba(255, 255, 255, 0.45);
-      background: rgba(18, 19, 22, 0.72);
-      transform: translateY(-2px);
-    }
-
-    .sp-project-pill-idx {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      color: var(--sp-gold);
-      padding-right: 18px;
-      border-right: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .sp-project-pill-name {
-      font-family: var(--font-display);
-      font-size: 20px;
-      font-weight: 300;
-      margin: 0 0 3px 0;
-      color: #ffffff;
-    }
-
-    .sp-project-pill-loc {
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.62);
-      margin: 0;
     }
 
     /* ========================================================================
        RESPONSIVE BREAKPOINTS
        ======================================================================== */
     @media (max-width: 1024px) {
-      .sp-philosophy-inner,
-      .sp-pillars-header,
-      .sp-pillars-grid,
-      .sp-history-grid {
+      .sp-whatwedo-grid {
         grid-template-columns: 1fr;
+        min-height: auto;
       }
-      .sp-values-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .sp-value-card:nth-child(2) {
+      .sp-whatwedo-left {
         border-right: none;
-      }
-      .sp-value-card:nth-child(1),
-      .sp-value-card:nth-child(2) {
         border-bottom: 1px solid var(--sp-hairline);
       }
-      .sp-pillar-media-stage {
-        aspect-ratio: 16 / 10;
+      .sp-arch-top,
+      .sp-arch-bottom {
+        grid-template-columns: 1fr;
+      }
+      .sp-arch-title-col {
+        grid-column: 1 / 2;
+      }
+      .sp-arch-left-visual {
+        margin-top: 0;
+        padding-right: 0;
       }
     }
 
@@ -1102,25 +1101,22 @@
       .sp-about-hero-center {
         margin: 56px auto;
       }
-      .sp-values-grid,
-      .sp-team-grid,
-      .sp-project-cards-row {
+      .sp-arch-copy-cols,
+      .sp-team-head-grid,
+      .sp-team-three-cols {
         grid-template-columns: 1fr;
       }
-      .sp-value-card {
-        border-right: none;
+      .sp-team-head-span2 {
+        grid-column: 1 / 2;
+        border-right: 1px solid var(--sp-hairline);
         border-bottom: 1px solid var(--sp-hairline);
-        padding: 32px 0;
       }
-      .sp-value-card:last-child {
+      .sp-team-col {
+        border-right: 1px solid var(--sp-hairline);
+        border-bottom: 1px solid var(--sp-hairline);
+      }
+      .sp-team-col:last-child {
         border-bottom: none;
-      }
-      .sp-history-stats {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-      .sp-pillar-body {
-        padding-left: 0;
       }
     }
 
@@ -1772,21 +1768,21 @@ body.sp-menu-locked [class*="cookie"] {
 
   <main>
 
-    <!-- SECTION 1: WARM STONE SUNLIT EDITORIAL HERO (Warm Stone Editorial Hero) -->
+    <!-- SECTION 1: SUNLIT STONE EDITORIAL HERO -->
     <section class="sp-about-hero" id="about-hero">
       <div class="sp-hero-shadow-wrap" aria-hidden="true">
         <video autoplay muted loop playsinline poster="assets/images/shadow_about_01.webp" class="sp-hero-shadow-video">
           <source src="assets/video/shadow_about.webm" type="video/webm" />
         </video>
       </div>
-      <div class="sp-grid-lines" aria-hidden="true">
+      <div class="sp-hero-lines" aria-hidden="true">
         <span></span><span></span><span></span>
       </div>
 
       <div class="sp-about-hero-top">
-        <div class="sp-hero-kicker">Silverpine Group AG &middot; Nidwalden, Switzerland</div>
+        <div class="sp-hero-kicker">Silverpine Group AG</div>
         <p class="sp-hero-manifesto">
-          Silverpine is a privately held, family-owned property developer based in Central Switzerland. We focus on a select number of exceptional residences — each defined by forward-thinking architecture, Minergie craftsmanship, and enduring generational value.
+          Silverpine Group AG is a privately held boutique property developer headquartered in Central Switzerland. We focus on a select number of exceptional Swiss residences, each defined by an uncompromising commitment to Minergie craftsmanship, natural materials, discreet privacy, and generational permanence.
         </p>
       </div>
 
@@ -1797,7 +1793,7 @@ body.sp-menu-locked [class*="cookie"] {
       </div>
 
       <div class="sp-about-hero-bottom">
-        <a href="#philosophy" class="sp-hero-scroll-circle" aria-label="Scroll to Our Philosophy">
+        <a href="#founder-quote" class="sp-hero-scroll-circle" aria-label="Scroll to explore">
           <svg width="13" height="15" viewBox="0 0 14 16" fill="none">
             <path d="M7 1v14M1 9l6 6 6-6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -1809,257 +1805,241 @@ body.sp-menu-locked [class*="cookie"] {
       </div>
     </section>
 
-    <!-- SECTION 2: DARK CHARCOAL FOUNDER PHILOSOPHY INTERLUDE -->
-    <section class="sp-philosophy-section" id="philosophy" data-header-theme="dark">
+    <!-- SECTION 2: CENTERED FOUNDER QUOTE (Stefan Meister) -->
+    <section class="sp-quote-section" id="founder-quote" data-header-theme="dark">
       <div class="sp-container">
-        <div class="sp-philosophy-inner sp-reveal">
-          <div class="sp-philosophy-meta">
-            <span class="sp-quote-glyph">&ldquo;</span>
-            <span class="sp-philosophy-label">Our Philosophy</span>
-          </div>
-          <div>
-            <blockquote class="sp-philosophy-quote">
-              At Silverpine, integrity, quality, and discretion are the foundation of everything we do. We uphold the highest Swiss standards &mdash; partnering with world-class architects, designers, and master builders to pursue excellence in every architectural detail.
-            </blockquote>
-            <div class="sp-philosophy-author">
-              <img src="assets/images/Stefan-Meister-hs.webp" alt="Stefan Meister" class="sp-author-avatar" loading="lazy" />
-              <div>
-                <div class="sp-author-name">Stefan Meister</div>
-                <div class="sp-author-role">Founder &amp; President, Silverpine Group AG</div>
-              </div>
-            </div>
-          </div>
+        <div class="sp-quote-centered sp-reveal">
+          <span class="sp-quote-glyph">&ldquo;</span>
+          <span class="sp-quote-label">Our Values</span>
+          <blockquote class="sp-quote-statement">
+            At Silverpine, integrity, quality, and discretion are the foundation of everything we do. We uphold the highest of Swiss standards: partnering with world-class architects, designers, and specialists, and pursuing excellence in every architectural detail.
+          </blockquote>
+          <span class="sp-quote-divider" aria-hidden="true"></span>
+          <div class="sp-quote-author-name">Stefan Meister</div>
+          <div class="sp-quote-author-role">Founder &amp; President, Silverpine Group AG</div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: INTERACTIVE "WHAT WE DO" PILLAR SHOWCASE (Interactive Pillar Showcase) -->
-    <section class="sp-pillars-section" id="what-we-do">
-      <div class="sp-container">
-        <div class="sp-pillars-header sp-reveal">
-          <span class="sp-eyebrow">What We Do</span>
-          <h2 class="sp-pillars-lead">
-            Project development driven by vision, architectural discipline, and Swiss precision.
-          </h2>
-        </div>
+    <!-- SECTION 3: WHAT WE DO (White Background, Dark Text, Copy Directly Under Image) -->
+    <section class="sp-whatwedo-section" id="what-we-do">
+      <div class="sp-whatwedo-grid">
 
-        <div class="sp-pillars-grid">
-          <div class="sp-pillar-tabs sp-reveal" id="spPillarTabs">
-            <div class="sp-pillar-item is-active" data-pillar="0">
-              <div class="sp-pillar-item-head">
-                <span class="sp-pillar-num">01</span>
-                <h3 class="sp-pillar-title">Architectural Development</h3>
+        <!-- Left Column: Image + Description directly under the image -->
+        <div class="sp-whatwedo-left sp-reveal">
+          <div class="sp-whatwedo-top-label">
+            <span class="sp-eyebrow">What We Do</span>
+          </div>
+
+          <div class="sp-whatwedo-media-stack">
+            <div class="sp-whatwedo-img-stage" id="spWwdImgStage">
+              <div class="sp-whatwedo-slide is-active" data-wwd="0">
+                <img src="assets/images/image05_sejour-2_final_cropped_processed_by_imagy-1-scaled.webp" alt="End to End Luxury Developments — Silverpine" loading="lazy" />
               </div>
-              <div class="sp-pillar-body">
-                <p class="sp-pillar-text">
-                  We identify rare locations across Lake Geneva, Canton de Vaud, and Central Switzerland, creating architectural concepts that elevate their natural setting. From feasibility to turnkey handover, we deliver bespoke residences built to endure for generations.
+              <div class="sp-whatwedo-slide" data-wwd="1">
+                <img src="assets/images/interiors-vallon.webp" alt="Advisory — Silverpine" loading="lazy" />
+              </div>
+              <div class="sp-whatwedo-slide" data-wwd="2">
+                <img src="assets/images/outdoor-vallon.webp" alt="Strategic Partnerships — Silverpine" loading="lazy" />
+              </div>
+            </div>
+
+            <!-- Copy directly beneath the image (same width & left alignment as the image) -->
+            <div class="sp-whatwedo-desc-stage" id="spWwdDescStage">
+              <div class="sp-whatwedo-desc-panel is-active" data-wwd="0">
+                <p>
+                  We identify exceptional locations and opportunities, creating concepts that maximise their potential. Following rigorous financial analysis and feasibility studies, we partner with world-class architects, designers, and industry experts to deliver exceptional developments &mdash; managing every stage of the lifecycle through to completion.
                 </p>
                 <a href="our-projects.html" class="sp-proj-btn">
                   <span>Explore Our Projects</span>
                   <span class="arr">&rarr;</span>
                 </a>
               </div>
-            </div>
 
-            <div class="sp-pillar-item" data-pillar="1">
-              <div class="sp-pillar-item-head">
-                <span class="sp-pillar-num">02</span>
-                <h3 class="sp-pillar-title">Land Acquisition &amp; Advisory</h3>
-              </div>
-              <div class="sp-pillar-body">
-                <p class="sp-pillar-text">
-                  Backed by proprietary family capital, we evaluate off-market plots and legacy estates with speed and absolute confidentiality &mdash; offering discreet guidance on site potential, zoning strategy, and long-term value preservation.
+              <div class="sp-whatwedo-desc-panel" data-wwd="1">
+                <p>
+                  At Silverpine, we also provide advisory services to selected partners. From creating bespoke concepts that maximise the potential of a site, to supporting every stage of the development lifecycle, we offer strategic guidance on investment structuring, financial analysis, and project feasibility.
                 </p>
                 <a href="land-acquisition.html" class="sp-proj-btn">
-                  <span>Explore Land Acquisition</span>
+                  <span>Land Acquisition</span>
                   <span class="arr">&rarr;</span>
                 </a>
               </div>
-            </div>
 
-            <div class="sp-pillar-item" data-pillar="2">
-              <div class="sp-pillar-item-head">
-                <span class="sp-pillar-num">03</span>
-                <h3 class="sp-pillar-title">Bespoke Stewardship</h3>
-              </div>
-              <div class="sp-pillar-body">
-                <p class="sp-pillar-text">
-                  We work directly with a select circle of homeowners, architects, and local Swiss authorities. Every decision is guided by direct personal accountability, natural materials, and a deep understanding of how families truly live.
+              <div class="sp-whatwedo-desc-panel" data-wwd="2">
+                <p>
+                  At Silverpine, we work alongside a select group of clients as a trusted strategic partner, delivering bespoke solutions tailored to their unique objectives. Across residential estates and boutique communities, we combine deep investment expertise with a world-class Swiss network to maximise enduring value.
                 </p>
                 <a href="contact-us.html" class="sp-proj-btn">
-                  <span>Speak With Our Team</span>
+                  <span>Contact Us</span>
                   <span class="arr">&rarr;</span>
                 </a>
               </div>
             </div>
           </div>
-
-          <div class="sp-pillar-media-stage sp-reveal" id="spPillarMedia">
-            <div class="sp-pillar-slide is-active" data-pillar="0">
-              <img src="assets/images/image05_sejour-2_final_cropped_processed_by_imagy-1-scaled.webp" alt="Silverpine Swiss Architectural Interior" loading="lazy" />
-            </div>
-            <div class="sp-pillar-slide" data-pillar="1">
-              <img src="assets/images/interiors-vallon.webp" alt="Silverpine Craftsmanship and Interior Design" loading="lazy" />
-            </div>
-            <div class="sp-pillar-slide" data-pillar="2">
-              <img src="assets/images/outdoor-vallon.webp" alt="Silverpine Private Terrace and Gardens" loading="lazy" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: OUR HISTORY & FAMILY CAPITAL (Authentic silverpine.ch Heritage) -->
-    <section class="sp-history-section" id="history">
-      <div class="sp-container">
-        <div class="sp-history-grid">
-          <div class="sp-reveal">
-            <span class="sp-eyebrow">Our History</span>
-            <h2 class="sp-history-title">
-              Rooted in Nidwalden.<br />Guided by patient capital.
-            </h2>
-            <p class="sp-history-copy">
-              Silverpine AG is a Swiss, family-owned investment group founded in 2019 by Stefan and Rosa Meister. The group was established to invest and steward the family&rsquo;s assets in line with a disciplined, diversified, and strategically defined asset allocation. Silverpine pursues a very long-term, multi-generational investment horizon, with a clear focus on capital preservation, prudent risk management, and sustainable value creation.
-            </p>
-            <p class="sp-history-copy">
-              Today, Silverpine is active across financial investments, technology, and real estate development. The group invests exclusively proprietary capital and does not manage third-party assets &mdash; ensuring complete alignment of interests, agile entrepreneurial decision-making, and unwavering consistency across market cycles.
-            </p>
-
-            <div class="sp-history-stats">
-              <div>
-                <div class="sp-stat-val">2019</div>
-                <div class="sp-stat-lbl">Founded in Nidwalden</div>
-              </div>
-              <div>
-                <div class="sp-stat-val">100%</div>
-                <div class="sp-stat-lbl">Proprietary Family Capital</div>
-              </div>
-              <div>
-                <div class="sp-stat-val">Swiss</div>
-                <div class="sp-stat-lbl">Lake Geneva &amp; Central CH</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="sp-history-visual sp-reveal">
-            <div class="sp-history-photo-frame">
-              <img src="assets/images/Untitled-design-62_cropped_processed_by_imagy.png" alt="Stefan Meister and Marco Meister — Silverpine Group" loading="lazy" />
-            </div>
-            <blockquote class="sp-daniel-quote">
-              <p>&ldquo;What unites us is simple: we care about what we build, and who we build it for.&rdquo;</p>
-              <footer>Daniel Meister &mdash; Managing Partner</footer>
-            </blockquote>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: FOUR CORE VALUES (Swiss Architectural Hairline Grid) -->
-    <section class="sp-values-section" id="values">
-      <div class="sp-container">
-        <div class="sp-values-head sp-reveal">
-          <div>
-            <span class="sp-eyebrow">Our Values</span>
-            <h2 class="sp-values-heading">Four Principles Behind Every Home</h2>
-          </div>
         </div>
 
-        <div class="sp-values-grid sp-reveal">
-          <div class="sp-value-card">
-            <span class="sp-value-index">01</span>
-            <h3 class="sp-value-name">Integrity</h3>
-            <p class="sp-value-desc">
-              We conduct our activities with a strong sense of responsibility and transparency, ensuring that our decisions are consistent, well-considered, and aligned with the long-term interests of our partners, clients, and communities.
-            </p>
-          </div>
-
-          <div class="sp-value-card">
-            <span class="sp-value-index">02</span>
-            <h3 class="sp-value-name">Precision</h3>
-            <p class="sp-value-desc">
-              We maintain a high level of involvement throughout the development process, applying rigorous standards to planning, execution, and delivery, with close attention to detail and quality at every stage.
-            </p>
-          </div>
-
-          <div class="sp-value-card">
-            <span class="sp-value-index">03</span>
-            <h3 class="sp-value-name">Partnership</h3>
-            <p class="sp-value-desc">
-              We believe that successful projects are built through enduring relationships, and we work closely with architects, consultants, authorities, and clients to foster collaboration, trust, and shared objectives.
-            </p>
-          </div>
-
-          <div class="sp-value-card">
-            <span class="sp-value-index">04</span>
-            <h3 class="sp-value-name">Responsibility</h3>
-            <p class="sp-value-desc">
-              We take a long-term, sustainable approach to development, considering the lasting impact of our projects on their environment, their users, and the urban fabric over time.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 6: LEADERSHIP — THE MEISTER FAMILY -->
-    <section class="sp-team-section" id="team">
-      <div class="sp-container">
-        <div class="sp-team-header sp-reveal">
-          <div>
-            <span class="sp-eyebrow">Our Team</span>
-            <h2 class="sp-team-heading">Family Leadership</h2>
-          </div>
-          <p class="sp-team-sub">
-            Every Silverpine development carries our family name and personal commitment from initial site acquisition through final key handover.
+        <!-- Right Column: Editorial Ambition + 3 Interactive Stacked Titles -->
+        <div class="sp-whatwedo-right sp-reveal">
+          <p class="sp-whatwedo-ambition">
+            Our ambition is to create timeless, iconic Swiss developments that enrich lives and endure for generations.
           </p>
+
+          <div class="sp-whatwedo-titles" id="spWwdTabs">
+            <div class="sp-wwd-tab is-active" data-wwd="0">
+              <span class="sp-wwd-tab-kicker">Our Core</span>
+              <h3 class="sp-wwd-tab-heading">End to End Luxury<br />Developments</h3>
+            </div>
+
+            <div class="sp-wwd-tab" data-wwd="1">
+              <span class="sp-wwd-tab-kicker">Helping Our Partners</span>
+              <h3 class="sp-wwd-tab-heading">Advisory</h3>
+            </div>
+
+            <div class="sp-wwd-tab" data-wwd="2">
+              <span class="sp-wwd-tab-kicker">Bespoke Solutions</span>
+              <h3 class="sp-wwd-tab-heading">Strategic Partnerships</h3>
+            </div>
+          </div>
         </div>
 
-        <div class="sp-team-grid">
-          <article class="sp-team-card sp-reveal">
-            <a href="stefan-meister.html" class="sp-team-photo-link">
-              <img src="assets/images/Stefan-Meister-hs.webp" alt="Stefan Meister — Founder & President" loading="lazy" />
-            </a>
-            <h3 class="sp-team-name">Stefan Meister</h3>
-            <p class="sp-team-role">Founder &amp; President</p>
-            <div>
-              <a href="stefan-meister.html" class="sp-proj-btn">
-                <span>View Profile</span>
-                <span class="arr">&rarr;</span>
-              </a>
-            </div>
-          </article>
+      </div>
+    </section>
 
-          <article class="sp-team-card sp-reveal">
-            <a href="daniel-meister.html" class="sp-team-photo-link">
-              <img src="assets/images/Daniel-Meister-hs.webp" alt="Daniel Meister — Managing Partner" loading="lazy" />
-            </a>
-            <h3 class="sp-team-name">Daniel Meister</h3>
-            <p class="sp-team-role">Managing Partner</p>
-            <div>
-              <a href="daniel-meister.html" class="sp-proj-btn">
-                <span>View Profile</span>
-                <span class="arr">&rarr;</span>
-              </a>
-            </div>
-          </article>
+    <!-- SECTION 4: "OUR HISTORY" — ARCHITECTURE FOR A BESPOKE LIFE LAYOUT -->
+    <section class="sp-history-arch-section" id="our-history">
+      <div class="sp-arch-shadow-wrap" aria-hidden="true">
+        <video autoplay muted loop playsinline class="sp-arch-shadow-video">
+          <source src="assets/video/shadow_leaves.webm" type="video/webm" />
+        </video>
+      </div>
 
-          <article class="sp-team-card sp-reveal">
-            <a href="marco-meister.html" class="sp-team-photo-link">
-              <img src="assets/images/Marco-Meister.webp" alt="Marco Meister — Managing Partner" loading="lazy" />
-            </a>
-            <h3 class="sp-team-name">Marco Meister</h3>
-            <p class="sp-team-role">Managing Partner</p>
-            <div>
-              <a href="marco-meister.html" class="sp-proj-btn">
-                <span>View Profile</span>
+      <div class="sp-arch-stage">
+        <!-- Top Right: Monumental Serif Title above the horizontal axis -->
+        <div class="sp-arch-top sp-reveal">
+          <div class="sp-arch-title-col">
+            <span class="sp-eyebrow">Founded 2019 &middot; Nidwalden</span>
+            <h2 class="sp-arch-title">Our History</h2>
+          </div>
+        </div>
+
+        <!-- Signature Horizontal Axis Hairline -->
+        <div class="sp-arch-axis-line" aria-hidden="true"></div>
+
+        <!-- Bottom Half: Left Architectural Visual + Right 2-Column Editorial Narrative -->
+        <div class="sp-arch-bottom">
+          <div class="sp-arch-left-visual sp-reveal">
+            <div class="sp-arch-photo-frame">
+              <img src="assets/images/Untitled-design-62_cropped_processed_by_imagy.png" alt="Stefan and Marco Meister — Silverpine Group AG" loading="lazy" />
+            </div>
+            <div class="sp-arch-caption-meta">
+              <span>Silverpine AG &middot; Ennetb&uuml;rgen</span>
+              <span>Proprietary Family Capital</span>
+            </div>
+          </div>
+
+          <div class="sp-reveal">
+            <div class="sp-arch-copy-cols">
+              <div class="sp-arch-copy-col">
+                <p>
+                  Silverpine AG is a Swiss, family-owned investment group founded in 2019 by Stefan and Rosa Meister. The group was established to invest and steward the family&rsquo;s assets in line with a disciplined, diversified and strategically defined asset allocation. Silverpine pursues a very long-term, multi-generational investment horizon, with a clear focus on capital preservation, prudent risk management and sustainable value creation. Today, Silverpine is active across financial investments, technology and real estate development.
+                </p>
+              </div>
+              <div class="sp-arch-copy-col">
+                <p>
+                  The group invests exclusively proprietary capital and does not manage third-party assets. This structure ensures full alignment of interests, entrepreneurial decision-making and consistency across market cycles.
+                </p>
+                <p>
+                  The real estate business is an integral part of the Silverpine platform. It benefits from institutional investment standards, deep operational expertise and long-standing experience across multiple asset classes, combined with a selective, partnership-driven approach.
+                </p>
+              </div>
+            </div>
+
+            <div class="sp-arch-action-row">
+              <a href="our-projects.html" class="sp-proj-btn">
+                <span>Explore Our Projects</span>
+                <span class="arr">&rarr;</span>
+              </a>
+              <a href="land-acquisition.html" class="sp-proj-btn">
+                <span>Land Acquisition</span>
                 <span class="arr">&rarr;</span>
               </a>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 7: FULL-BLEED ARCHITECTURAL PARTNERSHIP INTERLUDE (Swiss Partnership Finale) -->
+    <!-- SECTION 5: "OUR TEAM" — ARCHITECTURAL GRID WITH FOUR VERTICAL LINES -->
+    <section class="sp-team-grid-section" id="our-team">
+      <div class="sp-container">
+        <div class="sp-four-line-frame sp-reveal">
+
+          <!-- Top Header Band Aligned to the 4 Vertical Lines -->
+          <div class="sp-team-head-grid">
+            <div class="sp-team-head-span2">
+              <span class="sp-eyebrow">Our Team</span>
+              <h2 class="sp-team-heading">Family Leadership</h2>
+            </div>
+            <div class="sp-team-quote-cell">
+              <p class="sp-team-quote-text">&ldquo;What unites us is simple: we care about what we build, and who we build it for.&rdquo;</p>
+              <span class="sp-team-quote-attr">Daniel Meister &mdash; Managing Partner</span>
+            </div>
+          </div>
+
+          <!-- 3 Equal Portrait Columns Framed by 4 Continuous Vertical Hairlines -->
+          <div class="sp-team-three-cols">
+            <article class="sp-team-col">
+              <span class="sp-team-col-index">01</span>
+              <a href="stefan-meister.html" class="sp-team-photo-link">
+                <img src="assets/images/Stefan-Meister-hs.webp" alt="Stefan Meister — Founder & President" loading="lazy" />
+              </a>
+              <h3 class="sp-team-name">Stefan Meister</h3>
+              <p class="sp-team-role">Founder &amp; President</p>
+              <div class="sp-team-link-wrap">
+                <a href="stefan-meister.html" class="sp-proj-btn">
+                  <span>View Profile</span>
+                  <span class="arr">&rarr;</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="sp-team-col">
+              <span class="sp-team-col-index">02</span>
+              <a href="daniel-meister.html" class="sp-team-photo-link">
+                <img src="assets/images/Daniel-Meister-hs.webp" alt="Daniel Meister — Managing Partner" loading="lazy" />
+              </a>
+              <h3 class="sp-team-name">Daniel Meister</h3>
+              <p class="sp-team-role">Managing Partner</p>
+              <div class="sp-team-link-wrap">
+                <a href="daniel-meister.html" class="sp-proj-btn">
+                  <span>View Profile</span>
+                  <span class="arr">&rarr;</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="sp-team-col">
+              <span class="sp-team-col-index">03</span>
+              <a href="marco-meister.html" class="sp-team-photo-link">
+                <img src="assets/images/Marco-Meister.webp" alt="Marco Meister — Managing Partner" loading="lazy" />
+              </a>
+              <h3 class="sp-team-name">Marco Meister</h3>
+              <p class="sp-team-role">Managing Partner</p>
+              <div class="sp-team-link-wrap">
+                <a href="marco-meister.html" class="sp-proj-btn">
+                  <span>View Profile</span>
+                  <span class="arr">&rarr;</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FULL-BLEED ARCHITECTURAL PARTNERSHIP CLOSER -->
     <section class="sp-partnership-section" id="partnership" data-header-theme="dark">
       <div class="sp-partnership-bg" aria-hidden="true">
         <img src="assets/images/Domaine-de-Bellevue-Project.webp" alt="Domaine de Bellevue — Silverpine Architecture" loading="lazy" />
@@ -2068,7 +2048,7 @@ body.sp-menu-locked [class*="cookie"] {
 
       <div class="sp-container sp-partnership-content">
         <div class="sp-reveal">
-          <span class="sp-eyebrow" style="color: rgba(255,255,255,0.65);">Swiss Craft &amp; Partnership</span>
+          <span class="sp-eyebrow" style="color: rgba(255,255,255,0.65);">Swiss Craft &amp; Integrity</span>
           <h2 class="sp-partnership-statement">
             We work with a select circle of partners who share our commitment to craftsmanship. Every collaboration is built on shared vision, uncompromising standards, and enduring integrity.
           </h2>
@@ -2080,23 +2060,6 @@ body.sp-menu-locked [class*="cookie"] {
             <a href="contact-us.html" class="sp-proj-btn sp-proj-btn--light">
               <span>Start a Conversation</span>
               <span class="arr">&rarr;</span>
-            </a>
-          </div>
-
-          <div class="sp-project-cards-row">
-            <a href="domaine-de-bellevue.html" class="sp-project-pill-card">
-              <span class="sp-project-pill-idx">P1</span>
-              <div>
-                <div class="sp-project-pill-name">Domaine de Bellevue</div>
-                <div class="sp-project-pill-loc">Tr&eacute;lex &middot; Canton de Vaud</div>
-              </div>
-            </a>
-            <a href="villas-de-vallon.html" class="sp-project-pill-card">
-              <span class="sp-project-pill-idx">P2</span>
-              <div>
-                <div class="sp-project-pill-name">Villas du Vallon</div>
-                <div class="sp-project-pill-loc">Nyon &middot; Lake Geneva</div>
-              </div>
             </a>
           </div>
         </div>
@@ -2285,7 +2248,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-  <!-- About Page Interactions: Adaptive Header, Scroll Reveal, Interactive Pillars -->
+  <!-- About Page Interactions: Adaptive Header, Scroll Reveal, What We Do Switcher -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       // 1. Scroll Reveal Observer
@@ -2298,13 +2261,13 @@ document.addEventListener('DOMContentLoaded', function () {
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
         revealEls.forEach(function (el) { obs.observe(el); });
       } else {
         revealEls.forEach(function (el) { el.classList.add('is-visible'); });
       }
 
-      // 2. Adaptive Header (switches cleanly over dark/light sections)
+      // 2. Adaptive Header (switches smoothly over dark/light sections)
       const header = document.getElementById('spSiteHeader');
       const darkSections = document.querySelectorAll('[data-header-theme="dark"]');
 
@@ -2326,22 +2289,27 @@ document.addEventListener('DOMContentLoaded', function () {
       window.addEventListener('scroll', updateHeaderTheme, { passive: true });
       updateHeaderTheme();
 
-      // 3. Interactive "What We Do" Pillars with exact Springs imageClipIn wipe
-      const pillarTabs = document.querySelectorAll('.sp-pillar-item');
-      const pillarSlides = document.querySelectorAll('.sp-pillar-slide');
-      let activePillar = 0;
+      // 3. Interactive "What We Do" Switcher (imageClipIn + synchronized description under image)
+      const wwdTabs = document.querySelectorAll('.sp-wwd-tab');
+      const wwdSlides = document.querySelectorAll('.sp-whatwedo-slide');
+      const wwdDescs = document.querySelectorAll('.sp-whatwedo-desc-panel');
+      let currentWwd = 0;
 
-      function switchPillar(newIdx) {
-        if (newIdx === activePillar) return;
+      function switchWwd(newIdx) {
+        if (newIdx === currentWwd) return;
 
-        pillarTabs.forEach(function (tab, i) {
-          tab.classList.toggle('is-active', i === newIdx);
+        wwdTabs.forEach(function (t, i) {
+          t.classList.toggle('is-active', i === newIdx);
         });
 
-        const prevSlide = pillarSlides[activePillar];
-        const nextSlide = pillarSlides[newIdx];
+        wwdDescs.forEach(function (d, i) {
+          d.classList.toggle('is-active', i === newIdx);
+        });
 
-        pillarSlides.forEach(function (s) { s.classList.remove('was-active'); });
+        const prevSlide = wwdSlides[currentWwd];
+        const nextSlide = wwdSlides[newIdx];
+
+        wwdSlides.forEach(function (s) { s.classList.remove('was-active'); });
         if (prevSlide) {
           prevSlide.classList.remove('is-active');
           prevSlide.classList.add('was-active');
@@ -2367,17 +2335,15 @@ document.addEventListener('DOMContentLoaded', function () {
           nextSlide.classList.add('is-active');
         }
 
-        activePillar = newIdx;
+        currentWwd = newIdx;
       }
 
-      pillarTabs.forEach(function (tab) {
+      wwdTabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
-          const idx = parseInt(this.getAttribute('data-pillar'), 10);
-          switchPillar(idx);
+          switchWwd(parseInt(this.getAttribute('data-wwd'), 10));
         });
         tab.addEventListener('mouseenter', function () {
-          const idx = parseInt(this.getAttribute('data-pillar'), 10);
-          switchPillar(idx);
+          switchWwd(parseInt(this.getAttribute('data-wwd'), 10));
         });
       });
     });
