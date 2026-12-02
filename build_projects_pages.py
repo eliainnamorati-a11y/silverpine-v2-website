@@ -1116,7 +1116,7 @@ our_projects_html = f"""<!DOCTYPE html>
           <article class="sp-project-row sp-reveal" data-project-status="coming-soon">
             <div class="sp-project-row-media">
               <a href="#register-interest" class="sp-project-img-box">
-                <img src="assets/images/Clos-de-Tannay-thumb.webp" alt="Clos de Tannay — Tannay, Switzerland" loading="lazy" />
+                <img src="assets/images/Clos-de-Tannay-2026.png" alt="Clos de Tannay — Coming Soon — Silverpine" loading="lazy" />
               </a>
             </div>
             <div class="sp-project-row-info">
@@ -1127,7 +1127,7 @@ our_projects_html = f"""<!DOCTYPE html>
                 </div>
                 <h3 class="sp-project-name">Clos de Tannay</h3>
                 <p class="sp-project-desc">
-                  An upcoming boutique residential development nestled in the coveted lakeside village of Tannay, minutes from Geneva and Lake Geneva. Private dossier available upon early registration.
+                  Coming Soon. Register your interest to receive private updates and early access once details are released.
                 </p>
                 <div class="sp-project-specs">
                   <div>
@@ -1135,8 +1135,8 @@ our_projects_html = f"""<!DOCTYPE html>
                     <span class="sp-spec-val">Tannay, Vaud</span>
                   </div>
                   <div>
-                    <span class="sp-spec-lbl">Phase</span>
-                    <span class="sp-spec-val">Pre-Launch</span>
+                    <span class="sp-spec-lbl">Status</span>
+                    <span class="sp-spec-val">Coming Soon</span>
                   </div>
                   <div>
                     <span class="sp-spec-lbl">Access</span>

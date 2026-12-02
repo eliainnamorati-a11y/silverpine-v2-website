@@ -81,13 +81,13 @@ CONTACT_CSS = f"""
     }}
     .sp-reveal.is-visible {{ opacity: 1; transform: translateY(0); }}
 
-    /* Unified Editorial Underline Button (LABEL   ↗ / LINE) */
+    /* Editorial Underline Button */
     .sp-proj-btn {{
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
       min-width: 0;
-      gap: 20px;
+      gap: 18px;
       padding: 8px 0 9px 0;
       border: none;
       border-bottom: 1px solid rgba(45, 45, 45, 0.35);
@@ -136,7 +136,7 @@ CONTACT_CSS = f"""
     .sp-proj-btn--light span.arr, .sp-menu-top-contact span.arr {{ color: #ffffff !important; }}
 
     /* ========================================================================
-       SECTION 1: ARCHITECTURAL EDITORIAL HERO (MATCHING ABOUT-US & OUR-PROJECTS)
+       SECTION 1: FULL-BLEED ARCHITECTURAL HERO (IDENTICAL CONCEPT TO LAND ACQ)
        ======================================================================== */
     .sp-page-hero {{
       position: relative;
@@ -162,873 +162,949 @@ CONTACT_CSS = f"""
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center 45%;
+      filter: brightness(0.84) contrast(1.04);
+      transform: scale(1.03);
+      transition: transform 8s ease-out;
     }}
-    .sp-hero-media-scrim {{
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(32, 32, 32, 0.56) 0%, rgba(32, 32, 32, 0.3) 45%, rgba(32, 32, 32, 0.68) 100%),
-        radial-gradient(ellipse at center, rgba(32, 32, 32, 0.22) 0%, rgba(32, 32, 32, 0.05) 70%);
+    .sp-page-hero.is-ready .sp-hero-media-bg img {{
+      transform: scale(1);
     }}
-
-    .sp-hero-geo-lines {{
+    .sp-hero-scrim {{
       position: absolute;
       inset: 0;
       z-index: 2;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 20, 20, 0.54) 0%,
+        rgba(20, 20, 20, 0.26) 44%,
+        rgba(20, 20, 20, 0.66) 100%
+      );
       pointer-events: none;
     }}
-    .sp-hero-geo-lines svg {{ width: 100%; height: 100%; display: block; }}
 
-    .sp-hero-top-row {{
+    .sp-hero-inner {{
       position: relative;
       z-index: 5;
       width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 32px;
-    }}
-
-    .sp-hero-breadcrumb {{
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.85);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }}
-    .sp-hero-breadcrumb a {{
-      color: rgba(255, 255, 255, 0.65);
-      text-decoration: none;
-      transition: color 0.25s ease;
-    }}
-    .sp-hero-breadcrumb a:hover {{ color: #ffffff; }}
-
-    .sp-hero-top-copy {{
-      font-size: clamp(12.5px, 0.95vw, 14px);
-      line-height: 1.62;
-      color: rgba(255, 255, 255, 0.92);
-      margin: 0;
-      max-width: 370px;
-      margin-right: clamp(0px, 5vw, 70px);
-      font-weight: 400;
-      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
-    }}
-
-    .sp-hero-center-block {{
-      position: relative;
-      z-index: 5;
-      margin: auto;
-      text-align: center;
-      max-width: 960px;
-    }}
-
-    .sp-hero-center-kicker {{
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.82);
-      margin-bottom: 18px;
-    }}
-
-    .sp-hero-center-title {{
-      font-family: var(--font-display);
-      font-size: clamp(46px, 6.2vw, 92px);
-      font-weight: 300;
-      line-height: 0.94;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      margin: 0;
-      text-shadow: 0 4px 32px rgba(0, 0, 0, 0.34);
-    }}
-
-    .sp-hero-bottom-row {{
-      position: relative;
-      z-index: 5;
-      width: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-    }}
-
-    .sp-scroll-explore-link {{
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.9);
-      text-decoration: none;
-      transition: opacity 0.25s ease;
-    }}
-    .sp-scroll-explore-link:hover {{ opacity: 0.6; }}
-
-    /* ========================================================================
-       SECTION 2: 3-COLUMN DIRECT CONTACT BAR (UNBROKEN HAIRLINES, WHITE BG)
-       ======================================================================== */
-    .sp-contact-strip {{
-      background-color: var(--sp-white);
-      border-bottom: 1px solid var(--sp-hairline);
-    }}
-
-    .sp-contact-strip-grid {{
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }}
-
-    .sp-contact-cell {{
-      border-left: 1px solid var(--sp-hairline);
-      padding: clamp(32px, 4.2vh, 48px) clamp(24px, 3vw, 40px);
-    }}
-    .sp-contact-cell:last-child {{
-      border-right: 1px solid var(--sp-hairline);
-    }}
-
-    .sp-contact-cell-lbl {{
-      display: block;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--sp-subtle);
-      margin-bottom: 12px;
-    }}
-
-    .sp-contact-cell-val {{
-      font-family: var(--font-display);
-      font-size: clamp(20px, 1.85vw, 26px);
-      font-weight: 300;
-      line-height: 1.35;
-      color: var(--sp-ink);
-    }}
-
-    .sp-contact-cell-val a {{
-      color: inherit;
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.25s ease, opacity 0.25s ease;
-    }}
-    .sp-contact-cell-val a:hover {{
-      border-bottom-color: var(--sp-ink);
-    }}
-
-    .sp-contact-sub {{
-      display: block;
-      font-family: var(--font-body);
-      font-size: 12.5px;
-      color: var(--sp-muted);
-      margin-top: 6px;
-    }}
-
-    /* ========================================================================
-       SECTION 3: DUAL-MODE INQUIRY & PIPEDRIVE FORM SPLIT (#f8f8f8)
-       ======================================================================== */
-    .sp-form-section {{
-      background-color: var(--sp-grey);
-      border-bottom: 1px solid var(--sp-hairline);
-    }}
-
-    .sp-form-split {{
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      border-left: 1px solid var(--sp-hairline);
-      border-right: 1px solid var(--sp-hairline);
-    }}
-
-    .sp-form-left {{
-      border-right: 1px solid var(--sp-hairline);
-      padding: clamp(64px, 8vh, 100px) clamp(24px, 3.4vw, 48px);
+      flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 40px;
     }}
 
-    .sp-section-h2 {{
-      font-family: var(--font-display);
-      font-size: clamp(34px, 3.8vw, 54px);
+    .sp-hero-middle-left {{
+      max-width: 440px;
+      margin-top: auto;
+      margin-bottom: auto;
+      padding-top: 24px;
+    }}
+    .sp-hero-eyebrow {{
+      display: block;
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 16px;
+    }}
+    .sp-hero-middle-left p {{
+      font-family: var(--font-body);
+      font-size: clamp(14.5px, 1.15vw, 17px);
       font-weight: 300;
-      line-height: 1.06;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0 0 28px 0;
+    }}
+    .sp-hero-actions {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: center;
+    }}
+
+    .sp-hero-bottom-right {{
+      align-self: flex-end;
+      text-align: right;
+      max-width: 720px;
+      padding-bottom: 8px;
+    }}
+    .sp-hero-bottom-right h1 {{
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.3vw, 60px);
+      font-weight: 300;
+      line-height: 1.07;
       letter-spacing: -0.015em;
+      color: #ffffff;
+      margin: 0;
+    }}
+
+    /* ========================================================================
+       SECTION 2: EDITORIAL INTRO & DIRECT DIRECTORY (PURE WHITE)
+       ======================================================================== */
+    .sp-contact-intro {{
+      background-color: var(--sp-white);
+      padding: clamp(88px, 10vw, 140px) 0;
+      border-bottom: 1px solid var(--sp-hairline);
+    }}
+    .sp-contact-intro-grid {{
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(40px, 6vw, 96px);
+      align-items: start;
+    }}
+    .sp-contact-intro-left h2 {{
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.4vw, 48px);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--sp-ink);
+      margin: 16px 0 0 0;
+    }}
+    .sp-contact-intro-right > p {{
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--sp-muted);
+      margin: 0 0 36px 0;
+    }}
+
+    .sp-directory-list {{
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }}
+    .sp-directory-list li {{
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      padding: 18px 0;
+      border-top: 1px solid var(--sp-hairline);
+      flex-wrap: wrap;
+    }}
+    .sp-directory-list li:last-child {{
+      border-bottom: 1px solid var(--sp-hairline);
+    }}
+    .sp-dir-label {{
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sp-subtle);
+    }}
+    .sp-dir-val {{
+      font-family: var(--font-display);
+      font-size: clamp(18px, 1.55vw, 22px);
+      font-weight: 300;
+      color: var(--sp-ink);
+      text-decoration: none;
+      transition: opacity 0.25s ease;
+    }}
+    a.sp-dir-val:hover {{
+      opacity: 0.65;
+    }}
+
+    /* ========================================================================
+       SECTION 3: DUAL-MODE INQUIRY & PIPEDRIVE FORM SECTION (#f8f8f8)
+       ======================================================================== */
+    .sp-contact-form-section {{
+      background-color: var(--sp-grey);
+      padding: clamp(88px, 10vw, 140px) 0;
+      border-bottom: 1px solid var(--sp-hairline);
+    }}
+    .sp-contact-form-grid {{
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(40px, 6vw, 88px);
+      align-items: start;
+    }}
+    .sp-contact-desk h2 {{
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.2vw, 46px);
+      font-weight: 300;
+      line-height: 1.12;
       color: var(--sp-ink);
       margin: 14px 0 22px 0;
     }}
-
-    .sp-lead-copy {{
-      font-size: 14.5px;
-      line-height: 1.85;
+    .sp-contact-desk > p {{
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.8;
       color: var(--sp-muted);
       margin: 0 0 32px 0;
-      max-width: 440px;
     }}
 
-    /* Inquiry Mode Tabs (Switches between General Inquiry & Land Proposal Pipedrive Forms) */
+    /* Clean Architectural Mode Switcher */
     .sp-form-mode-tabs {{
       display: flex;
       flex-direction: column;
       border-top: 1px solid var(--sp-hairline);
+      margin-bottom: 36px;
     }}
-
     .sp-mode-tab {{
       appearance: none;
       background: transparent;
       border: none;
       border-bottom: 1px solid var(--sp-hairline);
-      padding: 20px 0;
+      padding: 20px 18px;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      transition: padding-left 0.3s ease;
+      transition: background-color 0.28s ease, color 0.28s ease;
     }}
-
+    .sp-mode-tab:hover {{
+      background-color: rgba(255, 255, 255, 0.72);
+    }}
+    .sp-mode-tab.is-active {{
+      background-color: var(--sp-charcoal);
+      color: #ffffff;
+    }}
     .sp-mode-tab-title {{
       display: block;
       font-family: var(--font-display);
-      font-size: 23px;
+      font-size: 20px;
       font-weight: 300;
-      color: var(--sp-subtle);
-      transition: color 0.3s ease;
+      color: var(--sp-ink);
+      margin-bottom: 4px;
     }}
-
+    .sp-mode-tab.is-active .sp-mode-tab-title {{
+      color: #ffffff;
+    }}
     .sp-mode-tab-desc {{
       display: block;
       font-family: var(--font-body);
       font-size: 12px;
+      font-weight: 300;
       color: var(--sp-subtle);
-      margin-top: 4px;
+      line-height: 1.5;
     }}
-
+    .sp-mode-tab.is-active .sp-mode-tab-desc {{
+      color: rgba(255, 255, 255, 0.72);
+    }}
     .sp-mode-tab-arrow {{
-      font-size: 15px;
+      font-size: 14px;
       color: var(--sp-subtle);
-      opacity: 0.35;
-      transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
-    }}
-
-    .sp-mode-tab.is-active {{
-      padding-left: 10px;
-    }}
-    .sp-mode-tab.is-active .sp-mode-tab-title,
-    .sp-mode-tab:hover .sp-mode-tab-title {{
-      color: var(--sp-ink);
+      transition: transform 0.28s ease, color 0.28s ease;
     }}
     .sp-mode-tab.is-active .sp-mode-tab-arrow {{
-      opacity: 1;
-      color: var(--sp-ink);
-      transform: translateX(4px);
+      color: #ffffff;
+      transform: translateX(3px);
     }}
 
-    .sp-form-right {{
-      padding: clamp(64px, 8vh, 100px) clamp(28px, 4vw, 60px);
+    .sp-desk-note {{
+      padding-top: 24px;
+      border-top: 1px solid var(--sp-hairline);
+      margin-bottom: 28px;
+    }}
+    .sp-desk-note p {{
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--sp-muted);
+      margin: 10px 0 0 0;
+    }}
+
+    /* Form Card & Pipedrive Slots (Matching Land Acquisition Card 1:1) */
+    .sp-form-card {{
       background-color: var(--sp-white);
+      border: 1px solid var(--sp-hairline);
+      padding: clamp(28px, 4vw, 52px);
     }}
-
     .sp-form-panel {{
       display: none;
     }}
     .sp-form-panel.is-active {{
       display: block;
-      animation: spFormFade 0.38s ease;
     }}
-    @keyframes spFormFade {{
-      from {{ opacity: 0; transform: translateY(6px); }}
-      to {{ opacity: 1; transform: translateY(0); }}
-    }}
-
-    .sp-panel-head {{
-      margin-bottom: 34px;
-      padding-bottom: 22px;
+    .sp-form-card-head {{
+      padding-bottom: 24px;
+      margin-bottom: 28px;
       border-bottom: 1px solid var(--sp-hairline);
     }}
-
-    .sp-panel-title {{
+    .sp-form-card-head h3 {{
       font-family: var(--font-display);
-      font-size: clamp(26px, 2.4vw, 34px);
+      font-size: clamp(22px, 2vw, 28px);
       font-weight: 300;
       color: var(--sp-ink);
-      margin: 8px 0 0 0;
+      margin: 10px 0 8px 0;
+    }}
+    .sp-form-card-head p {{
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--sp-muted);
+      margin: 0;
     }}
 
-    /* Pipedrive Embed Host Wrapper */
     .sp-pipedrive-slot {{
       width: 100%;
     }}
-    .sp-pipedrive-slot iframe {{
-      width: 100% !important;
-      border: 0 !important;
-    }}
 
-    /* Clean Architectural Form Fields (Default until Pipedrive snippet is pasted in) */
-    .sp-arch-form {{
+    .sp-form-row-2 {{
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 26px 28px;
+      gap: 20px;
     }}
-
-    .sp-field-full {{ grid-column: 1 / -1; }}
-
+    .sp-field {{
+      margin-bottom: 22px;
+    }}
     .sp-field label {{
       display: block;
-      font-size: 10px;
+      font-family: var(--font-body);
+      font-size: 10.5px;
       font-weight: 500;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--sp-subtle);
       margin-bottom: 8px;
     }}
-
     .sp-field input,
     .sp-field select,
     .sp-field textarea {{
       width: 100%;
-      background: transparent;
+      padding: 12px 0;
       border: none;
       border-bottom: 1px solid #d4d4d4;
-      padding: 10px 0;
-      color: var(--sp-ink);
+      background: transparent;
       font-family: var(--font-body);
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 300;
-      outline: none;
+      color: var(--sp-ink);
       border-radius: 0;
+      outline: none;
       transition: border-color 0.25s ease;
     }}
-
     .sp-field input:focus,
     .sp-field select:focus,
     .sp-field textarea:focus {{
-      border-bottom-color: var(--sp-ink);
+      border-bottom-color: var(--sp-charcoal);
     }}
-
     .sp-field textarea {{
+      min-height: 104px;
       resize: vertical;
-      min-height: 92px;
+      line-height: 1.6;
     }}
-
-    .sp-consent-row {{
-      grid-column: 1 / -1;
+    .sp-checkbox-row {{
       display: flex;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 8px 0 28px 0;
       font-size: 12.5px;
+      font-weight: 300;
+      line-height: 1.6;
       color: var(--sp-muted);
     }}
-    .sp-consent-row input {{
-      width: auto;
-      margin: 0;
+    .sp-checkbox-row input[type="checkbox"] {{
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      accent-color: var(--sp-charcoal);
+      flex-shrink: 0;
     }}
-    .sp-consent-row a {{
+    .sp-checkbox-row a {{
       color: var(--sp-ink);
       text-decoration: underline;
+      text-underline-offset: 3px;
     }}
-
-    .sp-form-success {{
+    .sp-submit-btn {{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 15px 34px;
+      background-color: var(--sp-charcoal);
+      color: #ffffff;
+      border: 1px solid var(--sp-charcoal);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }}
+    .sp-submit-btn:hover {{
+      background-color: #161616;
+      border-color: #161616;
+    }}
+    .sp-form-feedback {{
       display: none;
-      grid-column: 1 / -1;
-      padding: 18px 22px;
-      border: 1px solid var(--sp-ink);
+      margin-top: 18px;
+      padding: 16px 18px;
       background-color: var(--sp-grey);
-      color: var(--sp-ink);
+      border: 1px solid var(--sp-hairline);
       font-size: 13.5px;
       line-height: 1.65;
+      color: var(--sp-ink);
     }}
-    .sp-form-success.is-shown {{ display: block; }}
+    .sp-form-feedback.is-shown {{
+      display: block;
+    }}
 
     /* ========================================================================
-       SECTION 4: LAND ACQUISITION CALLOUT BAND (3-COL UNBROKEN HAIRLINES, WHITE)
+       SECTION 4: LAND ACQUISITION SEO BRIDGE (PURE WHITE, 2x2 HAIRLINE GRID)
        ======================================================================== */
-    .sp-land-callout {{
+    .sp-contact-land-bridge {{
       background-color: var(--sp-white);
+      padding: clamp(88px, 10vw, 136px) 0;
       border-bottom: 1px solid var(--sp-hairline);
     }}
-
-    .sp-land-head-grid {{
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      border-left: 1px solid var(--sp-hairline);
-      border-right: 1px solid var(--sp-hairline);
-      border-bottom: 1px solid var(--sp-hairline);
-    }}
-
-    .sp-land-head-left {{
-      padding: clamp(64px, 8vh, 96px) clamp(24px, 3.2vw, 44px) clamp(36px, 4.5vh, 52px);
-      border-right: 1px solid var(--sp-hairline);
-    }}
-
-    .sp-land-head-right {{
-      padding: clamp(64px, 8vh, 96px) clamp(24px, 3.2vw, 44px) clamp(36px, 4.5vh, 52px);
+    .sp-section-header {{
       display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: flex-start;
-      gap: 24px;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: clamp(44px, 5.5vw, 72px);
+    }}
+    .sp-section-header h2 {{
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.3vw, 46px);
+      font-weight: 300;
+      line-height: 1.12;
+      color: var(--sp-ink);
+      margin: 14px 0 0 0;
+      max-width: 580px;
+    }}
+    .sp-section-header-right {{
+      max-width: 460px;
+    }}
+    .sp-section-header-right p {{
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--sp-muted);
+      margin: 0 0 22px 0;
     }}
 
-    .sp-land-three-grid {{
+    .sp-adv-grid {{
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }}
-
-    .sp-land-card {{
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--sp-hairline);
       border-left: 1px solid var(--sp-hairline);
-      padding: clamp(32px, 4vh, 48px) clamp(24px, 3vw, 38px) clamp(60px, 7.5vh, 88px);
+      background-color: var(--sp-white);
+    }}
+    .sp-adv-card {{
+      padding: clamp(32px, 3.8vw, 52px);
+      border-right: 1px solid var(--sp-hairline);
+      border-bottom: 1px solid var(--sp-hairline);
+      background-color: var(--sp-white);
       transition: background-color 0.35s ease;
     }}
-    .sp-land-card:last-child {{
-      border-right: 1px solid var(--sp-hairline);
+    .sp-adv-card:hover {{
+      background-color: #fcfcfc;
     }}
-    .sp-land-card:hover {{
-      background-color: var(--sp-grey);
-    }}
-
-    .sp-land-card-title {{
+    .sp-adv-card h3 {{
       font-family: var(--font-display);
-      font-size: 25px;
+      font-size: clamp(22px, 2vw, 28px);
       font-weight: 300;
-      line-height: 1.16;
       color: var(--sp-ink);
       margin: 0 0 14px 0;
+      line-height: 1.22;
     }}
-
-    .sp-land-card-desc {{
-      font-size: 13.5px;
-      line-height: 1.78;
+    .sp-adv-card p {{
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 300;
+      line-height: 1.8;
       color: var(--sp-muted);
       margin: 0;
     }}
 
     /* ========================================================================
-       SECTION 5: HEADQUARTERS MAP SPLIT (#f8f8f8, UNBROKEN HAIRLINES)
+       SECTION 5: SWISS HEADQUARTERS & MAP (#f8f8f8)
        ======================================================================== */
     .sp-hq-section {{
       background-color: var(--sp-grey);
-      border-bottom: 1px solid var(--sp-hairline);
+      padding: clamp(88px, 10vw, 136px) 0;
     }}
-
     .sp-hq-grid {{
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      border-left: 1px solid var(--sp-hairline);
-      border-right: 1px solid var(--sp-hairline);
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: clamp(40px, 6vw, 88px);
+      align-items: center;
     }}
-
-    .sp-hq-info {{
-      padding: clamp(64px, 8vh, 96px) clamp(24px, 3.2vw, 48px);
-      border-right: 1px solid var(--sp-hairline);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 20px;
+    .sp-hq-info h2 {{
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.2vw, 44px);
+      font-weight: 300;
+      line-height: 1.14;
+      color: var(--sp-ink);
+      margin: 14px 0 22px 0;
     }}
-
+    .sp-hq-info p {{
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--sp-muted);
+      margin: 0 0 32px 0;
+    }}
     .sp-hq-map {{
-      min-height: 440px;
-      background-color: #f0f0f0;
+      width: 100%;
+      height: clamp(340px, 42vh, 460px);
+      border: 1px solid var(--sp-hairline);
+      background-color: var(--sp-white);
+      overflow: hidden;
     }}
-
     .sp-hq-map iframe {{
       width: 100%;
       height: 100%;
-      min-height: 440px;
       border: 0;
+      filter: grayscale(100%) contrast(1.04);
       display: block;
-      filter: grayscale(35%) contrast(1.02);
     }}
 
-    @media (max-width: 1024px) {{
-      .sp-contact-strip-grid,
-      .sp-form-split,
-      .sp-land-head-grid,
-      .sp-land-three-grid,
+    /* ========================================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================================== */
+    @media (max-width: 980px) {{
+      .sp-contact-intro-grid,
+      .sp-contact-form-grid,
       .sp-hq-grid {{
         grid-template-columns: 1fr;
       }}
-      .sp-contact-cell,
-      .sp-land-card {{
-        border-right: 1px solid var(--sp-hairline);
-        border-bottom: 1px solid var(--sp-hairline);
+      .sp-section-header {{
+        flex-direction: column;
+        align-items: flex-start;
       }}
-      .sp-contact-cell:last-child,
-      .sp-land-card:last-child {{
-        border-bottom: none;
-      }}
-      .sp-form-left,
-      .sp-land-head-left,
-      .sp-hq-info {{
-        border-right: none;
-        border-bottom: 1px solid var(--sp-hairline);
+      .sp-adv-grid {{
+        grid-template-columns: 1fr;
       }}
     }}
-
     @media (max-width: 680px) {{
-      .sp-hero-top-row {{ flex-direction: column; gap: 16px; }}
-      .sp-hero-top-copy {{ margin-right: 0; }}
-      .sp-arch-form {{ grid-template-columns: 1fr; }}
+      .sp-page-hero {{
+        height: 82vh;
+        min-height: 560px;
+        padding: 96px 24px 28px;
+      }}
+      .sp-hero-bottom-right {{
+        align-self: flex-start;
+        text-align: left;
+      }}
+      .sp-form-row-2 {{
+        grid-template-columns: 1fr;
+        gap: 0;
+      }}
     }}
-
-    {SPRINGS_HEADER_CSS}
-    {shared_menu_footer_css}
 """
 
-contact_html = f"""<!DOCTYPE html>
+JSON_LD = """  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://silverpine.ch/contact-us.html#webpage",
+        "url": "https://silverpine.ch/contact-us.html",
+        "name": "Contact Silverpine | Swiss Real Estate Developer & Land Buyer",
+        "description": "Contact Silverpine AG in Ennetbürgen, Switzerland for luxury residential inquiries, off-market development partnerships, or confidential land acquisition proposals across Vaud, Geneva, and Central Switzerland.",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://silverpine.ch/#organization",
+        "name": "Silverpine AG",
+        "url": "https://silverpine.ch/",
+        "telephone": "+41 79 395 49 58",
+        "email": "info@silverpine.ch",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Bürgenstockstrasse 52",
+          "addressLocality": "Ennetbürgen",
+          "postalCode": "6373",
+          "addressCountry": "CH"
+        },
+        "areaServed": [
+          {"@type": "AdministrativeArea", "name": "Canton de Vaud"},
+          {"@type": "AdministrativeArea", "name": "District de Nyon"},
+          {"@type": "AdministrativeArea", "name": "Canton de Genève"},
+          {"@type": "AdministrativeArea", "name": "Canton of Nidwalden"},
+          {"@type": "AdministrativeArea", "name": "Canton of Lucerne"},
+          {"@type": "AdministrativeArea", "name": "Canton of Zug"}
+        ]
+      }
+    ]
+  }
+  </script>"""
+
+PAGE_HTML = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us | Silverpine — Swiss Real Estate Developer &amp; Land Acquisition</title>
-  <meta name="description" content="Contact Silverpine AG in Ennetbürgen, Switzerland for luxury residential inquiries, private dossiers, or confidential land acquisition proposals across Canton de Vaud, Geneva, and Central Switzerland." />
-  <meta name="robots" content="index, follow" />
+  <title>Contact Silverpine | Swiss Real Estate Developer &amp; Land Buyer</title>
+  <meta name="description" content="Contact Silverpine AG in Ennetbürgen, Switzerland for luxury residential inquiries, partnerships, or confidential land sales across Canton de Vaud, Geneva, and Central Switzerland." />
   <link rel="canonical" href="https://silverpine.ch/contact-us.html" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Contact Silverpine | Swiss Real Estate Developer" />
-  <meta property="og:description" content="Direct, confidential inquiries for Swiss residences, off-market land acquisitions, and strategic development partnerships." />
-  <meta property="og:image" content="assets/images/silverpine-open-graph.jpg" />
+  <meta property="og:title" content="Contact Silverpine | Swiss Real Estate Developer &amp; Land Buyer" />
+  <meta property="og:description" content="Direct, confidential communication with Silverpine AG for residential inquiries and off-market Swiss land acquisitions." />
+  <meta property="og:url" content="https://silverpine.ch/contact-us.html" />
+  <meta property="og:site_name" content="Silverpine" />
+  <meta property="og:image" content="assets/images/contact-gallery.webp" />
   <link rel="icon" type="image/jpeg" sizes="32x32" href="assets/images/cropped-silverpine-favicon-32x32.jpg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/cropped-silverpine-favicon-180x180.jpg" />
-  <link rel="stylesheet" href="https://use.typekit.net/ocw6jkq.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Structured SEO Data (RealEstateAgent & Contact Point) -->
-  <script type="application/ld+json">
-  {{
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    "name": "Silverpine AG",
-    "url": "https://silverpine.ch/",
-    "telephone": "+41793954958",
-    "email": "info@silverpine.ch",
-    "address": {{
-      "@type": "PostalAddress",
-      "streetAddress": "Bürgenstockstrasse 52",
-      "postalCode": "6373",
-      "addressLocality": "Ennetbürgen",
-      "addressRegion": "NW",
-      "addressCountry": "CH"
-    }},
-    "areaServed": ["Canton de Vaud", "Geneva", "Nidwalden", "Zug", "Switzerland"],
-    "description": "Swiss family-owned real estate developer creating luxury architectural residences and acquiring prime residential building land across Switzerland."
-  }}
-  </script>
-
-  <style>
-    {CONTACT_CSS}
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+{JSON_LD}
+  <style id="sp-springs-header-css">
+{SPRINGS_HEADER_CSS}
+  </style>
+  <style id="sp-menu-footer-css">
+{shared_menu_footer_css}
+  </style>
+  <style id="sp-contact-page-css">
+{CONTACT_CSS}
   </style>
 </head>
-<body>
+<body class="sp-contact-page">
 
   {make_springs_header("contact-us.html", start_dark=True)}
+
   {springs_menu_html}
 
   <main>
-    <!-- SECTION 1: ARCHITECTURAL CONTACT HERO -->
-    <section class="sp-page-hero" id="contact-hero" data-header-theme="dark">
+
+    <!-- ======================================================================
+         SECTION 1: FULL-BLEED ARCHITECTURAL HERO (MATCHING LAND ACQUISITION)
+         ====================================================================== -->
+    <section class="sp-page-hero" id="spContactHero" data-header-theme="dark">
       <div class="sp-hero-media-bg" aria-hidden="true">
         <img src="assets/images/contact-gallery.webp" alt="Silverpine Swiss Architectural Interior" fetchpriority="high" />
-        <div class="sp-hero-media-scrim"></div>
       </div>
-      <div class="sp-hero-geo-lines" aria-hidden="true">
-        <svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
-          <line x1="720" y1="0" x2="720" y2="900" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
-          <line x1="0" y1="900" x2="680" y2="0" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
-          <line x1="720" y1="900" x2="1440" y2="0" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
-        </svg>
-      </div>
+      <div class="sp-hero-scrim" aria-hidden="true"></div>
 
-      <div class="sp-hero-top-row">
-        <div class="sp-hero-breadcrumb">
-          <a href="index.html">Home</a>
-          <span>/</span>
-          <span>Contact Us</span>
-        </div>
-        <p class="sp-hero-top-copy">
-          Get in touch to learn more about our residences, share a confidential land opportunity, or explore a long-term partnership in Switzerland.
-        </p>
-      </div>
-
-      <div class="sp-hero-center-block">
-        <span class="sp-hero-center-kicker">Silverpine AG &middot; Switzerland</span>
-        <h1 class="sp-hero-center-title">Contact Us</h1>
-      </div>
-
-      <div class="sp-hero-bottom-row">
-        <a href="#inquiry-forms" class="sp-scroll-explore-link">Scroll to explore</a>
-        <a href="#inquiry-forms" class="sp-proj-btn sp-proj-btn--light">
-          <span>Send a Message</span>
-          <span class="arr">&#8599;</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- SECTION 2: 3-COLUMN DIRECT CONTACT BAR -->
-    <section class="sp-contact-strip">
-      <div class="sp-container">
-        <div class="sp-contact-strip-grid sp-reveal">
-          <div class="sp-contact-cell">
-            <span class="sp-contact-cell-lbl">Headquarters</span>
-            <div class="sp-contact-cell-val">Ennetb&uuml;rgen, Switzerland</div>
-            <span class="sp-contact-sub">B&uuml;rgenstockstrasse 52 &middot; CH-6373</span>
-          </div>
-          <div class="sp-contact-cell">
-            <span class="sp-contact-cell-lbl">Telephone</span>
-            <div class="sp-contact-cell-val"><a href="tel:+41793954958">+41 79 395 49 58</a></div>
-            <span class="sp-contact-sub">Direct line &middot; Monday to Friday</span>
-          </div>
-          <div class="sp-contact-cell">
-            <span class="sp-contact-cell-lbl">Email</span>
-            <div class="sp-contact-cell-val"><a href="mailto:info@silverpine.ch">info@silverpine.ch</a></div>
-            <span class="sp-contact-sub">Sales &amp; Projects: <a href="mailto:sales@silverpine.ch" style="color: inherit;">sales@silverpine.ch</a></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: DUAL-MODE INQUIRY & PIPEDRIVE FORM SPLIT -->
-    <section class="sp-form-section" id="inquiry-forms">
-      <div class="sp-container">
-        <div class="sp-form-split sp-reveal">
-          <!-- Left: Context + Inquiry Mode Switcher -->
-          <div class="sp-form-left">
-            <div>
-              <span class="sp-eyebrow">Direct Communication</span>
-              <h2 class="sp-section-h2">Start a<br />Conversation</h2>
-              <p class="sp-lead-copy">
-                Every inquiry is reviewed directly by our leadership team in strict Swiss confidentiality. Choose the relevant form below to reach the right team member immediately.
-              </p>
-
-              <div class="sp-form-mode-tabs" role="tablist" aria-label="Choose inquiry type">
-                <button type="button" class="sp-mode-tab is-active" data-form-mode="general" role="tab" aria-selected="true">
-                  <div>
-                    <span class="sp-mode-tab-title">General &amp; Project Inquiry</span>
-                    <span class="sp-mode-tab-desc">Residences, private brochures, site visits, partnerships</span>
-                  </div>
-                  <span class="sp-mode-tab-arrow">&rarr;</span>
-                </button>
-                <button type="button" class="sp-mode-tab" data-form-mode="land" role="tab" aria-selected="false">
-                  <div>
-                    <span class="sp-mode-tab-title">Sell Land or Property</span>
-                    <span class="sp-mode-tab-desc">Direct off-market land &amp; development site proposals</span>
-                  </div>
-                  <span class="sp-mode-tab-arrow">&rarr;</span>
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <span class="sp-eyebrow" style="margin-bottom: 10px;">Strict Discretion</span>
-              <p style="font-size: 13px; line-height: 1.72; color: var(--sp-muted); margin: 0; max-width: 390px;">
-                For off-market landowner or broker submissions requiring an NDA prior to sharing parcel documentation, please indicate so in your message or call us directly.
-              </p>
-            </div>
-          </div>
-
-          <!-- Right: Pipedrive Embed Slots (Ready to paste Pipedrive Web Forms directly!) -->
-          <div class="sp-form-right">
-
-            <!-- PANEL 1: GENERAL & PROJECT INQUIRY (PIPEDRIVE SLOT #1) -->
-            <div class="sp-form-panel is-active" id="panel-general" role="tabpanel">
-              <div class="sp-panel-head">
-                <span class="sp-eyebrow">Projects &amp; General</span>
-                <h3 class="sp-panel-title">Send a Message</h3>
-              </div>
-
-              <!-- =================================================================
-                   PIPEDRIVE EMBED SLOT 1 (GENERAL / PROJECT INQUIRY):
-                   Replace the fallback <form> inside #spPipedriveGeneral with your
-                   Pipedrive Web Form snippet:
-                   <div class="pipedriveWebForms" data-pd-webforms="https://webforms.pipedrive.com/f/YOUR_GENERAL_FORM_ID">
-                     <script src="https://webforms.pipedrive.com/f/loader"></script>
-                   </div>
-                   ================================================================= -->
-              <div class="sp-pipedrive-slot" id="spPipedriveGeneral">
-                <form class="sp-arch-form" data-sp-form="general">
-                  <div class="sp-field">
-                    <label for="g-fname">First Name *</label>
-                    <input id="g-fname" name="first_name" type="text" required placeholder="Your first name" />
-                  </div>
-                  <div class="sp-field">
-                    <label for="g-lname">Last Name *</label>
-                    <input id="g-lname" name="last_name" type="text" required placeholder="Your last name" />
-                  </div>
-                  <div class="sp-field">
-                    <label for="g-email">Email Address *</label>
-                    <input id="g-email" name="email" type="email" required placeholder="name@example.ch" />
-                  </div>
-                  <div class="sp-field">
-                    <label for="g-phone">Telephone</label>
-                    <input id="g-phone" name="phone" type="tel" placeholder="+41 ..." />
-                  </div>
-                  <div class="sp-field sp-field-full">
-                    <label for="g-topic">Inquiry Topic *</label>
-                    <select id="g-topic" name="inquiry_type" required>
-                      <option value="">Select inquiry type</option>
-                      <option value="domaine">Domaine de Bellevue (Tr&eacute;lex)</option>
-                      <option value="upcoming">Upcoming Releases (Clos de Tannay / Panorama House)</option>
-                      <option value="partnership">Collaboration / Partnership</option>
-                      <option value="broker">Broker or Agent Inquiry</option>
-                      <option value="general">General Question</option>
-                    </select>
-                  </div>
-                  <div class="sp-field sp-field-full">
-                    <label for="g-msg">Message *</label>
-                    <textarea id="g-msg" name="message" required placeholder="How may we assist you?"></textarea>
-                  </div>
-                  <div class="sp-consent-row">
-                    <input type="checkbox" id="g-consent" required />
-                    <label for="g-consent">I agree to the <a href="privacy-policy.html">Privacy Policy</a></label>
-                  </div>
-                  <div class="sp-field-full">
-                    <button type="submit" class="sp-proj-btn">
-                      <span>Submit Inquiry</span>
-                      <span class="arr">&#8599;</span>
-                    </button>
-                  </div>
-                  <div class="sp-form-success">
-                    Thank you. Your inquiry has been received &mdash; a member of the Silverpine team will respond personally.
-                  </div>
-                </form>
-              </div>
-            </div>
-
-            <!-- PANEL 2: LAND ACQUISITION PROPOSAL (PIPEDRIVE SLOT #2) -->
-            <div class="sp-form-panel" id="panel-land" role="tabpanel">
-              <div class="sp-panel-head">
-                <span class="sp-eyebrow">Off-Market Acquisitions</span>
-                <h3 class="sp-panel-title">Submit a Land Proposal</h3>
-              </div>
-
-              <!-- =================================================================
-                   PIPEDRIVE EMBED SLOT 2 (LAND ACQUISITION / OFF-MARKET PROPOSAL):
-                   Replace the fallback <form> inside #spPipedriveLand with your
-                   Pipedrive Web Form snippet:
-                   <div class="pipedriveWebForms" data-pd-webforms="https://webforms.pipedrive.com/f/YOUR_LAND_FORM_ID">
-                     <script src="https://webforms.pipedrive.com/f/loader"></script>
-                   </div>
-                   ================================================================= -->
-              <div class="sp-pipedrive-slot" id="spPipedriveLand">
-                <form class="sp-arch-form" data-sp-form="land">
-                  <div class="sp-field">
-                    <label for="l-name">Full Name *</label>
-                    <input id="l-name" name="full_name" type="text" required placeholder="Owner or representative name" />
-                  </div>
-                  <div class="sp-field">
-                    <label for="l-role">Capacity *</label>
-                    <select id="l-role" name="capacity" required>
-                      <option value="">Select role</option>
-                      <option value="owner">Landowner / Family</option>
-                      <option value="broker">Broker / Intermediary</option>
-                      <option value="advisor">Family Office / Legal Advisor</option>
-                      <option value="architect">Architect / Developer</option>
-                    </select>
-                  </div>
-                  <div class="sp-field">
-                    <label for="l-email">Email Address *</label>
-                    <input id="l-email" name="email" type="email" required placeholder="name@example.ch" />
-                  </div>
-                  <div class="sp-field">
-                    <label for="l-phone">Telephone *</label>
-                    <input id="l-phone" name="phone" type="tel" required placeholder="+41 ..." />
-                  </div>
-                  <div class="sp-field">
-                    <label for="l-loc">Municipality / Canton *</label>
-                    <input id="l-loc" name="location" type="text" required placeholder="e.g. Nyon (VD), Zug, Ennetbürgen" />
-                  </div>
-                  <div class="sp-field">
-                    <label for="l-size">Approximate Plot Size (m&sup2;)</label>
-                    <input id="l-size" name="plot_size" type="text" placeholder="e.g. 2,500 m²" />
-                  </div>
-                  <div class="sp-field sp-field-full">
-                    <label for="l-msg">Property Details &amp; Confidentiality Notes</label>
-                    <textarea id="l-msg" name="details" placeholder="Zoning, current structures, timeline, or NDA request..."></textarea>
-                  </div>
-                  <div class="sp-consent-row">
-                    <input type="checkbox" id="l-consent" required />
-                    <label for="l-consent">I agree to the <a href="privacy-policy.html">Privacy Policy</a> (treated in strict Swiss confidentiality)</label>
-                  </div>
-                  <div class="sp-field-full">
-                    <button type="submit" class="sp-proj-btn">
-                      <span>Submit Confidential Proposal</span>
-                      <span class="arr">&#8599;</span>
-                    </button>
-                  </div>
-                  <div class="sp-form-success">
-                    Thank you. Your confidential land proposal has been received directly by Silverpine&rsquo;s acquisitions leadership.
-                  </div>
-                </form>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: LAND ACQUISITION SEO BRIDGE & MANDATE -->
-    <section class="sp-land-callout">
-      <div class="sp-container">
-        <div class="sp-land-head-grid sp-reveal">
-          <div class="sp-land-head-left">
-            <span class="sp-eyebrow">Direct Land Acquisition</span>
-            <h2 class="sp-section-h2" style="margin-bottom: 0;">Selling Land or Property with Development Potential?</h2>
-          </div>
-          <div class="sp-land-head-right">
-            <p class="sp-lead-copy" style="margin: 0; max-width: none;">
-              Silverpine actively acquires residential building land, tear-down estates, and prime plots across Canton de Vaud (La C&ocirc;te, Nyon, Tr&eacute;lex, Givrins, Tannay), Greater Geneva, and Central Switzerland using 100% proprietary family equity.
-            </p>
-            <a href="land-acquisition.html" class="sp-proj-btn">
-              <span>View Acquisition Criteria</span>
-              <span class="arr">&#8599;</span>
+      <div class="sp-hero-inner">
+        <div class="sp-hero-middle-left">
+          <span class="sp-hero-eyebrow">Silverpine AG &middot; Switzerland</span>
+          <p>Get in touch to learn more about our residences, share a confidential land opportunity, or explore a long-term development partnership across Switzerland.</p>
+          <div class="sp-hero-actions">
+            <a href="#inquiry-forms" class="sp-proj-btn sp-proj-btn--light" data-jump-mode="general">
+              <span>Send a Message</span>
+              <span class="arr" aria-hidden="true">&#8599;</span>
+            </a>
+            <a href="#inquiry-forms" class="sp-proj-btn sp-proj-btn--light" data-jump-mode="land">
+              <span>Sell Land or Property</span>
+              <span class="arr" aria-hidden="true">&#8599;</span>
             </a>
           </div>
         </div>
 
-        <div class="sp-land-three-grid sp-reveal">
-          <div class="sp-land-card">
-            <h3 class="sp-land-card-title">100% Swiss Family Equity</h3>
-            <p class="sp-land-card-desc">Direct capital commitment and decisive evaluation without financing contingencies, third-party committees, or institutional delays.</p>
+        <div class="sp-hero-bottom-right">
+          <h1>Start a Conversation<br />with Silverpine.</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: DIRECT COMMUNICATION & DIRECTORY (PURE WHITE)
+         ====================================================================== -->
+    <section class="sp-contact-intro">
+      <div class="sp-container">
+        <div class="sp-contact-intro-grid">
+          <div class="sp-contact-intro-left sp-reveal">
+            <span class="sp-eyebrow">Direct Communication</span>
+            <h2>Personal, Direct, and Strictly Confidential</h2>
           </div>
-          <div class="sp-land-card">
-            <h3 class="sp-land-card-title">Discreet Residual Valuation</h3>
-            <p class="sp-land-card-desc">Complimentary, strictly confidential parcel appraisal tailored to uncover and maximise your land&rsquo;s full architectural realization value.</p>
-          </div>
-          <div class="sp-land-card">
-            <h3 class="sp-land-card-title">Flexible Structures</h3>
-            <p class="sp-land-card-desc">Outright off-market purchase, co-development partnerships, or tailored handover structures designed around each landowner&rsquo;s personal timeline.</p>
+
+          <div class="sp-contact-intro-right sp-reveal">
+            <p>As a family-owned Swiss real estate developer based in Nidwalden, every inquiry is reviewed directly by our leadership team. Whether you are inquiring about an upcoming residence or presenting an off-market parcel, we respond personally and discreetly.</p>
+
+            <ul class="sp-directory-list">
+              <li>
+                <span class="sp-dir-label">Telephone</span>
+                <a href="tel:+41793954958" class="sp-dir-val">+41 79 395 49 58</a>
+              </li>
+              <li>
+                <span class="sp-dir-label">General Inquiries</span>
+                <a href="mailto:info@silverpine.ch" class="sp-dir-val">info@silverpine.ch</a>
+              </li>
+              <li>
+                <span class="sp-dir-label">Sales &amp; Land Desk</span>
+                <a href="mailto:sales@silverpine.ch" class="sp-dir-val">sales@silverpine.ch</a>
+              </li>
+              <li>
+                <span class="sp-dir-label">Headquarters</span>
+                <span class="sp-dir-val">Ennetb&uuml;rgen, Nidwalden</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: HEADQUARTERS LOCATION & MAP -->
+    <!-- ======================================================================
+         SECTION 3: DUAL-MODE INQUIRY & PIPEDRIVE FORM SPLIT (#f8f8f8)
+         ====================================================================== -->
+    <section class="sp-contact-form-section" id="inquiry-forms">
+      <div class="sp-container">
+        <div class="sp-contact-form-grid">
+
+          <!-- Left Column: Inquiry Switcher + Discretion Note -->
+          <div class="sp-contact-desk sp-reveal">
+            <span class="sp-eyebrow">Reach Our Team</span>
+            <h2>How May We Assist You?</h2>
+            <p>Select the relevant pathway below so your message routes directly to our residential sales desk or our land acquisition leadership.</p>
+
+            <div class="sp-form-mode-tabs" role="tablist" aria-label="Choose inquiry type">
+              <button type="button" class="sp-mode-tab is-active" data-form-mode="general" role="tab" aria-selected="true">
+                <div>
+                  <span class="sp-mode-tab-title">General &amp; Project Inquiry</span>
+                  <span class="sp-mode-tab-desc">Residences, private brochures, site visits, partnerships</span>
+                </div>
+                <span class="sp-mode-tab-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+              <button type="button" class="sp-mode-tab" data-form-mode="land" role="tab" aria-selected="false">
+                <div>
+                  <span class="sp-mode-tab-title">Sell Land or Property</span>
+                  <span class="sp-mode-tab-desc">Confidential off-market plots &amp; redevelopment proposals</span>
+                </div>
+                <span class="sp-mode-tab-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+
+            <div class="sp-desk-note">
+              <span class="sp-eyebrow">Strict Swiss Discretion</span>
+              <p>For off-market landowner or broker submissions requiring a formal NDA prior to sharing cadastral documentation, indicate so in your message or call us directly.</p>
+            </div>
+
+            <a href="land-acquisition.html" class="sp-proj-btn">
+              <span>View Full Land Acquisition Criteria</span>
+              <span class="arr" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+
+          <!-- Right Column: White Form Card with Dual Pipedrive Slots -->
+          <div class="sp-form-card sp-reveal">
+
+            <!-- PANEL 1: GENERAL & PROJECT INQUIRY (PIPEDRIVE SLOT #1) -->
+            <div class="sp-form-panel is-active" id="panel-general" role="tabpanel">
+              <div class="sp-form-card-head">
+                <span class="sp-eyebrow">Projects &amp; General</span>
+                <h3>Send a Message</h3>
+                <p>Inquire about Domaine de Bellevue, upcoming Swiss residential releases, or general collaborations.</p>
+              </div>
+
+              <!-- ============================================================
+                   PIPEDRIVE WEB FORM EMBED SLOT 1 (GENERAL / PROJECT INQUIRY)
+                   Replace the fallback <form> inside #spPipedriveGeneral with
+                   your Pipedrive Web Form snippet:
+                   <div class="pipedriveWebForms" data-pd-webforms="https://webforms.pipedrive.com/f/YOUR_GENERAL_FORM_ID">
+                     <script src="https://webforms.pipedrive.com/f/loader"></script>
+                   </div>
+                   ============================================================ -->
+              <div id="spPipedriveGeneral" class="sp-pipedrive-slot" data-pipedrive-form="general-inquiry">
+                <form id="spGeneralContactForm" novalidate>
+                  <div class="sp-form-row-2">
+                    <div class="sp-field">
+                      <label for="spGenFirst">First Name *</label>
+                      <input type="text" id="spGenFirst" name="first_name" required autocomplete="given-name" placeholder="Your first name" />
+                    </div>
+                    <div class="sp-field">
+                      <label for="spGenLast">Last Name *</label>
+                      <input type="text" id="spGenLast" name="last_name" required autocomplete="family-name" placeholder="Your last name" />
+                    </div>
+                  </div>
+
+                  <div class="sp-form-row-2">
+                    <div class="sp-field">
+                      <label for="spGenEmail">Email Address *</label>
+                      <input type="email" id="spGenEmail" name="email" required autocomplete="email" placeholder="name@example.ch" />
+                    </div>
+                    <div class="sp-field">
+                      <label for="spGenPhone">Telephone</label>
+                      <input type="tel" id="spGenPhone" name="phone" autocomplete="tel" placeholder="+41 ..." />
+                    </div>
+                  </div>
+
+                  <div class="sp-field">
+                    <label for="spGenTopic">Inquiry Topic *</label>
+                    <select id="spGenTopic" name="topic" required>
+                      <option value="">Select inquiry type</option>
+                      <option value="Domaine de Bellevue (Trélex)">Domaine de Bellevue (Tr&eacute;lex)</option>
+                      <option value="Upcoming Releases (Clos de Tannay / Panorama House)">Upcoming Releases (Clos de Tannay / Panorama House)</option>
+                      <option value="Collaboration / Partnership">Collaboration / Partnership</option>
+                      <option value="Broker or Agent Inquiry">Broker or Agent Inquiry</option>
+                      <option value="General Inquiry">General Question</option>
+                    </select>
+                  </div>
+
+                  <div class="sp-field">
+                    <label for="spGenMsg">Message *</label>
+                    <textarea id="spGenMsg" name="message" required placeholder="How may we assist you?"></textarea>
+                  </div>
+
+                  <label class="sp-checkbox-row">
+                    <input type="checkbox" id="spGenConsent" required />
+                    <span>I acknowledge Silverpine&rsquo;s <a href="privacy-policy.html">Privacy Policy</a> and agree to be contacted regarding my inquiry.</span>
+                  </label>
+
+                  <button type="submit" class="sp-submit-btn">
+                    <span>Submit Inquiry</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </button>
+
+                  <div id="spGenFeedback" class="sp-form-feedback" role="status" aria-live="polite"></div>
+                </form>
+              </div>
+            </div>
+
+            <!-- PANEL 2: SELL LAND OR PROPERTY (PIPEDRIVE SLOT #2) -->
+            <div class="sp-form-panel" id="panel-land" role="tabpanel">
+              <div class="sp-form-card-head">
+                <span class="sp-eyebrow">Strictly Confidential &middot; NDA Available</span>
+                <h3>Submit a Land or Property Opportunity</h3>
+                <p>Direct off-market proposals from landowners, estates, family offices, notaries, and brokers.</p>
+              </div>
+
+              <!-- ============================================================
+                   PIPEDRIVE WEB FORM EMBED SLOT 2 (LAND ACQUISITION)
+                   Replace the fallback <form> inside #spPipedriveLand with
+                   your Pipedrive Web Form snippet:
+                   <div class="pipedriveWebForms" data-pd-webforms="https://webforms.pipedrive.com/f/YOUR_LAND_FORM_ID">
+                     <script src="https://webforms.pipedrive.com/f/loader"></script>
+                   </div>
+                   ============================================================ -->
+              <div id="spPipedriveLand" class="sp-pipedrive-slot" data-pipedrive-form="land-proposal">
+                <form id="spContactLandForm" novalidate>
+                  <div class="sp-form-row-2">
+                    <div class="sp-field">
+                      <label for="spCLandName">Full Name *</label>
+                      <input type="text" id="spCLandName" name="name" required autocomplete="name" placeholder="Owner or representative name" />
+                    </div>
+                    <div class="sp-field">
+                      <label for="spCLandRole">Your Capacity *</label>
+                      <select id="spCLandRole" name="role" required>
+                        <option value="Landowner / Seller">Landowner / Property Owner</option>
+                        <option value="Family Office / Estate">Family Office / Estate (Hoirie)</option>
+                        <option value="Broker / Advisor">Real Estate Broker / Advisor</option>
+                        <option value="Notary / Legal">Notary / Legal Representative</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="sp-form-row-2">
+                    <div class="sp-field">
+                      <label for="spCLandEmail">Email Address *</label>
+                      <input type="email" id="spCLandEmail" name="email" required autocomplete="email" placeholder="name@example.ch" />
+                    </div>
+                    <div class="sp-field">
+                      <label for="spCLandPhone">Telephone</label>
+                      <input type="tel" id="spCLandPhone" name="phone" autocomplete="tel" placeholder="+41 ..." />
+                    </div>
+                  </div>
+
+                  <div class="sp-form-row-2">
+                    <div class="sp-field">
+                      <label for="spCLandLoc">Municipality &amp; Canton *</label>
+                      <input type="text" id="spCLandLoc" name="location" required placeholder="e.g. Tr&eacute;lex (VD), Nyon, Ennetb&uuml;rgen (NW)" />
+                    </div>
+                    <div class="sp-field">
+                      <label for="spCLandSize">Approx. Plot Area / Parcel No.</label>
+                      <input type="text" id="spCLandSize" name="plot_size" placeholder="e.g. 2,400 m&sup2; / Parcel #412" />
+                    </div>
+                  </div>
+
+                  <div class="sp-field">
+                    <label for="spCLandNotes">Property Overview &amp; Confidentiality Notes</label>
+                    <textarea id="spCLandNotes" name="notes" placeholder="Share any relevant details (bare land, existing villa, zoning, NDA request, or target timeline)."></textarea>
+                  </div>
+
+                  <label class="sp-checkbox-row">
+                    <input type="checkbox" id="spCLandConsent" required />
+                    <span>I acknowledge Silverpine&rsquo;s <a href="privacy-policy.html">Privacy Policy</a> and request that this submission be handled in strict confidence.</span>
+                  </label>
+
+                  <button type="submit" class="sp-submit-btn">
+                    <span>Submit Confidential Proposal</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </button>
+
+                  <div id="spCLandFeedback" class="sp-form-feedback" role="status" aria-live="polite"></div>
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: DIRECT LAND ACQUISITION SEO BRIDGE (PURE WHITE)
+         ====================================================================== -->
+    <section class="sp-contact-land-bridge">
+      <div class="sp-container">
+        <div class="sp-section-header sp-reveal">
+          <div>
+            <span class="sp-eyebrow">Direct Land Acquisition</span>
+            <h2>Selling Land or Property with Development Potential?</h2>
+          </div>
+          <div class="sp-section-header-right">
+            <p>Silverpine actively acquires residential building plots, tear-down estates, and redevelopment sites across Canton de Vaud (Nyon, La C&ocirc;te), Greater Geneva, and Central Switzerland using independent family capital.</p>
+            <a href="land-acquisition.html" class="sp-proj-btn">
+              <span>Explore Land Acquisition</span>
+              <span class="arr" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sp-adv-grid sp-reveal">
+          <article class="sp-adv-card">
+            <h3>100% Swiss Family Equity</h3>
+            <p>Direct capital commitment and decisive evaluation without financing contingencies, third-party brokerage fees, or institutional committee delays.</p>
+          </article>
+
+          <article class="sp-adv-card">
+            <h3>Discreet Residual Valuation</h3>
+            <p>Complimentary, strictly confidential parcel appraisal conducted by our in-house architects to reflect the full architectural realization value of your land.</p>
+          </article>
+
+          <article class="sp-adv-card">
+            <h3>Flexible Deal Structures</h3>
+            <p>Outright off-market purchase, delayed handover with continued occupancy, joint ventures, or turnkey villa swaps tailored around your personal timeline.</p>
+          </article>
+
+          <article class="sp-adv-card">
+            <h3>Absolute Discretion</h3>
+            <p>Zero public listings, portals, or neighborhood signage. We sign a formal Non-Disclosure Agreement prior to reviewing any parcel documentation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: SWISS HEADQUARTERS & MONOCHROME MAP (#f8f8f8)
+         ====================================================================== -->
     <section class="sp-hq-section">
       <div class="sp-container">
-        <div class="sp-hq-grid sp-reveal">
-          <div class="sp-hq-info">
+        <div class="sp-hq-grid">
+          <div class="sp-hq-info sp-reveal">
             <span class="sp-eyebrow">Swiss Headquarters</span>
-            <h2 class="sp-section-h2" style="margin: 0;">Ennetb&uuml;rgen,<br />Nidwalden</h2>
-            <p class="sp-lead-copy" style="margin: 0;">
+            <h2>Ennetb&uuml;rgen,<br />Nidwalden</h2>
+            <p>
               Silverpine AG<br />
               B&uuml;rgenstockstrasse 52<br />
               CH &ndash; 6373 Ennetb&uuml;rgen<br />
               Switzerland
             </p>
-            <div style="margin-top: 8px;">
-              <a href="https://maps.google.com/?q=B%C3%BCrgenstockstrasse+52,+6373+Ennetb%C3%BCrgen,+Switzerland" target="_blank" rel="noopener" class="sp-proj-btn">
-                <span>Open in Google Maps</span>
-                <span class="arr">&#8599;</span>
-              </a>
-            </div>
+            <a href="https://maps.google.com/?q=B%C3%BCrgenstockstrasse+52,+6373+Ennetb%C3%BCrgen,+Switzerland" target="_blank" rel="noopener" class="sp-proj-btn">
+              <span>Open in Google Maps</span>
+              <span class="arr" aria-hidden="true">&#8599;</span>
+            </a>
           </div>
-          <div class="sp-hq-map">
+
+          <div class="sp-hq-map sp-reveal">
             <iframe
               src="https://maps.google.com/maps?q=B%C3%BCrgenstockstrasse+52,+6373+Ennetb%C3%BCrgen,+Switzerland&t=&z=13&ie=UTF8&iwloc=&output=embed"
               loading="lazy"
@@ -1039,74 +1115,153 @@ contact_html = f"""<!DOCTYPE html>
         </div>
       </div>
     </section>
+
   </main>
 
   {original_footer_html}
+
   {SPRINGS_HEADER_JS}
   {shared_menu_js}
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {{
-      // Scroll reveal
-      const revealEls = document.querySelectorAll('.sp-reveal');
+  <script id="sp-contact-page-js">
+    (function() {{
+      // Hero settle animation
+      const hero = document.getElementById('spContactHero');
+      if (hero) {{
+        requestAnimationFrame(function() {{ hero.classList.add('is-ready'); }});
+      }}
+
+      // Reveal on scroll
+      const reveals = document.querySelectorAll('.sp-reveal');
       if ('IntersectionObserver' in window) {{
-        const obs = new IntersectionObserver(function (entries) {{
-          entries.forEach(function (entry) {{
-            if (entry.isIntersecting) {{
-              entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
+        const io = new IntersectionObserver(function(entries) {{
+          entries.forEach(function(e) {{
+            if (e.isIntersecting) {{
+              e.target.classList.add('is-visible');
+              io.unobserve(e.target);
             }}
           }});
-        }}, {{ threshold: 0.08, rootMargin: '0px 0px -24px 0px' }});
-        revealEls.forEach(function (el) {{ obs.observe(el); }});
+        }}, {{ threshold: 0.12, rootMargin: '0px 0px -40px 0px' }});
+        reveals.forEach(function(el) {{ io.observe(el); }});
       }} else {{
-        revealEls.forEach(function (el) {{ el.classList.add('is-visible'); }});
+        reveals.forEach(function(el) {{ el.classList.add('is-visible'); }});
       }}
 
-      // Switch between General Inquiry & Land Acquisition Pipedrive Form Tabs
-      const modeTabs = document.querySelectorAll('.sp-mode-tab');
-      const panels = {{
-        general: document.getElementById('panel-general'),
-        land: document.getElementById('panel-land')
-      }};
+      // Dual-mode Pipedrive form switcher (General Inquiry vs Sell Land)
+      const tabs = document.querySelectorAll('.sp-mode-tab');
+      const panelGeneral = document.getElementById('panel-general');
+      const panelLand = document.getElementById('panel-land');
 
-      function activateMode(mode) {{
-        modeTabs.forEach(function (t) {{
-          const isMatch = t.getAttribute('data-form-mode') === mode;
-          t.classList.toggle('is-active', isMatch);
-          t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      function setMode(mode) {{
+        const isLand = (mode === 'land');
+        tabs.forEach(function(btn) {{
+          const active = (btn.getAttribute('data-form-mode') === (isLand ? 'land' : 'general'));
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
         }});
-        Object.keys(panels).forEach(function (k) {{
-          if (panels[k]) panels[k].classList.toggle('is-active', k === mode);
-        }});
+        if (panelGeneral) panelGeneral.classList.toggle('is-active', !isLand);
+        if (panelLand) panelLand.classList.toggle('is-active', isLand);
       }}
 
-      modeTabs.forEach(function (tab) {{
-        tab.addEventListener('click', function () {{
-          activateMode(this.getAttribute('data-form-mode'));
+      tabs.forEach(function(btn) {{
+        btn.addEventListener('click', function() {{
+          setMode(btn.getAttribute('data-form-mode'));
         }});
       }});
 
-      // Support deep-linking directly to Land form via contact-us.html?topic=land or #land
-      if (window.location.hash === '#land' || window.location.search.indexOf('topic=land') !== -1) {{
-        activateMode('land');
+      document.querySelectorAll('[data-jump-mode]').forEach(function(link) {{
+        link.addEventListener('click', function() {{
+          setMode(link.getAttribute('data-jump-mode'));
+        }});
+      }});
+
+      // Support deep links: contact-us.html#land or contact-us.html?topic=land
+      const hash = (window.location.hash || '').toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      if (hash === '#land' || (params.get('topic') || '').toLowerCase() === 'land') {{
+        setMode('land');
       }}
 
-      // Fallback form confirmation UX (until Pipedrive Web Forms replace the fallback forms)
-      document.querySelectorAll('.sp-arch-form').forEach(function (form) {{
-        form.addEventListener('submit', function (e) {{
+      // Fallback General Form handler (active until Pipedrive embed replaces it)
+      const genForm = document.getElementById('spGeneralContactForm');
+      const genFb = document.getElementById('spGenFeedback');
+      if (genForm && genFb) {{
+        genForm.addEventListener('submit', function(e) {{
           e.preventDefault();
-          const box = form.querySelector('.sp-form-success');
-          if (box) box.classList.add('is-shown');
-          form.reset();
+          const fname = (document.getElementById('spGenFirst').value || '').trim();
+          const lname = (document.getElementById('spGenLast').value || '').trim();
+          const email = (document.getElementById('spGenEmail').value || '').trim();
+          const topic = (document.getElementById('spGenTopic').value || '').trim();
+          const msg = (document.getElementById('spGenMsg').value || '').trim();
+          const consent = document.getElementById('spGenConsent').checked;
+
+          if (!fname || !lname || !email || !topic || !msg || !consent) {{
+            genFb.textContent = 'Please complete all required fields and acknowledge our Privacy Policy.';
+            genFb.classList.add('is-shown');
+            return;
+          }}
+
+          const phone = document.getElementById('spGenPhone').value;
+          const subject = encodeURIComponent('Silverpine Inquiry — ' + topic);
+          const body = encodeURIComponent(
+            'Name: ' + fname + ' ' + lname + '\\n' +
+            'Email: ' + email + '\\n' +
+            'Telephone: ' + (phone || 'Not provided') + '\\n' +
+            'Topic: ' + topic + '\\n\\n' +
+            'Message:\\n' + msg
+          );
+
+          genFb.innerHTML = 'Thank you, <strong>' + fname.replace(/</g, '&lt;') + '</strong>. Your inquiry is prepared for our team. <a href="mailto:info@silverpine.ch?subject=' + subject + '&body=' + body + '" style="color:#2d2d2d;text-decoration:underline;">Click here if your email client did not open automatically</a>, or call <a href="tel:+41793954958" style="color:#2d2d2d;text-decoration:underline;">+41 79 395 49 58</a>.';
+          genFb.classList.add('is-shown');
+          window.location.href = 'mailto:info@silverpine.ch?subject=' + subject + '&body=' + body;
         }});
-      }});
-    }});
+      }}
+
+      // Fallback Land Form handler (active until Pipedrive embed replaces it)
+      const landForm = document.getElementById('spContactLandForm');
+      const landFb = document.getElementById('spCLandFeedback');
+      if (landForm && landFb) {{
+        landForm.addEventListener('submit', function(e) {{
+          e.preventDefault();
+          const name = (document.getElementById('spCLandName').value || '').trim();
+          const email = (document.getElementById('spCLandEmail').value || '').trim();
+          const loc = (document.getElementById('spCLandLoc').value || '').trim();
+          const consent = document.getElementById('spCLandConsent').checked;
+
+          if (!name || !email || !loc || !consent) {{
+            landFb.textContent = 'Please complete all required fields (Name, Email, Municipality & Canton) and confirm confidentiality acknowledgment.';
+            landFb.classList.add('is-shown');
+            return;
+          }}
+
+          const role = document.getElementById('spCLandRole').value;
+          const phone = document.getElementById('spCLandPhone').value;
+          const size = document.getElementById('spCLandSize').value;
+          const notes = document.getElementById('spCLandNotes').value;
+
+          const subject = encodeURIComponent('Confidential Land Proposal — ' + loc);
+          const body = encodeURIComponent(
+            'Name: ' + name + '\\n' +
+            'Capacity: ' + role + '\\n' +
+            'Email: ' + email + '\\n' +
+            'Telephone: ' + (phone || 'Not provided') + '\\n' +
+            'Municipality & Canton: ' + loc + '\\n' +
+            'Approx. Area / Parcel: ' + (size || 'Not provided') + '\\n\\n' +
+            'Overview:\\n' + (notes || '—')
+          );
+
+          landFb.innerHTML = 'Thank you, <strong>' + name.replace(/</g, '&lt;') + '</strong>. Your confidential proposal is prepared for Stefan Meister&rsquo;s desk. <a href="mailto:sales@silverpine.ch?subject=' + subject + '&body=' + body + '" style="color:#2d2d2d;text-decoration:underline;">Click here if your email client did not open automatically</a>, or call <a href="tel:+41793954958" style="color:#2d2d2d;text-decoration:underline;">+41 79 395 49 58</a>.';
+          landFb.classList.add('is-shown');
+          window.location.href = 'mailto:sales@silverpine.ch?subject=' + subject + '&body=' + body;
+        }});
+      }}
+    }})();
   </script>
 </body>
 </html>
 """
 
 with open('contact-us.html', 'w', encoding='utf-8') as f:
-    f.write(contact_html)
-print(f"SUCCESS: Built contact-us.html ({len(contact_html)} bytes)")
+    f.write(PAGE_HTML)
+
+print("SUCCESS: Built contact-us.html matching Land Acquisition architectural concept (" + str(len(PAGE_HTML)) + " bytes)")

@@ -298,9 +298,91 @@ original_footer_html = """
 </footer>
 """
 
+ig_reels_section_html = """
+<!-- =========================================================================
+     INSTAGRAM REELS LOOPING SHOWCASE (@silverpine.group)
+     ========================================================================= -->
+<section class="sp-ig-reels-section" id="sp-ig-reels-section" aria-label="Latest Instagram Reels from Silverpine">
+  <div class="sp-ig-reels-container">
+    <div class="sp-ig-reels-head">
+      <div>
+        <span class="sp-ig-reels-eyebrow">Instagram &middot; @silverpine.group</span>
+        <h2 class="sp-ig-reels-title">Latest Reels</h2>
+      </div>
+      <a href="https://www.instagram.com/silverpine.group/reels/" target="_blank" rel="noopener" class="sp-proj-btn sp-ig-follow-btn">
+        <span>Follow @silverpine.group</span>
+        <span class="arr" aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+
+    <div class="sp-ig-reels-grid">
+      <!-- Reel 1 -->
+      <a href="https://www.instagram.com/silverpine.group/reel/DfCv14EoHSz/" target="_blank" rel="noopener" class="sp-reel-card" aria-label="Watch Domaine de Bellevue Reel on Instagram">
+        <video class="sp-reel-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/reels/reel-1.jpg">
+          <source src="assets/video/reels/reel-1.mp4" type="video/mp4" />
+        </video>
+        <div class="sp-reel-scrim" aria-hidden="true"></div>
+        <span class="sp-reel-badge" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M10 8l6 4-6 4V8z" fill="currentColor" stroke="none"></path></svg>
+        </span>
+        <div class="sp-reel-caption">
+          <span class="sp-reel-loc">Tr&eacute;lex (VD)</span>
+          <span class="sp-reel-name">Domaine de Bellevue</span>
+        </div>
+      </a>
+
+      <!-- Reel 2 -->
+      <a href="https://www.instagram.com/silverpine.group/reel/DeZ45xwOJXA/" target="_blank" rel="noopener" class="sp-reel-card" aria-label="Watch Private Garden Villas Reel on Instagram">
+        <video class="sp-reel-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/reels/reel-2.jpg">
+          <source src="assets/video/reels/reel-2.mp4" type="video/mp4" />
+        </video>
+        <div class="sp-reel-scrim" aria-hidden="true"></div>
+        <span class="sp-reel-badge" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M10 8l6 4-6 4V8z" fill="currentColor" stroke="none"></path></svg>
+        </span>
+        <div class="sp-reel-caption">
+          <span class="sp-reel-loc">Tr&eacute;lex (VD)</span>
+          <span class="sp-reel-name">Private Garden Living</span>
+        </div>
+      </a>
+
+      <!-- Reel 3 -->
+      <a href="https://www.instagram.com/silverpine.group/reel/Dd_Yf2jur9k/" target="_blank" rel="noopener" class="sp-reel-card" aria-label="Watch Construction Progress Reel on Instagram">
+        <video class="sp-reel-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/reels/reel-3.jpg">
+          <source src="assets/video/reels/reel-3.mp4" type="video/mp4" />
+        </video>
+        <div class="sp-reel-scrim" aria-hidden="true"></div>
+        <span class="sp-reel-badge" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M10 8l6 4-6 4V8z" fill="currentColor" stroke="none"></path></svg>
+        </span>
+        <div class="sp-reel-caption">
+          <span class="sp-reel-loc">Tr&eacute;lex (VD)</span>
+          <span class="sp-reel-name">Construction Progress</span>
+        </div>
+      </a>
+
+      <!-- Reel 4 -->
+      <a href="https://www.instagram.com/silverpine.group/reel/Dd3GvXPui4i/" target="_blank" rel="noopener" class="sp-reel-card" aria-label="Watch Villas du Vallon Reel on Instagram">
+        <video class="sp-reel-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/reels/reel-4.jpg">
+          <source src="assets/video/reels/reel-4.mp4" type="video/mp4" />
+        </video>
+        <div class="sp-reel-scrim" aria-hidden="true"></div>
+        <span class="sp-reel-badge" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M10 8l6 4-6 4V8z" fill="currentColor" stroke="none"></path></svg>
+        </span>
+        <div class="sp-reel-caption">
+          <span class="sp-reel-loc">Nyon (VD)</span>
+          <span class="sp-reel-name">Villas du Vallon</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+"""
+
 m_foot = re.search(r'(<footer class=\"et-l et-l--footer sp-lenval-footer\".*?</footer>)', html, re.DOTALL)
 if m_foot:
-    html = html[:m_foot.start(1)] + original_footer_html + html[m_foot.end(1):]
+    html = html[:m_foot.start(1)] + ig_reels_section_html + "\n" + original_footer_html + html[m_foot.end(1):]
 
 # -------------------------------------------------------------------------
 # 5. Inject CSS & JS for Video Hero, Springs Menu & Original Footer
@@ -1164,6 +1246,177 @@ input[type="submit"].wpcf7-form-control:hover {
   max-width: 100% !important;
 }
 
+/* ==========================================================================
+   INSTAGRAM REELS LOOPING SHOWCASE (@silverpine.group)
+   ========================================================================== */
+.sp-ig-reels-section {
+  background-color: #f8f8f8 !important;
+  border-top: 1px solid #e6e6e6 !important;
+  padding: clamp(72px, 8.5vw, 118px) clamp(24px, 4vw, 56px) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.sp-ig-reels-container {
+  max-width: 1360px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+}
+
+.sp-ig-reels-head {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+  margin-bottom: clamp(32px, 4vw, 52px) !important;
+  flex-wrap: wrap !important;
+}
+
+.sp-ig-reels-eyebrow {
+  display: block !important;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+  color: #80837f !important;
+  margin-bottom: 10px !important;
+}
+
+.sp-ig-reels-title {
+  font-family: 'Ivy Mode', 'IvyMode-Light', Didot, 'Cinzel', Georgia, serif !important;
+  font-size: clamp(30px, 3.3vw, 46px) !important;
+  font-weight: 300 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.015em !important;
+  color: #2d2d2d !important;
+  margin: 0 !important;
+}
+
+.sp-ig-follow-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  min-width: 0 !important;
+  padding: 8px 0 9px 0 !important;
+  border-bottom: 1px solid rgba(45, 45, 45, 0.35) !important;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #2d2d2d !important;
+  text-decoration: none !important;
+  position: relative !important;
+}
+
+.sp-ig-reels-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: clamp(14px, 1.8vw, 24px) !important;
+}
+
+.sp-reel-card {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 9 / 16 !important;
+  overflow: hidden !important;
+  background-color: #2d2d2d !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+
+.sp-reel-video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  transition: transform 0.75s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
+}
+
+.sp-reel-card:hover .sp-reel-video {
+  transform: scale(1.04) !important;
+}
+
+.sp-reel-scrim {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.14) 0%, rgba(20, 20, 20, 0) 35%, rgba(20, 20, 20, 0.72) 100%) !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.sp-reel-badge {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  z-index: 3 !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  background: rgba(45, 45, 45, 0.36) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  transition: background-color 0.3s ease !important;
+}
+
+.sp-reel-card:hover .sp-reel-badge {
+  background: rgba(45, 45, 45, 0.65) !important;
+}
+
+.sp-reel-caption {
+  position: absolute !important;
+  left: 18px !important;
+  right: 18px !important;
+  bottom: 18px !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.sp-reel-loc {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 9.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.sp-reel-name {
+  font-family: 'Ivy Mode', 'IvyMode-Light', Didot, 'Cinzel', Georgia, serif !important;
+  font-size: clamp(17px, 1.35vw, 21px) !important;
+  font-weight: 300 !important;
+  line-height: 1.2 !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 1024px) {
+  .sp-ig-reels-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .sp-ig-reels-grid {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 14px !important;
+    padding-bottom: 8px !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .sp-reel-card {
+    flex: 0 0 74vw !important;
+    scroll-snap-align: start !important;
+  }
+}
+
 /* Biskoui Cookie Consent: Centered Bottom Bar so it never covers bottom-right headline */
 #biskoui-mount {
   z-index: 99999 !important;
@@ -1914,6 +2167,24 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('scroll', onScrollUpdate, { passive: true });
   window.addEventListener('resize', onScrollUpdate, { passive: true });
   onScrollUpdate();
+
+  // Instagram Reels looping playback controller (plays smoothly in viewport, pauses off-screen)
+  var reelVideos = document.querySelectorAll('.sp-reel-video');
+  if (reelVideos.length && 'IntersectionObserver' in window) {
+    var reelIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var vid = entry.target;
+        if (entry.isIntersecting) {
+          vid.muted = true;
+          var p = vid.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        } else {
+          vid.pause();
+        }
+      });
+    }, { threshold: 0.15 });
+    reelVideos.forEach(function (v) { reelIO.observe(v); });
+  }
 });
 </script>
 """
