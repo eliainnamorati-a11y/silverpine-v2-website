@@ -1397,7 +1397,7 @@ about_html = f"""<!DOCTYPE html>
           muted
           playsinline
           preload="auto"
-          poster="assets/sketch/architecture-sketch.png"
+          poster="assets/sketch/architecture-sketch.webp"
           class="sp-bespoke-sketch-video"
         >
           <source src="assets/sketch/sketch-drawing.mp4" type="video/mp4" />

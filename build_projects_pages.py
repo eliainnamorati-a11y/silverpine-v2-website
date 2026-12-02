@@ -1075,7 +1075,7 @@ our_projects_html = f"""<!DOCTYPE html>
           <article class="sp-project-row sp-reveal" data-project-status="in-progress">
             <div class="sp-project-row-media">
               <a href="#register-interest" class="sp-project-img-box">
-                <img src="assets/images/Copy-of-Copy-of-Copy-of-Brand-Proposal-3_cropped_processed_by_imagy.png" alt="Panorama House — Givrins, Switzerland" loading="lazy" />
+                <img src="assets/images/panorama-house.webp" alt="Panorama House — Givrins, Switzerland" loading="lazy" />
               </a>
             </div>
             <div class="sp-project-row-info">
@@ -1116,7 +1116,7 @@ our_projects_html = f"""<!DOCTYPE html>
           <article class="sp-project-row sp-reveal" data-project-status="coming-soon">
             <div class="sp-project-row-media">
               <a href="#register-interest" class="sp-project-img-box">
-                <img src="assets/images/Clos-de-Tannay-2026.png" alt="Clos de Tannay — Coming Soon — Silverpine" loading="lazy" />
+                <img src="assets/images/Clos-de-Tannay-2026.webp" alt="Clos de Tannay — Coming Soon — Silverpine" loading="lazy" />
               </a>
             </div>
             <div class="sp-project-row-info">
@@ -1157,7 +1157,7 @@ our_projects_html = f"""<!DOCTYPE html>
           <article class="sp-project-row sp-reveal" data-project-status="completed">
             <div class="sp-project-row-media">
               <div class="sp-project-img-box">
-                <img src="assets/images/Untitled-design-69.png" alt="The Manor of Coinsins — Coinsins, Switzerland" loading="lazy" />
+                <img src="assets/images/manor-coinsins.webp" alt="The Manor of Coinsins — Coinsins, Switzerland" loading="lazy" />
               </div>
             </div>
             <div class="sp-project-row-info">

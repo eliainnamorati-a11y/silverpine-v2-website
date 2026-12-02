@@ -39,9 +39,10 @@ html = html.replace('abu dhabi', 'switzerland')
 html = html.replace('Lenval Properties', 'Silverpine')
 html = html.replace('Lenval', 'Silverpine')
 
-# Remove fluid-cursor canvas and scripts completely
+# Remove fluid-cursor canvas/scripts and legacy Biskoui cookie script completely
 html = re.sub(r'<canvas[^>]*fluid-cur[^>]*>.*?</canvas>|<canvas[^>]*fluid-cur[^>]*>', '', html)
 html = re.sub(r'<script[^>]*fluid-cursor\.js[^>]*></script>', '', html)
+html = re.sub(r'<script[^>]*>[^<]*biskoui[^<]*</script>', '', html, flags=re.DOTALL | re.IGNORECASE)
 
 # -------------------------------------------------------------------------
 # 2. Hero Section: Cinematic Video Background
@@ -172,31 +173,31 @@ springs_menu_html = """
       
       <!-- Slide 0: Home -->
       <div class="sp-menu-img-item is-active" data-index="0">
-        <img src="assets/images/silverpine-s1.webp" alt="Silverpine Architecture" class="sp-menu-full-img" />
+        <img src="assets/images/silverpine-s1.webp" alt="Silverpine Architecture" class="sp-menu-full-img" loading="lazy" />
         <div class="sp-menu-img-overlay"></div>
       </div>
       
       <!-- Slide 1: About Us -->
       <div class="sp-menu-img-item" data-index="1">
-        <img src="assets/images/magnifics_upscale-precision-p1GO1YLVVBpwkkdBRaOV-WhatsApp-Image-2026-01-15-at-19.52.58-2-1-scaled.png" alt="Stefan Meister Silverpine" class="sp-menu-full-img" />
+        <img src="assets/images/menu-about-us.webp" alt="Stefan Meister Silverpine" class="sp-menu-full-img" loading="lazy" />
         <div class="sp-menu-img-overlay"></div>
       </div>
       
       <!-- Slide 2: Our Projects -->
       <div class="sp-menu-img-item" data-index="2">
-        <img src="assets/images/domaine-project-view.webp" alt="Swiss Portfolio" class="sp-menu-full-img" />
+        <img src="assets/images/domaine-project-view.webp" alt="Swiss Portfolio" class="sp-menu-full-img" loading="lazy" />
         <div class="sp-menu-img-overlay"></div>
       </div>
       
       <!-- Slide 3: Land Acquisition -->
       <div class="sp-menu-img-item" data-index="3">
-        <img src="assets/images/carousel-house-04.jpg" alt="Land Acquisition Switzerland" class="sp-menu-full-img" />
+        <img src="assets/images/carousel-house-04.jpg" alt="Land Acquisition Switzerland" class="sp-menu-full-img" loading="lazy" />
         <div class="sp-menu-img-overlay"></div>
       </div>
       
       <!-- Slide 4: Contact Us -->
       <div class="sp-menu-img-item" data-index="4">
-        <img src="assets/images/contact-gallery.webp" alt="Silverpine Headquarters" class="sp-menu-full-img" />
+        <img src="assets/images/contact-gallery.webp" alt="Silverpine Headquarters" class="sp-menu-full-img" loading="lazy" />
         <div class="sp-menu-img-overlay"></div>
       </div>
       
@@ -302,15 +303,19 @@ ig_reels_section_html = """
 <!-- =========================================================================
      INSTAGRAM REELS LOOPING SHOWCASE (@silverpine.group)
      ========================================================================= -->
-<section class="sp-ig-reels-section" id="sp-ig-reels-section" aria-label="Latest Instagram Reels from Silverpine">
+<section class="sp-ig-reels-section" id="sp-ig-reels-section" aria-label="Follow Our Journey on Instagram">
   <div class="sp-ig-reels-container">
     <div class="sp-ig-reels-head">
       <div>
-        <span class="sp-ig-reels-eyebrow">Instagram &middot; @silverpine.group</span>
-        <h2 class="sp-ig-reels-title">Latest Reels</h2>
+        <h2 class="sp-ig-reels-title">Follow Our Journey</h2>
+        <a href="https://www.instagram.com/silverpine.group" target="_blank" rel="noopener" class="sp-ig-handle-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          <span>@silverpine.group</span>
+          <span class="arr" aria-hidden="true">&#8599;</span>
+        </a>
       </div>
       <a href="https://www.instagram.com/silverpine.group/reels/" target="_blank" rel="noopener" class="sp-proj-btn sp-ig-follow-btn">
-        <span>Follow @silverpine.group</span>
+        <span>View on Instagram</span>
         <span class="arr" aria-hidden="true">&#8599;</span>
       </a>
     </div>
@@ -1285,12 +1290,36 @@ input[type="submit"].wpcf7-form-control:hover {
 
 .sp-ig-reels-title {
   font-family: 'Ivy Mode', 'IvyMode-Light', Didot, 'Cinzel', Georgia, serif !important;
-  font-size: clamp(30px, 3.3vw, 46px) !important;
+  font-size: clamp(32px, 3.5vw, 48px) !important;
   font-weight: 300 !important;
   line-height: 1.08 !important;
   letter-spacing: -0.015em !important;
   color: #2d2d2d !important;
-  margin: 0 !important;
+  margin: 0 0 12px 0 !important;
+}
+
+.sp-ig-handle-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #555555 !important;
+  text-decoration: none !important;
+  transition: color 0.3s ease !important;
+}
+.sp-ig-handle-link:hover {
+  color: #2d2d2d !important;
+}
+.sp-ig-handle-link .arr {
+  font-size: 12px !important;
+  transition: transform 0.3s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
+}
+.sp-ig-handle-link:hover .arr {
+  transform: translate(2px, -2px) !important;
 }
 
 .sp-ig-follow-btn {
@@ -1415,34 +1444,6 @@ input[type="submit"].wpcf7-form-control:hover {
     flex: 0 0 74vw !important;
     scroll-snap-align: start !important;
   }
-}
-
-/* Biskoui Cookie Consent: Centered Bottom Bar so it never covers bottom-right headline */
-#biskoui-mount {
-  z-index: 99999 !important;
-}
-
-#biskoui-mount .biskoui-cookie-banner-wrapper {
-  right: auto !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  bottom: 24px !important;
-  max-width: 440px !important;
-  width: calc(100vw - 48px) !important;
-}
-
-#biskoui-mount .biskoui-cookie-banner {
-  right: auto !important;
-  left: 0 !important;
-  width: 100% !important;
-  border-radius: 4px !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4) !important;
-}
-
-body.sp-menu-locked #biskoui-mount {
-  display: none !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
 }
 
 /* ==========================================================================
@@ -2209,7 +2210,7 @@ for _old, _new in [
 html = html.replace('#dfc888', '#ffffff')
 html = html.replace('#DFC888', '#ffffff')
 
-# Refined Preloader: slightly slower, graceful Swiss reveal (~1.15s) on ultra-light grey #f8f8f8
+# Refined Preloader: graceful Swiss reveal (~1.15s) -> architectural upward curtain swipe + staggered Hero entrance
 refined_preloader_block = """<style id="silverpine-custom-preloader-css">
   #silverpine-custom-preloader {
     position: fixed !important;
@@ -2218,21 +2219,105 @@ refined_preloader_block = """<style id="silverpine-custom-preloader-css">
     width: 100vw !important;
     height: 100vh !important;
     z-index: 999999999 !important;
-    background: radial-gradient(circle at center, #ffffff 0%, #f8f8f8 100%) !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%) !important;
+    border-bottom: 1px solid #e6e6e6 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1), transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(0%) !important;
+    will-change: transform !important;
+    transition: transform 0.88s cubic-bezier(0.76, 0, 0.24, 1) !important;
     pointer-events: all;
   }
 
+  #silverpine-custom-preloader .sp-wrapper {
+    transition: opacity 0.42s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
   #silverpine-custom-preloader.sp-dismiss {
-    opacity: 0 !important;
-    transform: translateY(-8px) scale(1.01) !important;
+    transform: translateY(-104%) !important;
     pointer-events: none !important;
-    visibility: hidden !important;
+  }
+
+  #silverpine-custom-preloader.sp-dismiss .sp-wrapper {
+    opacity: 0 !important;
+    transform: translateY(-22px) scale(0.98) !important;
+  }
+
+  /* Choreographed Gradual Home Hero Entrance (triggered as curtain lifts) */
+  body:not(.sp-hero-ready) .sp-springs-hero-video {
+    transform: scale(1.09) !important;
+  }
+  body.sp-hero-ready .sp-springs-hero-video {
+    transform: scale(1.01) !important;
+    transition: transform 1.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  body:not(.sp-hero-ready) #spSpringsHeader {
+    opacity: 0 !important;
+    transform: translateY(-12px) !important;
+  }
+  body.sp-hero-ready #spSpringsHeader {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+                color 0.45s cubic-bezier(0.25, 0.74, 0.22, 0.99) !important;
+  }
+
+  body:not(.sp-hero-ready) .sp-springs-hero-desc {
+    opacity: 0 !important;
+    transform: translateY(24px) !important;
+  }
+  body.sp-hero-ready .sp-springs-hero-desc {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+                transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.28s !important;
+  }
+
+  body:not(.sp-hero-ready) .sp-springs-hero-links {
+    opacity: 0 !important;
+    transform: translateY(20px) !important;
+  }
+  body.sp-hero-ready .sp-springs-hero-links {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.44s,
+                transform 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.44s !important;
+  }
+
+  body:not(.sp-hero-ready) .sp-springs-hero-heading {
+    opacity: 0 !important;
+    transform: translateY(32px) !important;
+  }
+  body.sp-hero-ready .sp-springs-hero-heading {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.52s,
+                transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.52s !important;
+  }
+
+  body:not(.sp-hero-ready) .sp-springs-hero-scroll-btn {
+    opacity: 0 !important;
+    transform: translateY(14px) !important;
+  }
+  body.sp-hero-ready .sp-springs-hero-scroll-btn {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.72s,
+                transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.72s !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body:not(.sp-hero-ready) .sp-springs-hero-desc,
+    body:not(.sp-hero-ready) .sp-springs-hero-links,
+    body:not(.sp-hero-ready) .sp-springs-hero-heading,
+    body:not(.sp-hero-ready) .sp-springs-hero-scroll-btn,
+    body:not(.sp-hero-ready) #spSpringsHeader {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 
   .sp-wrapper {
@@ -2310,6 +2395,16 @@ refined_preloader_block = """<style id="silverpine-custom-preloader-css">
   var startTime = Date.now();
   var minDuration = 1150;
 
+  // If arriving via internal page swipe transition, let the page curtain handle reveal immediately
+  var fromInternalSwipe = false;
+  try { fromInternalSwipe = sessionStorage.getItem('sp_page_swipe') === '1'; } catch (e) {}
+
+  if (fromInternalSwipe) {
+    var pre = document.getElementById('silverpine-custom-preloader');
+    if (pre && pre.parentNode) pre.parentNode.removeChild(pre);
+    return;
+  }
+
   function dismissPreloader() {
     var preloader = document.getElementById('silverpine-custom-preloader');
     if (!preloader || preloader.dataset.dismissed) return;
@@ -2320,11 +2415,12 @@ refined_preloader_block = """<style id="silverpine-custom-preloader-css">
 
     setTimeout(function() {
       preloader.classList.add('sp-dismiss');
+      document.body.classList.add('sp-hero-ready');
       setTimeout(function() {
         if (preloader.parentNode) {
           preloader.parentNode.removeChild(preloader);
         }
-      }, 650);
+      }, 940);
     }, remaining);
   }
 
