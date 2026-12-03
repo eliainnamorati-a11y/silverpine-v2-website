@@ -562,7 +562,7 @@
        ======================================================================== */
     .sp-wwd-scroll-track {
       position: relative;
-      height: 200vh;
+      height: 215vh;
       background-color: var(--sp-white);
       border-bottom: 1px solid var(--sp-hairline);
     }
@@ -600,9 +600,11 @@
       left: 50%;
       width: 2px;
       margin-left: -0.5px;
-      height: calc(var(--wwd-progress, 0.36) * 100%);
+      height: 100%;
       background-color: var(--sp-ink);
-      transition: height 0.14s ease-out;
+      transform-origin: top center;
+      transform: scaleY(var(--wwd-progress, 0.36));
+      will-change: transform;
     }
 
     .sp-wwd-diag-svg {
@@ -687,21 +689,32 @@
     .sp-wwd-desc-stage {
       position: relative;
       width: 100%;
-      min-height: 138px;
+      min-height: 148px;
     }
 
     .sp-wwd-desc-panel {
-      display: none;
-      animation: spWwdFade 0.45s cubic-bezier(0.25, 0.74, 0.22, 0.99) forwards;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 10px, 0);
+      pointer-events: none;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0s linear 0.55s;
+      will-change: opacity, transform;
     }
 
     .sp-wwd-desc-panel.is-active {
-      display: block;
-    }
-
-    @keyframes spWwdFade {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+                  visibility 0s linear 0s;
     }
 
     .sp-wwd-desc-panel p {
@@ -2066,12 +2079,12 @@ body.sp-menu-locked [class*="cookie"] {
   box-sizing: border-box !important;
 }
 
-/* Top Aligned Architectural Headings Row */
+/* Aligned Architectural Headings Row (Below Top Expanding Line) */
 .sp-footer-head-row {
   display: grid !important;
   grid-template-columns: 2fr 1fr 1fr 1.5fr !important;
   gap: clamp(24px, 4vw, 60px) !important;
-  padding-bottom: 20px !important;
+  padding: 32px 0 22px 0 !important;
   align-items: end !important;
 }
 
@@ -2117,8 +2130,8 @@ body.sp-menu-locked [class*="cookie"] {
   transform-origin: center center !important;
   transform: scaleX(0) !important;
   opacity: 0.45 !important;
-  transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
-              opacity 0.6s ease 0.14s !important;
+  transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+              opacity 0.6s ease 0.06s !important;
   will-change: transform, opacity !important;
 }
 
@@ -2141,7 +2154,7 @@ body.sp-menu-locked [class*="cookie"] {
   display: grid !important;
   grid-template-columns: 2fr 1fr 1fr 1.5fr !important;
   gap: clamp(24px, 4vw, 60px) !important;
-  padding: clamp(36px, 4.5vw, 52px) 0 clamp(52px, 6vw, 76px) 0 !important;
+  padding: 0 0 clamp(52px, 6vw, 76px) 0 !important;
   border-bottom: none !important;
 }
 
@@ -2290,7 +2303,7 @@ body.sp-menu-locked [class*="cookie"] {
 
 .sp-original-footer [data-sp-footer-step="1"] {
   transform: translate3d(0, 14px, 0) !important;
-  transition-delay: 0.04s !important;
+  transition-delay: 0.18s !important;
 }
 
 .sp-original-footer [data-sp-footer-step="2"][data-sp-footer-idx="0"] { transition-delay: 0.24s !important; }
@@ -2804,17 +2817,17 @@ body.sp-menu-locked [class*="cookie"] {
 <footer class="sp-original-footer" id="spArchitecturalFooter">
   <div class="sp-footer-container">
 
-    <!-- Step 1: Aligned Top Column Labels -->
+    <!-- Center-Expanding Top Scroll Line -->
+    <div class="sp-footer-line-track" aria-hidden="true">
+      <div class="sp-footer-line is-top" data-sp-footer-line="top"></div>
+    </div>
+
+    <!-- Step 1: Aligned Column Labels Below Top Line -->
     <div class="sp-footer-head-row" aria-hidden="true">
       <span class="sp-footer-col-heading" data-sp-footer-step="1">Silverpine</span>
       <span class="sp-footer-col-heading" data-sp-footer-step="1">Explore</span>
       <span class="sp-footer-col-heading" data-sp-footer-step="1">Projects</span>
       <span class="sp-footer-col-heading" data-sp-footer-step="1">Contact Us</span>
-    </div>
-
-    <!-- Center-Expanding Top Scroll Line -->
-    <div class="sp-footer-line-track" aria-hidden="true">
-      <div class="sp-footer-line is-top" data-sp-footer-line="top"></div>
     </div>
 
     <!-- Step 2: 4-Column Architectural Content Grid -->
@@ -3232,7 +3245,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <!-- About Page Engines: Scroll-Pinned What We Do, Auto-Drawing Architectural Sketch, Adaptive Header -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      // 1. Scroll Reveal Observer
+      // 1. Scroll Reveal Observer (starts smoothly as sections approach the viewport)
       const revealEls = document.querySelectorAll('.sp-reveal');
       if ('IntersectionObserver' in window) {
         const obs = new IntersectionObserver(function (entries) {
@@ -3242,7 +3255,7 @@ document.addEventListener('DOMContentLoaded', function () {
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        }, { threshold: 0.01, rootMargin: '0px 0px 160px 0px' });
         revealEls.forEach(function (el) { obs.observe(el); });
       } else {
         revealEls.forEach(function (el) { el.classList.add('is-visible'); });
@@ -3270,7 +3283,7 @@ document.addEventListener('DOMContentLoaded', function () {
       window.addEventListener('scroll', updateHeaderTheme, { passive: true });
       updateHeaderTheme();
 
-      // 3. Pinned Scroll-Driven "What We Do" Slider (exact Image 2 scroll effect)
+      // 3. Pinned Scroll-Driven "Our Values" Slider (Silky rAF-Lerped Motion)
       const wwdTrack = document.getElementById('what-we-do');
       const wwdProgressEl = document.getElementById('spWwdProgress');
       const wwdTabs = document.querySelectorAll('.sp-wwd-tab');
@@ -3304,7 +3317,7 @@ document.addEventListener('DOMContentLoaded', function () {
           const img = nextSlide.querySelector('img');
           if (img) {
             img.style.transition = 'none';
-            img.style.transform = 'scale(1.1)';
+            img.style.transform = 'scale(1.08)';
           }
 
           void nextSlide.offsetHeight; // Force reflow
@@ -3321,42 +3334,77 @@ document.addEventListener('DOMContentLoaded', function () {
         currentWwd = newIdx;
       }
 
+      let wwdTarget = 0;
+      let wwdSmooth = 0;
+      let wwdRaf = null;
+      let wwdStartFrac = 0.36;
+      let wwdEndFrac = 0.88;
+
+      function measureWwdBounds() {
+        if (!wwdTrack || window.innerWidth <= 1024) return;
+        const stickyEl = wwdTrack.querySelector('.sp-wwd-sticky');
+        if (stickyEl && wwdTabs.length >= 4) {
+          const sRect = stickyEl.getBoundingClientRect();
+          const firstTabRect = wwdTabs[0].getBoundingClientRect();
+          const lastTabRect = wwdTabs[wwdTabs.length - 1].getBoundingClientRect();
+          if (sRect.height > 0) {
+            wwdStartFrac = Math.min(0.6, Math.max(0.2, (firstTabRect.bottom - sRect.top) / sRect.height));
+            wwdEndFrac = Math.min(1, Math.max(wwdStartFrac + 0.1, (lastTabRect.bottom - sRect.top) / sRect.height));
+          }
+        }
+      }
+
+      function applyWwdFrame(p) {
+        if (wwdProgressEl) {
+          const barFrac = wwdStartFrac + p * (wwdEndFrac - wwdStartFrac);
+          wwdProgressEl.style.setProperty('--wwd-progress', barFrac.toFixed(4));
+        }
+        let targetIdx = 0;
+        if (p >= 0.74) targetIdx = 3;
+        else if (p >= 0.49) targetIdx = 2;
+        else if (p >= 0.24) targetIdx = 1;
+        setWwdSlide(targetIdx);
+      }
+
+      function tickWwd() {
+        const diff = wwdTarget - wwdSmooth;
+        if (Math.abs(diff) < 0.001) {
+          wwdSmooth = wwdTarget;
+          applyWwdFrame(wwdSmooth);
+          wwdRaf = null;
+          return;
+        }
+        wwdSmooth += diff * 0.14;
+        applyWwdFrame(wwdSmooth);
+        wwdRaf = requestAnimationFrame(tickWwd);
+      }
+
       function updateWwdScroll() {
         if (!wwdTrack || window.innerWidth <= 1024) return;
         const rect = wwdTrack.getBoundingClientRect();
         const scrollable = rect.height - window.innerHeight;
         if (scrollable <= 0) return;
 
-        const rawProgress = Math.min(1, Math.max(0, -rect.top / scrollable));
-
-        // Align progress bar directly to Integrity row on arrival, then track cleanly through Responsibility
-        if (wwdProgressEl) {
-          let startFrac = 0.36;
-          let endFrac = 0.88;
-          const stickyEl = wwdTrack.querySelector('.sp-wwd-sticky');
-          if (stickyEl && wwdTabs.length >= 4) {
-            const sRect = stickyEl.getBoundingClientRect();
-            const firstTabRect = wwdTabs[0].getBoundingClientRect();
-            const lastTabRect = wwdTabs[wwdTabs.length - 1].getBoundingClientRect();
-            if (sRect.height > 0) {
-              startFrac = Math.min(0.6, Math.max(0.2, (firstTabRect.bottom - sRect.top) / sRect.height));
-              endFrac = Math.min(1, Math.max(startFrac + 0.1, (lastTabRect.bottom - sRect.top) / sRect.height));
-            }
-          }
-          const barFrac = startFrac + rawProgress * (endFrac - startFrac);
-          wwdProgressEl.style.setProperty('--wwd-progress', barFrac.toFixed(4));
+        wwdTarget = Math.min(1, Math.max(0, -rect.top / scrollable));
+        if (!wwdRaf) {
+          wwdRaf = requestAnimationFrame(tickWwd);
         }
+      }
 
-        let targetIdx = 0;
-        if (rawProgress >= 0.72) targetIdx = 3;
-        else if (rawProgress >= 0.44) targetIdx = 2;
-        else if (rawProgress >= 0.18) targetIdx = 1;
-        setWwdSlide(targetIdx);
+      measureWwdBounds();
+      if (wwdTrack && window.innerWidth > 1024) {
+        const rect0 = wwdTrack.getBoundingClientRect();
+        const scrollable0 = Math.max(1, rect0.height - window.innerHeight);
+        wwdTarget = Math.min(1, Math.max(0, -rect0.top / scrollable0));
+        wwdSmooth = wwdTarget;
+        applyWwdFrame(wwdSmooth);
       }
 
       window.addEventListener('scroll', updateWwdScroll, { passive: true });
-      window.addEventListener('resize', updateWwdScroll, { passive: true });
-      updateWwdScroll();
+      window.addEventListener('resize', function () {
+        measureWwdBounds();
+        updateWwdScroll();
+      }, { passive: true });
 
       // Clicking any right-side title smoothly scrolls directly to that slide (or switches immediately on mobile)
       wwdTabs.forEach(function (tab) {
@@ -3367,7 +3415,7 @@ document.addEventListener('DOMContentLoaded', function () {
           } else if (wwdTrack) {
             const trackTop = wwdTrack.getBoundingClientRect().top + window.scrollY;
             const scrollable = wwdTrack.offsetHeight - window.innerHeight;
-            const targetFractions = [0.02, 0.30, 0.58, 0.88];
+            const targetFractions = [0.02, 0.34, 0.60, 0.88];
             window.scrollTo({
               top: trackTop + scrollable * targetFractions[idx],
               behavior: 'smooth'
@@ -3376,22 +3424,26 @@ document.addEventListener('DOMContentLoaded', function () {
         });
       });
 
-      // 4. Exact Hand-Drawn Architectural Sketch Draw-In Effect on Scroll Into View
+      // 4. Hand-Drawn Architectural Sketch Draw-In Effect (triggers early as Our History approaches view!)
       const sketchVideo = document.getElementById('spHistorySketchVideo');
       const historySec = document.getElementById('our-history');
       if (sketchVideo && historySec && 'IntersectionObserver' in window) {
         let hasPlayed = false;
+        const startSketch = function () {
+          if (hasPlayed) return;
+          hasPlayed = true;
+          sketchVideo.currentTime = 0;
+          try { sketchVideo.playbackRate = 1.25; } catch (e) {}
+          sketchVideo.play().catch(function () {});
+        };
         const sketchObs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              if (!hasPlayed) {
-                hasPlayed = true;
-                sketchVideo.currentTime = 0;
-                sketchVideo.play().catch(function () {});
-              }
+              startSketch();
+              sketchObs.unobserve(historySec);
             }
           });
-        }, { threshold: 0.25 });
+        }, { threshold: 0.01, rootMargin: '0px 0px 320px 0px' });
         sketchObs.observe(historySec);
       }
       // 5. Scroll-Scrubbed Word-by-Word Reveal for Founder Quote (#founder-quote)

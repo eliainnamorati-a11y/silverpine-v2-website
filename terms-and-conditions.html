@@ -396,17 +396,17 @@ header.et-l--header .et_pb_menu__logo > img {
 <footer class="sp-original-footer" id="spArchitecturalFooter">
   <div class="sp-footer-container">
 
-    <!-- Step 1: Aligned Top Column Labels -->
+    <!-- Center-Expanding Top Scroll Line -->
+    <div class="sp-footer-line-track" aria-hidden="true">
+      <div class="sp-footer-line is-top" data-sp-footer-line="top"></div>
+    </div>
+
+    <!-- Step 1: Aligned Column Labels Below Top Line -->
     <div class="sp-footer-head-row" aria-hidden="true">
       <span class="sp-footer-col-heading" data-sp-footer-step="1">Silverpine</span>
       <span class="sp-footer-col-heading" data-sp-footer-step="1">Explore</span>
       <span class="sp-footer-col-heading" data-sp-footer-step="1">Projects</span>
       <span class="sp-footer-col-heading" data-sp-footer-step="1">Contact Us</span>
-    </div>
-
-    <!-- Center-Expanding Top Scroll Line -->
-    <div class="sp-footer-line-track" aria-hidden="true">
-      <div class="sp-footer-line is-top" data-sp-footer-line="top"></div>
     </div>
 
     <!-- Step 2: 4-Column Architectural Content Grid -->
@@ -1200,12 +1200,12 @@ body.sp-menu-locked [class*="cookie"] {
   box-sizing: border-box !important;
 }
 
-/* Top Aligned Architectural Headings Row */
+/* Aligned Architectural Headings Row (Below Top Expanding Line) */
 .sp-footer-head-row {
   display: grid !important;
   grid-template-columns: 2fr 1fr 1fr 1.5fr !important;
   gap: clamp(24px, 4vw, 60px) !important;
-  padding-bottom: 20px !important;
+  padding: 32px 0 22px 0 !important;
   align-items: end !important;
 }
 
@@ -1251,8 +1251,8 @@ body.sp-menu-locked [class*="cookie"] {
   transform-origin: center center !important;
   transform: scaleX(0) !important;
   opacity: 0.45 !important;
-  transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
-              opacity 0.6s ease 0.14s !important;
+  transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+              opacity 0.6s ease 0.06s !important;
   will-change: transform, opacity !important;
 }
 
@@ -1275,7 +1275,7 @@ body.sp-menu-locked [class*="cookie"] {
   display: grid !important;
   grid-template-columns: 2fr 1fr 1fr 1.5fr !important;
   gap: clamp(24px, 4vw, 60px) !important;
-  padding: clamp(36px, 4.5vw, 52px) 0 clamp(52px, 6vw, 76px) 0 !important;
+  padding: 0 0 clamp(52px, 6vw, 76px) 0 !important;
   border-bottom: none !important;
 }
 
@@ -1424,7 +1424,7 @@ body.sp-menu-locked [class*="cookie"] {
 
 .sp-original-footer [data-sp-footer-step="1"] {
   transform: translate3d(0, 14px, 0) !important;
-  transition-delay: 0.04s !important;
+  transition-delay: 0.18s !important;
 }
 
 .sp-original-footer [data-sp-footer-step="2"][data-sp-footer-idx="0"] { transition-delay: 0.24s !important; }
