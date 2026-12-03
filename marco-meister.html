@@ -1420,6 +1420,198 @@ body.sp-menu-locked [class*="cookie"] {
 
 
   </style>
+
+  <style id="sp-mobile-polish-css">
+/* ==========================================================================
+   SILVERPINE UNIFIED TYPOGRAPHY + MOBILE GLOBE LANGUAGE MENU + MOBILE POLISH
+   ========================================================================== */
+button, input, textarea, select {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Mobile Globe Language Trigger (hidden on desktop, clean icon on mobile) */
+.sp-hdr-lang-globe {
+  display: none !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 6px 0 6px 8px !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: inherit !important;
+  transition: opacity 0.25s ease !important;
+}
+.sp-hdr-lang-globe:hover {
+  opacity: 0.65 !important;
+}
+.sp-hdr-lang-globe svg {
+  width: 20px !important;
+  height: 20px !important;
+  display: block !important;
+}
+
+/* Off-Screen Mobile Language Menu (Matches #sp-offscreen-menu charcoal aesthetic) */
+.sp-mobile-lang-menu {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10050 !important;
+  background-color: #262626 !important;
+  color: #ffffff !important;
+  display: none;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  opacity: 0 !important;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  padding: 28px 24px !important;
+  box-sizing: border-box !important;
+}
+.sp-mobile-lang-menu.is-open {
+  opacity: 1 !important;
+}
+.sp-mobile-lang-top {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr !important;
+  align-items: center !important;
+  padding: 22px 24px !important;
+}
+.sp-mobile-lang-close {
+  justify-self: start !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 6px 0 !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  cursor: pointer !important;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+}
+.sp-mobile-lang-close svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+}
+.sp-mobile-lang-logo {
+  height: 22px !important;
+  width: auto !important;
+  filter: brightness(1.18) !important;
+  display: block !important;
+}
+.sp-mobile-lang-body {
+  width: 100% !important;
+  max-width: 340px !important;
+  margin: 0 auto !important;
+}
+.sp-mobile-lang-kicker {
+  display: block !important;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.48) !important;
+  margin-bottom: 24px !important;
+}
+.sp-mobile-lang-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+.sp-mobile-lang-list li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+.sp-mobile-lang-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 22px 0 !important;
+  font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
+  font-size: 30px !important;
+  font-weight: 300 !important;
+  color: rgba(255, 255, 255, 0.54) !important;
+  text-decoration: none !important;
+  transition: color 0.25s ease, transform 0.25s ease !important;
+}
+.sp-mobile-lang-item.is-active,
+.sp-mobile-lang-item:hover {
+  color: #ffffff !important;
+}
+.sp-mobile-lang-code {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+.sp-mobile-lang-item.is-active .sp-mobile-lang-code {
+  color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+  #spSpringsHeader .sp-hdr-right .sp-hdr-langs,
+  .sp-hdr-langs {
+    display: none !important;
+  }
+  #spSpringsHeader .sp-hdr-right .sp-hdr-lang-globe,
+  .sp-hdr-lang-globe {
+    display: inline-flex !important;
+  }
+  .sp-hdr-content {
+    padding: 18px 20px !important;
+  }
+  .sp-springs-header.is-collapsed .sp-hdr-content {
+    padding: 12px 20px !important;
+  }
+  .sp-hdr-brand {
+    min-width: 0 !important;
+    height: 28px !important;
+  }
+  .sp-hdr-logo-full {
+    height: 22px !important;
+    min-height: 22px !important;
+    max-height: 22px !important;
+  }
+  .sp-hdr-menu-label {
+    display: none !important;
+  }
+  .sp-hdr-menu-icon svg {
+    width: 26px !important;
+  }
+  /* Crisp, balanced mobile section spacing across all pages */
+  .sp-land-intro,
+  .sp-land-advantages,
+  .sp-land-criteria,
+  .sp-land-form-section,
+  .sp-land-faq,
+  .sp-contact-intro,
+  .sp-contact-form-section,
+  .sp-contact-land-bridge,
+  .sp-hq-section,
+  .sp-vaud-intro {
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+  }
+  .sp-inquiry-closer {
+    padding: 64px 0 !important;
+  }
+  .sp-original-footer {
+    padding: 52px 0 32px 0 !important;
+  }
+}
+
+  </style>
 </head>
 <body>
 
@@ -1469,9 +1661,118 @@ body.sp-menu-locked [class*="cookie"] {
           <span class="sp-hdr-lang-sep">|</span>
           <a href="de/marco-meister.html" class="sp-hdr-lang" title="Deutsch">DE</a>
         </div>
+      
+        <button type="button" class="sp-hdr-lang-globe" id="spMobileLangBtn" aria-label="Select language" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse>
+            <line x1="2.8" y1="9" x2="21.2" y2="9"></line>
+            <line x1="2.8" y1="15" x2="21.2" y2="15"></line>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
+<!-- MOBILE OFF-SCREEN LANGUAGE MENU -->
+<div id="sp-mobile-lang-menu" class="sp-mobile-lang-menu" aria-hidden="true" role="dialog" aria-label="Language selection">
+  <div class="sp-mobile-lang-top">
+    <button type="button" class="sp-mobile-lang-close" id="spMobileLangClose" aria-label="Close language menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+        <line x1="4" y1="4" x2="20" y2="20"></line>
+        <line x1="20" y1="4" x2="4" y2="20"></line>
+      </svg>
+      <span>Close</span>
+    </button>
+    <img src="assets/images/Silverpine-logo.webp" alt="Silverpine" class="sp-mobile-lang-logo" />
+    <span></span>
+  </div>
+  <div class="sp-mobile-lang-body">
+    <span class="sp-mobile-lang-kicker">Language</span>
+    <ul class="sp-mobile-lang-list">
+      <li>
+        <a href="#" class="sp-mobile-lang-item is-active" data-sp-lang-current="true">
+          <span>English</span>
+          <span class="sp-mobile-lang-code">EN</span>
+        </a>
+      </li>
+      <li>
+        <a href="fr/marco-meister.html" class="sp-mobile-lang-item">
+          <span>Fran&ccedil;ais</span>
+          <span class="sp-mobile-lang-code">FR</span>
+        </a>
+      </li>
+      <li>
+        <a href="de/marco-meister.html" class="sp-mobile-lang-item">
+          <span>Deutsch</span>
+          <span class="sp-mobile-lang-code">DE</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+<script id="sp-mobile-lang-script">
+(function () {
+  function initMobileLang() {
+    var btn = document.getElementById('spMobileLangBtn');
+    var modal = document.getElementById('sp-mobile-lang-menu');
+    var closeBtn = document.getElementById('spMobileLangClose');
+    if (!btn || !modal) return;
+
+    function openLang() {
+      modal.style.display = 'flex';
+      void modal.offsetHeight;
+      requestAnimationFrame(function () {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        btn.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('sp-menu-locked');
+      });
+    }
+
+    function closeLang() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('sp-menu-locked');
+      setTimeout(function () {
+        if (!modal.classList.contains('is-open')) {
+          modal.style.display = 'none';
+        }
+      }, 430);
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      openLang();
+    });
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        closeLang();
+      });
+    }
+    var curLink = modal.querySelector('[data-sp-lang-current="true"]');
+    if (curLink) {
+      curLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        closeLang();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeLang();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMobileLang);
+  } else {
+    initMobileLang();
+  }
+})();
+</script>
 
   
 <!-- SPRINGS.ESTATE-STYLE LUXURY OFF-SCREEN MENU (FULL SCREEN BLEED) -->
@@ -1634,7 +1935,7 @@ body.sp-menu-locked [class*="cookie"] {
 
     <!-- Step 1: Aligned Column Labels Below Top Line -->
     <div class="sp-footer-head-row" aria-hidden="true">
-      <span class="sp-footer-col-heading" data-sp-footer-step="1">Silverpine</span>
+      <span class="sp-footer-col-heading" aria-hidden="true"></span>
       <span class="sp-footer-col-heading" data-sp-footer-step="1">Explore</span>
       <span class="sp-footer-col-heading" data-sp-footer-step="1">Projects</span>
       <span class="sp-footer-col-heading" data-sp-footer-step="1">Contact Us</span>
@@ -1648,9 +1949,6 @@ body.sp-menu-locked [class*="cookie"] {
         <a href="index.html" class="sp-footer-logo-link" aria-label="Silverpine Home">
           <img src="assets/images/Silverpine-NLfooter.png" alt="Silverpine AG" class="sp-footer-logo-img" width="204" height="26" />
         </a>
-        <p class="sp-footer-brand-desc">
-          Creating enduring architectural landmarks in Switzerland. Dedicated to uncompromising craftsmanship, timeless design, and iconic alpine and lakefront spaces.
-        </p>
         <div class="sp-footer-social-row">
           <a href="https://www.linkedin.com/company/silverpine-real-estate/" class="sp-footer-social-link" target="_blank" rel="noopener" aria-label="Follow Silverpine on LinkedIn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
