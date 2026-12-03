@@ -293,7 +293,7 @@ header.et-l--header .et_pb_menu__logo > img {
     justify-content: center !important;
     transform: translateY(0%) !important;
     will-change: transform !important;
-    transition: transform 0.88s cubic-bezier(0.76, 0, 0.24, 1) !important;
+    transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1) !important;
     pointer-events: all;
   }
 
@@ -460,15 +460,20 @@ header.et-l--header .et_pb_menu__logo > img {
 <script id="silverpine-custom-preloader-js">
 (function() {
   var startTime = Date.now();
-  var minDuration = 1150;
+  var minDuration = 1050;
 
-  // If arriving via internal page swipe transition, let the page curtain handle reveal immediately
+  // If arriving via internal page swipe transition, hide preloader BEFORE first paint so it never blocks or freezes
   var fromInternalSwipe = false;
   try { fromInternalSwipe = sessionStorage.getItem('sp_page_swipe') === '1'; } catch (e) {}
 
   if (fromInternalSwipe) {
-    var pre = document.getElementById('silverpine-custom-preloader');
-    if (pre && pre.parentNode) pre.parentNode.removeChild(pre);
+    var hideStyle = document.createElement('style');
+    hideStyle.textContent = '#silverpine-custom-preloader { display: none !important; }';
+    document.head.appendChild(hideStyle);
+    document.addEventListener('DOMContentLoaded', function() {
+      var pre = document.getElementById('silverpine-custom-preloader');
+      if (pre && pre.parentNode) pre.parentNode.removeChild(pre);
+    });
     return;
   }
 
@@ -487,17 +492,19 @@ header.et-l--header .et_pb_menu__logo > img {
         if (preloader.parentNode) {
           preloader.parentNode.removeChild(preloader);
         }
-      }, 940);
+      }, 720);
     }, remaining);
   }
 
-  if (document.readyState === 'complete') {
+  // Dismiss on DOMContentLoaded rather than waiting for background MP4 videos on window.load
+  if (document.readyState !== 'loading') {
     dismissPreloader();
   } else {
-    window.addEventListener('load', dismissPreloader);
+    document.addEventListener('DOMContentLoaded', dismissPreloader);
   }
 
-  setTimeout(dismissPreloader, 2600);
+  // Hard safety fallback
+  setTimeout(dismissPreloader, 1400);
 })();
 </script>
 
