@@ -1118,16 +1118,17 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 /* ==========================================================================
-   ORIGINAL SILVERPINE WEBSITE FOOTER
+   ORIGINAL SILVERPINE WEBSITE FOOTER (ELYSE-INSPIRED SCROLL LINE REVEAL)
    ========================================================================== */
 .sp-original-footer {
-  background-color: #2d2d2d !important;
+  background-color: #1f201f !important;
   color: #d8d8d8 !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-  padding: 80px 0 36px 0 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  padding: clamp(72px, 8vw, 108px) 0 36px 0 !important;
+  border-top: none !important;
   position: relative !important;
   z-index: 10 !important;
+  overflow: hidden !important;
 }
 
 .sp-original-footer .sp-footer-container {
@@ -1137,12 +1138,66 @@ body.sp-menu-locked [class*="cookie"] {
   box-sizing: border-box !important;
 }
 
+/* Top Aligned Architectural Headings Row */
+.sp-footer-head-row {
+  display: grid !important;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr !important;
+  gap: clamp(24px, 4vw, 60px) !important;
+  padding-bottom: 20px !important;
+  align-items: end !important;
+}
+
+.sp-footer-col-heading {
+  font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
+  font-size: 18px !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  color: rgba(255, 255, 255, 0.52) !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+  display: block !important;
+}
+
+.sp-footer-mobile-heading {
+  display: none !important;
+  font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
+  font-size: 18px !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  color: rgba(255, 255, 255, 0.56) !important;
+  margin: 0 0 18px 0 !important;
+  line-height: 1.2 !important;
+}
+
+/* Center-Expanding Scroll-Scrubbed Architectural Hairlines */
+.sp-footer-line-track {
+  position: relative !important;
+  width: 100% !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+.sp-footer-line {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 1px !important;
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  transform-origin: center center !important;
+  transform: scaleX(0);
+  will-change: transform !important;
+}
+
+/* Main 4-Column Footer Body Grid */
 .sp-original-footer .sp-footer-grid {
   display: grid !important;
   grid-template-columns: 2fr 1fr 1fr 1.5fr !important;
   gap: clamp(24px, 4vw, 60px) !important;
-  padding-bottom: 60px !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: clamp(36px, 4.5vw, 52px) 0 clamp(52px, 6vw, 76px) 0 !important;
+  border-bottom: none !important;
 }
 
 .sp-footer-brand-col {
@@ -1152,18 +1207,24 @@ body.sp-menu-locked [class*="cookie"] {
   gap: 24px !important;
 }
 
+.sp-footer-logo-link {
+  display: inline-block !important;
+  text-decoration: none !important;
+}
+
 .sp-footer-logo-img {
-  width: 210px !important;
+  width: 204px !important;
   height: auto !important;
   display: block !important;
-  filter: brightness(1.2) !important;
+  filter: brightness(1.22) !important;
 }
 
 .sp-footer-brand-desc {
-  font-size: 14px !important;
-  line-height: 1.7 !important;
-  color: #b8b8b8 !important;
-  max-width: 320px !important;
+  font-size: 13.5px !important;
+  font-weight: 300 !important;
+  line-height: 1.75 !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  max-width: 340px !important;
   margin: 0 !important;
 }
 
@@ -1173,10 +1234,10 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-footer-social-link {
-  width: 40px !important;
-  height: 40px !important;
+  width: 38px !important;
+  height: 38px !important;
   border-radius: 50% !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1188,18 +1249,8 @@ body.sp-menu-locked [class*="cookie"] {
 .sp-footer-social-link:hover {
   background-color: #ffffff !important;
   border-color: #ffffff !important;
-  color: #2d2d2d !important;
+  color: #1f201f !important;
   transform: translateY(-2px) !important;
-}
-
-.sp-footer-col h3 {
-  font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
-  font-size: 18px !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.02em !important;
-  text-transform: none !important;
-  color: #ffffff !important;
-  margin: 0 0 22px 0 !important;
 }
 
 .sp-footer-nav-list {
@@ -1208,12 +1259,13 @@ body.sp-menu-locked [class*="cookie"] {
   margin: 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 12px !important;
+  gap: 13px !important;
 }
 
 .sp-footer-nav-list a {
-  font-size: 14px !important;
-  color: #cccccc !important;
+  font-size: 13.5px !important;
+  font-weight: 300 !important;
+  color: rgba(255, 255, 255, 0.78) !important;
   text-decoration: none !important;
   transition: color 0.25s ease, transform 0.25s ease !important;
   display: inline-block !important;
@@ -1224,34 +1276,51 @@ body.sp-menu-locked [class*="cookie"] {
   transform: translateX(4px) !important;
 }
 
-.sp-footer-address-block p {
-  font-size: 14px !important;
-  line-height: 1.7 !important;
-  color: #cccccc !important;
-  margin: 0 0 16px 0 !important;
+.sp-footer-contact-links {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  margin-bottom: 22px !important;
 }
 
-.sp-footer-address-block a {
-  color: #cccccc !important;
-  text-decoration: none !important;
-  transition: color 0.25s ease !important;
-}
-
-.sp-footer-address-block a:hover {
+.sp-footer-contact-serif {
+  font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
+  font-size: clamp(19px, 1.55vw, 23px) !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.01em !important;
   color: #ffffff !important;
+  text-decoration: none !important;
+  line-height: 1.3 !important;
+  transition: opacity 0.25s ease, transform 0.25s ease !important;
+  display: inline-block !important;
+}
+
+.sp-footer-contact-serif:hover {
+  opacity: 0.72 !important;
+  transform: translateX(3px) !important;
+}
+
+.sp-footer-address-block p {
+  font-size: 13.5px !important;
+  font-weight: 300 !important;
+  line-height: 1.75 !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  margin: 0 !important;
 }
 
 .sp-footer-bottom-bar {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding-top: 32px !important;
-  font-size: 13px !important;
-  color: #9a9a9a !important;
+  padding-top: 28px !important;
+  font-size: 12.5px !important;
+  font-weight: 300 !important;
+  color: rgba(255, 255, 255, 0.48) !important;
 }
 
 .sp-footer-bottom-bar a {
-  color: #b8b8b8 !important;
+  color: rgba(255, 255, 255, 0.58) !important;
   text-decoration: none !important;
   transition: color 0.25s ease !important;
 }
@@ -1265,9 +1334,21 @@ body.sp-menu-locked [class*="cookie"] {
   gap: 24px !important;
 }
 
+/* Scroll-linked motion preparation */
+.sp-original-footer [data-sp-footer-step] {
+  will-change: transform, opacity !important;
+}
+
 @media (max-width: 900px) {
+  .sp-footer-head-row {
+    display: none !important;
+  }
+  .sp-footer-mobile-heading {
+    display: block !important;
+  }
   .sp-original-footer .sp-footer-grid {
     grid-template-columns: 1fr 1fr !important;
+    padding: 36px 0 44px 0 !important;
   }
 }
 
@@ -1489,26 +1570,41 @@ body.sp-menu-locked [class*="cookie"] {
 
   
 <!-- AUTHENTIC ORIGINAL SILVERPINE WEBSITE FOOTER -->
-<footer class="sp-original-footer">
+<footer class="sp-original-footer" id="spArchitecturalFooter">
   <div class="sp-footer-container">
+
+    <!-- Step 1: Aligned Top Column Labels -->
+    <div class="sp-footer-head-row" aria-hidden="true">
+      <span class="sp-footer-col-heading" data-sp-footer-step="1">Silverpine</span>
+      <span class="sp-footer-col-heading" data-sp-footer-step="1">Explore</span>
+      <span class="sp-footer-col-heading" data-sp-footer-step="1">Projects</span>
+      <span class="sp-footer-col-heading" data-sp-footer-step="1">Contact Us</span>
+    </div>
+
+    <!-- Center-Expanding Top Scroll Line -->
+    <div class="sp-footer-line-track" aria-hidden="true">
+      <div class="sp-footer-line is-top" data-sp-footer-line="top"></div>
+    </div>
+
+    <!-- Step 2: 4-Column Architectural Content Grid -->
     <div class="sp-footer-grid">
-      
+
       <!-- Brand & Social -->
-      <div class="sp-footer-brand-col">
+      <div class="sp-footer-brand-col" data-sp-footer-step="2" data-sp-footer-idx="0">
         <a href="index.html" class="sp-footer-logo-link" aria-label="Silverpine Home">
-          <img src="assets/images/Silverpine-NLfooter.png" alt="Silverpine AG" class="sp-footer-logo-img" width="180" height="23" />
+          <img src="assets/images/Silverpine-NLfooter.png" alt="Silverpine AG" class="sp-footer-logo-img" width="204" height="26" />
         </a>
         <p class="sp-footer-brand-desc">
           Creating enduring architectural landmarks in Switzerland. Dedicated to uncompromising craftsmanship, timeless design, and iconic alpine and lakefront spaces.
         </p>
         <div class="sp-footer-social-row">
           <a href="https://www.linkedin.com/company/silverpine-real-estate/" class="sp-footer-social-link" target="_blank" rel="noopener" aria-label="Follow Silverpine on LinkedIn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
             </svg>
           </a>
           <a href="https://www.instagram.com/silverpine.group" class="sp-footer-social-link" target="_blank" rel="noopener" aria-label="Follow Silverpine on Instagram">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -1516,10 +1612,10 @@ body.sp-menu-locked [class*="cookie"] {
           </a>
         </div>
       </div>
-      
+
       <!-- Explore -->
-      <div class="sp-footer-col">
-        <h3>Explore</h3>
+      <div class="sp-footer-col" data-sp-footer-step="2" data-sp-footer-idx="1">
+        <h3 class="sp-footer-mobile-heading">Explore</h3>
         <ul class="sp-footer-nav-list">
           <li><a href="index.html">Home</a></li>
           <li><a href="about-us.html">About Us</a></li>
@@ -1528,38 +1624,43 @@ body.sp-menu-locked [class*="cookie"] {
           <li><a href="contact-us.html">Contact Us</a></li>
         </ul>
       </div>
-      
+
       <!-- Projects -->
-      <div class="sp-footer-col">
-        <h3>Projects</h3>
+      <div class="sp-footer-col" data-sp-footer-step="2" data-sp-footer-idx="2">
+        <h3 class="sp-footer-mobile-heading">Projects</h3>
         <ul class="sp-footer-nav-list">
           <li><a href="domaine-de-bellevue.html">Domaine de Bellevue</a></li>
           <li><a href="villas-de-vallon.html">Villas du Vallon</a></li>
           <li><a href="new-developments-vaud.html">Vaud Developments</a></li>
         </ul>
       </div>
-      
+
       <!-- Contact -->
-      <div class="sp-footer-col">
-        <h3>Contact Us</h3>
+      <div class="sp-footer-col" data-sp-footer-step="2" data-sp-footer-idx="3">
+        <h3 class="sp-footer-mobile-heading">Contact Us</h3>
+        <div class="sp-footer-contact-links">
+          <a href="mailto:sales@silverpine.ch" class="sp-footer-contact-serif">sales@silverpine.ch</a>
+          <a href="tel:+41793954958" class="sp-footer-contact-serif">+41 79 395 49 58</a>
+        </div>
         <div class="sp-footer-address-block">
           <p>
             Silverpine AG<br />
-            Bürgenstockstrasse 52<br />
-            CH - 6373 Ennetbürgen
-          </p>
-          <p>
-            <a href="tel:+41793954958">+41 79 395 49 58</a><br />
-            <a href="mailto:sales@silverpine.ch">sales@silverpine.ch</a>
+            B&uuml;rgenstockstrasse 52<br />
+            CH - 6373 Ennetb&uuml;rgen
           </p>
         </div>
       </div>
-      
+
     </div>
-    
-    <!-- Bottom Legal Bar -->
-    <div class="sp-footer-bottom-bar">
-      <div>Copyright © 2026 Silverpine AG. All rights reserved.</div>
+
+    <!-- Center-Expanding Bottom Scroll Line -->
+    <div class="sp-footer-line-track" aria-hidden="true">
+      <div class="sp-footer-line is-bottom" data-sp-footer-line="bottom"></div>
+    </div>
+
+    <!-- Step 3: Bottom Legal Bar -->
+    <div class="sp-footer-bottom-bar" data-sp-footer-step="3">
+      <div>Copyright &copy; 2026 Silverpine AG. All rights reserved.</div>
       <div class="sp-footer-legal-links">
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms-and-conditions.html">Terms of Use</a>
@@ -1567,6 +1668,110 @@ body.sp-menu-locked [class*="cookie"] {
     </div>
   </div>
 </footer>
+<script id="sp-footer-scroll-script">
+(function () {
+  function initFooterLineScroll() {
+    var footer = document.getElementById('spArchitecturalFooter') || document.querySelector('.sp-original-footer');
+    if (!footer) return;
+
+    var lines = footer.querySelectorAll('[data-sp-footer-line]');
+    var step1 = footer.querySelectorAll('[data-sp-footer-step="1"]');
+    var step2 = footer.querySelectorAll('[data-sp-footer-step="2"]');
+    var step3 = footer.querySelectorAll('[data-sp-footer-step="3"]');
+
+    function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+    function mapRange(val, a, b) { return clamp01((val - a) / (b - a)); }
+
+    function render(p) {
+      var lineProg = easeOutCubic(mapRange(p, 0.06, 0.94));
+      lines.forEach(function (line) {
+        line.style.transform = 'scaleX(' + lineProg.toFixed(4) + ')';
+      });
+
+      var s1 = easeOutCubic(mapRange(p, 0.0, 0.45));
+      step1.forEach(function (el) {
+        el.style.opacity = s1.toFixed(3);
+        el.style.transform = 'translate3d(0,' + ((1 - s1) * 14).toFixed(2) + 'px,0)';
+      });
+
+      step2.forEach(function (el) {
+        var idx = parseInt(el.getAttribute('data-sp-footer-idx') || '0', 10);
+        var start = 0.12 + idx * 0.06;
+        var end = Math.min(0.95, start + 0.56);
+        var s2 = easeOutCubic(mapRange(p, start, end));
+        el.style.opacity = s2.toFixed(3);
+        el.style.transform = 'translate3d(0,' + ((1 - s2) * 22).toFixed(2) + 'px,0)';
+      });
+
+      var s3 = easeOutCubic(mapRange(p, 0.48, 1.0));
+      step3.forEach(function (el) {
+        el.style.opacity = s3.toFixed(3);
+        el.style.transform = 'translate3d(0,' + ((1 - s3) * 14).toFixed(2) + 'px,0)';
+      });
+    }
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      render(1);
+      return;
+    }
+
+    var target = 0;
+    var current = 0;
+    var rafId = null;
+
+    function computeTarget() {
+      var rect = footer.getBoundingClientRect();
+      var vh = window.innerHeight || 900;
+      var scrollY = window.scrollY || window.pageYOffset || 0;
+      var docH = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+
+      if (scrollY + vh >= docH - 6 || rect.bottom <= vh + 4) {
+        return 1;
+      }
+      if (rect.top >= vh) {
+        return 0;
+      }
+      var visible = vh - rect.top;
+      var fullSpan = Math.max(120, Math.min(rect.height, vh * 0.85));
+      return clamp01(visible / fullSpan);
+    }
+
+    function tick() {
+      var diff = target - current;
+      if (Math.abs(diff) < 0.0015) {
+        current = target;
+        render(current);
+        rafId = null;
+        return;
+      }
+      current += diff * 0.14;
+      render(current);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function onScrollOrResize() {
+      target = computeTarget();
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    target = computeTarget();
+    current = target;
+    render(current);
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFooterLineScroll);
+  } else {
+    initFooterLineScroll();
+  }
+})();
+</script>
 
   
 <script id="sp-springs-header-script">
