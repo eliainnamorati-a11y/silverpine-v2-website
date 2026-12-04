@@ -100,7 +100,7 @@
             "name": "What if my land has multiple heirs or complex ownership?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We regularly partner with family offices, estates (hoiries), and legal representatives to resolve cadastral matters and structure clear, equitable settlements for all parties."
+              "text": "We regularly partner with family offices, estates, and legal representatives to resolve cadastral matters and structure clear, equitable settlements for all parties."
             }
           }
         ]
@@ -2296,6 +2296,54 @@ button, input, textarea, select {
 }
 
   </style>
+  <style id="sp-file-upload-css">
+.sp-file-upload-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 12px 14px !important;
+  border: 1px dashed #c8c8c8 !important;
+  background-color: #fafafa !important;
+  cursor: pointer !important;
+  transition: border-color 0.25s ease, background-color 0.25s ease !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.sp-file-upload-box:hover {
+  border-color: #2d2d2d !important;
+  background-color: #f4f4f4 !important;
+}
+.sp-file-upload-box input[type="file"] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+.sp-file-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 7px 14px !important;
+  background-color: #2d2d2d !important;
+  color: #ffffff !important;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  flex-shrink: 0 !important;
+}
+.sp-file-name {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 300 !important;
+  color: #666666 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+</style>
 </head>
 <body class="sp-land-page">
 
@@ -2741,7 +2789,7 @@ button, input, textarea, select {
                  embed snippet (<div> + <script src="https://webforms.pipedrive.com/f/loader">).
                  ============================================================ -->
             <div id="spPipedriveLandAcquisition" class="sp-pipedrive-slot" data-pipedrive-form="land-acquisition">
-              <form id="spLandProposalForm" novalidate>
+              <form id="spLandProposalForm" data-sp-page="Land Acquisition" data-sp-form-type="Land Acquisition Proposal" data-sp-success="Thank you. Your confidential land proposal has been received — our land acquisition desk will respond discreetly." novalidate>
                 <div class="sp-form-row-2">
                   <div class="sp-field">
                     <label for="spLandName">Full Name *</label>
@@ -2751,9 +2799,10 @@ button, input, textarea, select {
                     <label for="spLandRole">Your Capacity *</label>
                     <select id="spLandRole" name="role" required>
                       <option value="Landowner / Seller">Landowner / Property Owner</option>
-                      <option value="Family Office / Estate">Family Office / Estate (Hoirie)</option>
+                      <option value="Family Office / Estate">Family Office / Estate</option>
                       <option value="Broker / Advisor">Real Estate Broker / Advisor</option>
                       <option value="Notary / Legal">Notary / Legal Representative</option>
+                      <option value="Other">Other</option>
                     </select>
                   </div>
                 </div>
@@ -2783,6 +2832,15 @@ button, input, textarea, select {
                 <div class="sp-field">
                   <label for="spLandNotes">Property Overview &amp; Objectives</label>
                   <textarea id="spLandNotes" name="notes" placeholder="Share any relevant details (bare land, existing villa, preferred timeline, NDA request, or target structure)."></textarea>
+                </div>
+
+                <div class="sp-field">
+                  <label for="spLandFile">Optional Document / Site Plan (PDF or PNG)</label>
+                  <label class="sp-file-upload-box" for="spLandFile">
+                    <input type="file" id="spLandFile" name="attachment" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" />
+                    <span class="sp-file-btn">Choose File</span>
+                    <span class="sp-file-name">PDF or PNG (optional, max 10 MB)</span>
+                  </label>
                 </div>
 
                 <label class="sp-checkbox-row">
@@ -2857,7 +2915,7 @@ button, input, textarea, select {
                 <span>What if my land has multiple heirs or complex ownership?</span>
                 <span class="sp-faq-plus" aria-hidden="true"></span>
               </summary>
-              <p class="sp-faq-answer">We regularly work with family offices, estates (<em>hoiries</em>), and legal representatives. We assist in resolving cadastral details, boundary rectifications, and structuring transparent settlements that provide equitable liquidity to all parties involved.</p>
+              <p class="sp-faq-answer">We regularly work with family offices, estates, and legal representatives. We assist in resolving cadastral details, boundary rectifications, and structuring transparent settlements that provide equitable liquidity to all parties involved.</p>
             </details>
           </div>
         </div>
@@ -3356,5 +3414,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     })();
   </script>
+  <script src="assets/js/sp-forms.js" defer></script>
 </body>
 </html>

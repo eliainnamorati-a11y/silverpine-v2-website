@@ -2203,6 +2203,54 @@ button, input, textarea, select {
 }
 
   </style>
+  <style id="sp-file-upload-css">
+.sp-file-upload-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 12px 14px !important;
+  border: 1px dashed #c8c8c8 !important;
+  background-color: #fafafa !important;
+  cursor: pointer !important;
+  transition: border-color 0.25s ease, background-color 0.25s ease !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.sp-file-upload-box:hover {
+  border-color: #2d2d2d !important;
+  background-color: #f4f4f4 !important;
+}
+.sp-file-upload-box input[type="file"] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+.sp-file-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 7px 14px !important;
+  background-color: #2d2d2d !important;
+  color: #ffffff !important;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  flex-shrink: 0 !important;
+}
+.sp-file-name {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 300 !important;
+  color: #666666 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+</style>
 </head>
 <body class="sp-contact-page">
 
@@ -2585,7 +2633,7 @@ button, input, textarea, select {
                    </div>
                    ============================================================ -->
               <div id="spPipedriveGeneral" class="sp-pipedrive-slot" data-pipedrive-form="general-inquiry">
-                <form id="spGeneralContactForm" novalidate>
+                <form id="spGeneralContactForm" data-sp-page="Contact Us" data-sp-form-type="General Inquiry" data-sp-success="Thank you. Your inquiry has been received — a member of our team will respond directly." novalidate>
                   <div class="sp-form-row-2">
                     <div class="sp-field">
                       <label for="spGenFirst">First Name *</label>
@@ -2612,8 +2660,8 @@ button, input, textarea, select {
                     <label for="spGenTopic">Inquiry Topic *</label>
                     <select id="spGenTopic" name="topic" required>
                       <option value="">Select inquiry type</option>
-                      <option value="Domaine de Bellevue (Trélex)">Domaine de Bellevue (Tr&eacute;lex)</option>
-                      <option value="Upcoming Releases (Clos de Tannay / Panorama House)">Upcoming Releases (Clos de Tannay / Panorama House)</option>
+                      <option value="Domaine de Bellevue">Domaine de Bellevue</option>
+                      <option value="Upcoming Releases">Upcoming Releases</option>
                       <option value="Collaboration / Partnership">Collaboration / Partnership</option>
                       <option value="Broker or Agent Inquiry">Broker or Agent Inquiry</option>
                       <option value="General Inquiry">General Question</option>
@@ -2650,14 +2698,9 @@ button, input, textarea, select {
 
               <!-- ============================================================
                    PIPEDRIVE WEB FORM EMBED SLOT 2 (LAND ACQUISITION)
-                   Replace the fallback <form> inside #spPipedriveLand with
-                   your Pipedrive Web Form snippet:
-                   <div class="pipedriveWebForms" data-pd-webforms="https://webforms.pipedrive.com/f/YOUR_LAND_FORM_ID">
-                     <script src="https://webforms.pipedrive.com/f/loader"></script>
-                   </div>
                    ============================================================ -->
               <div id="spPipedriveLand" class="sp-pipedrive-slot" data-pipedrive-form="land-proposal">
-                <form id="spContactLandForm" novalidate>
+                <form id="spContactLandForm" data-sp-page="Contact Us" data-sp-form-type="Land Acquisition Proposal" data-sp-success="Thank you. Your confidential land proposal has been received — our land acquisition desk will respond discreetly." novalidate>
                   <div class="sp-form-row-2">
                     <div class="sp-field">
                       <label for="spCLandName">Full Name *</label>
@@ -2667,9 +2710,10 @@ button, input, textarea, select {
                       <label for="spCLandRole">Your Capacity *</label>
                       <select id="spCLandRole" name="role" required>
                         <option value="Landowner / Seller">Landowner / Property Owner</option>
-                        <option value="Family Office / Estate">Family Office / Estate (Hoirie)</option>
+                        <option value="Family Office / Estate">Family Office / Estate</option>
                         <option value="Broker / Advisor">Real Estate Broker / Advisor</option>
                         <option value="Notary / Legal">Notary / Legal Representative</option>
+                        <option value="Other">Other</option>
                       </select>
                     </div>
                   </div>
@@ -2699,6 +2743,15 @@ button, input, textarea, select {
                   <div class="sp-field">
                     <label for="spCLandNotes">Property Overview &amp; Confidentiality Notes</label>
                     <textarea id="spCLandNotes" name="notes" placeholder="Share any relevant details (bare land, existing villa, zoning, NDA request, or target timeline)."></textarea>
+                  </div>
+
+                  <div class="sp-field">
+                    <label for="spCLandFile">Optional Document / Site Plan (PDF or PNG)</label>
+                    <label class="sp-file-upload-box" for="spCLandFile">
+                      <input type="file" id="spCLandFile" name="attachment" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" />
+                      <span class="sp-file-btn">Choose File</span>
+                      <span class="sp-file-name">PDF or PNG (optional, max 10 MB)</span>
+                    </label>
                   </div>
 
                   <label class="sp-checkbox-row">
@@ -3358,5 +3411,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     })();
   </script>
+  <script src="assets/js/sp-forms.js" defer></script>
 </body>
 </html>

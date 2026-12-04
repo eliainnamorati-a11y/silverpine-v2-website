@@ -3418,7 +3418,7 @@ button, input, textarea, select {
               Receive private dossiers, floor plans, pricing schedules, and early access to Silverpine&rsquo;s new residential developments in Canton de Vaud. Every inquiry is handled directly and confidentially by our team.
             </p>
           </div>
-          <form class="sp-inquiry-form" id="spInquiryForm">
+          <form class="sp-inquiry-form" id="spInquiryForm" data-sp-page="New Developments in Vaud" data-sp-form-type="Vaud Inquiry" data-sp-default-project="Canton de Vaud" data-sp-success="Thank you. Your private inquiry has been received — a member of our team will respond directly.">
             <div class="sp-field">
               <label for="p-fname">First Name</label>
               <input id="p-fname" type="text" required placeholder="Your first name" />
@@ -3959,5 +3959,6 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   </script>
+  <script src="assets/js/sp-forms.js" defer></script>
 </body>
 </html>
