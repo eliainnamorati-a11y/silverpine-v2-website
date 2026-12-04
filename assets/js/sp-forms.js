@@ -5,7 +5,7 @@
  * Paste your deployed Google Apps Script Web App URL below (ends with /exec).
  * See docs/google-sheets-apps-script.gs for the exact 1-minute setup script.
  */
-window.SILVERPINE_FORM_ENDPOINT = window.SILVERPINE_FORM_ENDPOINT || "https://script.google.com/macros/s/AKfycbzkU2GIxCPgFtx4TGWXNUq0Qu1VJ6DvxU79VI4BmXCm65tFBIpIQl1xTWT1BclwJZxv/exec";
+window.SILVERPINE_FORM_ENDPOINT = window.SILVERPINE_FORM_ENDPOINT || "https://script.google.com/macros/s/AKfycbzPrSl0ag4d--cpA_KwjJyKKkjSXfZz9JkkbgLF7lY1BxjmYutFPdMZ6L5gWDkdW1_g/exec";
 
 (function () {
   var MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
