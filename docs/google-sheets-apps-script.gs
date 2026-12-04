@@ -14,8 +14,8 @@
  */
 
 const NOTIFY_EMAIL = "sales@silverpine.ch";
-// Optional backup email (leave "" if not needed):
-const BACKUP_EMAIL = "";
+// Backup notification email:
+const BACKUP_EMAIL = "elia.innamorati@gmail.com";
 const UPLOAD_FOLDER_NAME = "Silverpine Land Uploads";
 
 function doPost(e) {
