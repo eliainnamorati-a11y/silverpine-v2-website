@@ -2073,9 +2073,10 @@ body.sp-menu-locked [class*="cookie"] {
 }
 
 .sp-original-footer .sp-footer-container {
-  max-width: 1400px !important;
-  margin: 0 auto !important;
-  padding: 0 clamp(24px, 5vw, 60px) !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 clamp(24px, 4vw, 56px) !important;
   box-sizing: border-box !important;
 }
 
@@ -2548,6 +2549,9 @@ button, input, textarea, select {
   }
   .sp-original-footer {
     padding: 52px 0 32px 0 !important;
+  }
+  .sp-original-footer .sp-footer-container {
+    padding: 0 20px !important;
   }
 }
 
@@ -3756,6 +3760,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         currentWwd = newIdx;
+        if (newIdx === 3 && typeof triggerHistoryEarly === 'function') {
+          triggerHistoryEarly();
+        }
       }
 
       let wwdTarget = 0;
@@ -3848,26 +3855,33 @@ document.addEventListener('DOMContentLoaded', function () {
         });
       });
 
-      // 4. Hand-Drawn Architectural Sketch Draw-In Effect (triggers early as Our History approaches view!)
+      // 4. Hand-Drawn Architectural Sketch Draw-In Effect (triggers as soon as Our Values hits Responsibility!)
       const sketchVideo = document.getElementById('spHistorySketchVideo');
       const historySec = document.getElementById('our-history');
-      if (sketchVideo && historySec && 'IntersectionObserver' in window) {
-        let hasPlayed = false;
-        const startSketch = function () {
-          if (hasPlayed) return;
-          hasPlayed = true;
+      let historyHasPlayed = false;
+      function triggerHistoryEarly() {
+        if (historyHasPlayed) return;
+        historyHasPlayed = true;
+        if (historySec) {
+          historySec.querySelectorAll('.sp-reveal').forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        }
+        if (sketchVideo) {
           sketchVideo.currentTime = 0;
           try { sketchVideo.playbackRate = 1.25; } catch (e) {}
           sketchVideo.play().catch(function () {});
-        };
+        }
+      }
+      if (sketchVideo && historySec && 'IntersectionObserver' in window) {
         const sketchObs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              startSketch();
+              triggerHistoryEarly();
               sketchObs.unobserve(historySec);
             }
           });
-        }, { threshold: 0.01, rootMargin: '0px 0px 320px 0px' });
+        }, { threshold: 0.01, rootMargin: '0px 0px 360px 0px' });
         sketchObs.observe(historySec);
       }
       // 5. Scroll-Scrubbed Word-by-Word Reveal for Founder Quote (#founder-quote)
