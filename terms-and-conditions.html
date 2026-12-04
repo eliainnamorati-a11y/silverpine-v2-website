@@ -443,6 +443,114 @@ button, input, textarea, select {
   }
 }
 
+
+/* Lenval-style Centered Mobile Off-Screen Menu */
+.sp-menu-mobile-foot {
+  display: none !important;
+}
+
+@media (max-width: 960px) {
+  .sp-menu-top-bar {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    padding: 20px 20px !important;
+  }
+  .sp-menu-top-left {
+    justify-self: start !important;
+  }
+  .sp-menu-top-center {
+    justify-self: center !important;
+  }
+  .sp-menu-top-right {
+    justify-self: end !important;
+  }
+  .sp-menu-brand-logo {
+    height: 22px !important;
+    width: auto !important;
+  }
+  .sp-menu-close-label {
+    font-size: 10px !important;
+    letter-spacing: 0.16em !important;
+  }
+  .sp-menu-split {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    width: 100% !important;
+  }
+  .sp-menu-list-col {
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 1 auto !important;
+    padding: 88px 24px 96px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .sp-menu-nav {
+    width: 100% !important;
+  }
+  .sp-menu-nav-list {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    width: 100% !important;
+  }
+  .sp-menu-nav-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .sp-menu-nav-item + .sp-menu-nav-item::before {
+    content: "" !important;
+    display: block !important;
+    width: 14px !important;
+    height: 1px !important;
+    background-color: rgba(255, 255, 255, 0.28) !important;
+    margin: 16px auto !important;
+  }
+  .sp-menu-nav-link {
+    font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
+    font-size: 26px !important;
+    font-weight: 300 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
+    color: #ffffff !important;
+    opacity: 0.94 !important;
+    text-align: center !important;
+    padding: 4px 0 !important;
+    transform: none !important;
+  }
+  .sp-menu-nav-item.is-active .sp-menu-nav-link,
+  .sp-menu-nav-link:hover {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .sp-menu-mobile-foot {
+    display: block !important;
+    position: absolute !important;
+    left: 20px !important;
+    bottom: 24px !important;
+    z-index: 6 !important;
+    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-size: 9.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.1em !important;
+    line-height: 1.55 !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    text-align: left !important;
+    pointer-events: none !important;
+  }
+}
+
   </style>
 </head><body class="wp-singular page-template-default page page-id-1933 wp-theme-Divi dipi-custom-archive-page dipi-archive- dipi-fix-search-icon dipi-anim-preload et-tb-has-template et-tb-has-header et-tb-has-footer translatepress-en_US et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db loftloader-lite-enabled"><div id="loftloader-wrapper" class="pl-imgloading" data-show-close-time="15000" data-max-load-time="0"><div class="loader-section section-slide-up"></div><div class="loader-inner"><div id="loader"><div class="imgloading-container"><span style="background-image: url(assets/images/silverpinelogos_loading-icon.png);"></span></div><img width="76" height="86" data-no-lazy="1" class="skip-lazy" alt="loader image" src="assets/images/silverpinelogos_loading-icon.png"></div></div><div class="loader-close-button" style="display: none;"><span class="screen-reader-text">Close</span></div></div><div id="page-container"><div id="et-boc" class="et-boc">
   <!-- SPRINGS.ESTATE-STYLE FROSTED BLUR STICKY HEADER -->
@@ -623,12 +731,7 @@ button, input, textarea, select {
       </a>
     </div>
     
-    <div class="sp-menu-top-right">
-      <a href="contact-us.html" class="sp-proj-btn sp-proj-btn--light sp-menu-top-contact">
-        <span>Get in Touch</span>
-        <span class="arr">&#8599;</span>
-      </a>
-    </div>
+    <div class="sp-menu-top-right"></div>
   </div>
 
   <!-- Full-Screen Split View -->
@@ -693,6 +796,7 @@ button, input, textarea, select {
     </div>
 
   </div>
+  <div class="sp-menu-mobile-foot" aria-hidden="true">&copy;2026.<br />SILVERPINE AG.<br />ALL RIGHTS RESERVED</div>
 </div>
 <div id="et-main-area"><div id="main-content"><article id="post-1933" class="post-1933 page type-page status-publish hentry"><div class="entry-content"><div class="et-l et-l--post"><div class="et_builder_inner_content"><div class="et_pb_section_4 et_pb_section et_section_regular et_flex_section"><div class="et_pb_row_4 et_pb_row et_flex_row"><div class="et_pb_column_4 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone"><div class="et_pb_text_4 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner"><h2>Terms and Conditions</h2></div></div></div></div></div><div class="et_pb_section_5 et_pb_section et_section_regular et_flex_section"><div class="et_pb_row_5 et_pb_row et_flex_row"><div class="et_pb_column_5 et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_24_24 et_flex_column_24_24_tablet et_flex_column_24_24_phone"><div class="et_pb_text_5 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module"><div class="et_pb_text_inner" data-et-mv-hidden-phone="true"><h3 data-start="314" data-end="337">1. Website Operator</h3><p data-start="339" data-end="367">This website is operated by:</p><p data-start="369" data-end="434">Silverpine AG<br data-start="386" data-end="389" />Bürgenstockstrasse 52<br data-start="410" data-end="413" />CH-6373 Ennetbürgen</p><h3 data-start="441" data-end="470"></h3><h3 data-start="441" data-end="470">2. Purpose of the Website</h3><p data-start="472" data-end="727">This website is intended to present a real estate development project and provide general information to interested parties. All information is provided for informational purposes only and does not constitute a binding offer or contractual commitment.</p><h3 data-start="734" data-end="778"></h3><h3 data-start="734" data-end="778">3. Non-Contractual Nature of Information</h3><p data-start="780" data-end="994">All descriptions, texts, plans, surfaces, prices, specifications, and other information presented on this website are indicative and non-contractual. They are subject to change at any time without prior notice.</p><p data-start="996" data-end="1075">Only the content of a duly executed written agreement shall be legally binding.</p><h3 data-start="1082" data-end="1118"></h3><h3 data-start="1082" data-end="1118">4. Visualisations and Renderings</h3><p data-start="1120" data-end="1273">All images, renderings, plans, perspectives, illustrations, and visual representations of the properties are provided for illustrative purposes only.</p><p data-start="1275" data-end="1459">They are non-contractual and may differ from the final construction, including but not limited to layout, dimensions, materials, finishes, landscaping, and technical installations.</p><h3 data-start="1466" data-end="1498"></h3><h3 data-start="1466" data-end="1498">5. No Guarantee or Liability</h3><p data-start="1500" data-end="1708">Silverpine AG endeavours to ensure that the information published on this website is accurate and up to date. However, no guarantee is given as to the accuracy, completeness, or timeliness of the information.</p><p data-start="1710" data-end="1861">Silverpine AG shall not be liable for any direct or indirect damage arising from the use of, or reliance on, the information contained on this website.</p><h3 data-start="1868" data-end="1896"></h3><h3 data-start="1868" data-end="1896">6. Intellectual Property</h3><p data-start="1898" data-end="2116">All content on this website, including texts, images, renderings, plans, graphics, logos, and design elements, is the property of Silverpine AG or its partners and is protected by applicable intellectual property laws.</p><p data-start="2118" data-end="2215">Any reproduction, distribution, modification, or use without prior written consent is prohibited.</p><h3 data-start="2222" data-end="2243"></h3><h3 data-start="2222" data-end="2243">7. External Links</h3><p data-start="2245" data-end="2416">This website may contain links to third-party websites. Silverpine AG has no control over the content of such websites and accepts no responsibility or liability for them.</p><h3 data-start="2423" data-end="2445"></h3><h3 data-start="2423" data-end="2445">8. Data Protection</h3><p data-start="2447" data-end="2577">The processing of personal data is governed by the Privacy Policy, which forms an integral part of these Terms and Conditions.</p><h3 data-start="2584" data-end="2622"></h3><h3 data-start="2584" data-end="2622">9. Applicable Law and Jurisdiction</h3><p data-start="2624" data-end="2737">These Terms and Conditions are governed exclusively by Swiss law.<br data-start="2693" data-end="2696" />The place of jurisdiction is Switzerland.</p><h3 data-start="2744" data-end="2762"></h3><h3 data-start="2744" data-end="2762">10. Amendments</h3><p data-start="2764" data-end="2918">Silverpine AG reserves the right to amend these Terms and Conditions at any time. The version published on this website at the time of access shall apply.</p></div></div></div></div></div></div></div></div></article></div>
 
