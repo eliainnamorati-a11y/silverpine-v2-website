@@ -1726,9 +1726,14 @@ body.sp-menu-locked [class*="cookie"] {
 
 .sp-offscreen-menu {
   position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+  min-height: 100lvh !important;
   z-index: 1000000000 !important;
   background-color: #2d2d2d !important;
   opacity: 0 !important;
@@ -2404,20 +2409,27 @@ button, input, textarea, select {
   display: block !important;
 }
 
-/* Off-Screen Mobile Language Menu (Matches #sp-offscreen-menu charcoal aesthetic) */
+/* Off-Screen Mobile Language Menu (Matches #sp-offscreen-menu centered charcoal format 1:1) */
 .sp-mobile-lang-menu {
   position: fixed !important;
-  inset: 0 !important;
-  z-index: 10050 !important;
-  background-color: #262626 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+  min-height: 100lvh !important;
+  z-index: 1000000001 !important;
+  background-color: #2d2d2d !important;
   color: #ffffff !important;
   display: none;
   flex-direction: column !important;
   justify-content: center !important;
-  align-items: stretch !important;
+  align-items: center !important;
   opacity: 0 !important;
   transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
-  padding: 28px 24px !important;
+  padding: 88px 24px 88px !important;
   box-sizing: border-box !important;
 }
 .sp-mobile-lang-menu.is-open {
@@ -2431,27 +2443,27 @@ button, input, textarea, select {
   display: grid !important;
   grid-template-columns: 1fr auto 1fr !important;
   align-items: center !important;
-  padding: 22px 24px !important;
+  padding: 20px 20px !important;
+  box-sizing: border-box !important;
 }
 .sp-mobile-lang-close {
   justify-self: start !important;
   background: transparent !important;
   border: none !important;
-  padding: 6px 0 !important;
+  padding: 4px 0 !important;
   color: #ffffff !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 10px !important;
+  justify-content: center !important;
   cursor: pointer !important;
-  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 10.5px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.2em !important;
-  text-transform: uppercase !important;
+}
+.sp-mobile-lang-close span {
+  display: none !important;
 }
 .sp-mobile-lang-close svg {
-  width: 18px !important;
-  height: 18px !important;
+  width: 26px !important;
+  height: 26px !important;
+  stroke-width: 1.15 !important;
   display: block !important;
 }
 .sp-mobile-lang-logo {
@@ -2459,57 +2471,59 @@ button, input, textarea, select {
   width: auto !important;
   filter: brightness(1.18) !important;
   display: block !important;
+  justify-self: center !important;
 }
 .sp-mobile-lang-body {
   width: 100% !important;
-  max-width: 340px !important;
   margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 .sp-mobile-lang-kicker {
-  display: block !important;
-  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 10px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.22em !important;
-  text-transform: uppercase !important;
-  color: rgba(255, 255, 255, 0.48) !important;
-  margin-bottom: 24px !important;
+  display: none !important;
 }
 .sp-mobile-lang-list {
   list-style: none !important;
   margin: 0 !important;
   padding: 0 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 24px !important;
+  width: 100% !important;
 }
 .sp-mobile-lang-list li {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border: none !important;
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
 }
 .sp-mobile-lang-item {
-  display: flex !important;
+  display: inline-flex !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  padding: 22px 0 !important;
+  justify-content: center !important;
+  padding: 4px 0 !important;
   font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
-  font-size: 30px !important;
+  font-size: 26px !important;
   font-weight: 300 !important;
-  color: rgba(255, 255, 255, 0.54) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  color: rgba(255, 255, 255, 0.72) !important;
   text-decoration: none !important;
-  transition: color 0.25s ease, transform 0.25s ease !important;
+  text-align: center !important;
+  transition: color 0.25s ease, opacity 0.25s ease !important;
 }
 .sp-mobile-lang-item.is-active,
 .sp-mobile-lang-item:hover {
   color: #ffffff !important;
+  opacity: 1 !important;
 }
 .sp-mobile-lang-code {
-  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.18em !important;
-  text-transform: uppercase !important;
-  color: rgba(255, 255, 255, 0.45) !important;
-}
-.sp-mobile-lang-item.is-active .sp-mobile-lang-code {
-  color: #ffffff !important;
+  display: none !important;
 }
 
 @media (max-width: 768px) {
@@ -2577,14 +2591,12 @@ button, input, textarea, select {
   .sp-quote-sticky {
     position: relative !important;
     height: auto !important;
-    padding: 60px 0 !important;
+    padding: 64px 0 !important;
   }
   .sp-quote-statement {
     font-size: clamp(22px, 5.8vw, 32px) !important;
     line-height: 1.38 !important;
-  }
-  .sp-quote-statement .sp-scroll-word {
-    color: rgba(45, 45, 45, 1) !important;
+    margin-bottom: 0 !important;
   }
 
   /* Our Values: Place OUR VALUES + 2x2 tappable tab grid cleanly ABOVE photo & description */
@@ -2671,34 +2683,77 @@ button, input, textarea, select {
     min-height: 120px !important;
   }
 
-  /* Tighten Our History & Heritage mobile vertical space */
+  /* Clean, full-width Our History & Heritage mobile layout (no leaf smear, no clipped offset) */
   .sp-bespoke-history-section {
-    padding: 48px 0 64px !important;
+    padding: 48px 0 56px !important;
     min-height: 0 !important;
   }
+  .sp-bespoke-shadow,
+  .sp-bespoke-geo {
+    display: none !important;
+  }
   .sp-bespoke-sketch-wrap {
-    margin: 0 auto 24px !important;
-    max-height: 280px !important;
+    position: relative !important;
+    left: 0 !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    padding: 0 20px !important;
+    margin: 0 0 24px 0 !important;
+    box-sizing: border-box !important;
     overflow: hidden !important;
   }
+  .sp-bespoke-sketch-video {
+    width: 100% !important;
+    height: auto !important;
+    clip-path: none !important;
+  }
   .sp-bespoke-content {
-    padding: 0 24px !important;
+    padding: 0 20px !important;
+  }
+  .sp-bespoke-right {
+    padding-left: 0 !important;
+    min-height: 0 !important;
   }
   .sp-bespoke-title-block {
-    padding-bottom: 24px !important;
-    margin-bottom: 24px !important;
+    margin-top: 0 !important;
+    padding-bottom: 16px !important;
+    margin-bottom: 8px !important;
   }
+  .sp-bespoke-desc-block {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  .sp-bespoke-cols {
+    gap: 14px !important;
+  }
+  .sp-bespoke-btn-row {
+    margin-top: 24px !important;
+  }
+
+  /* Tighten Our Team mobile vertical rhythm & hide empty desktop spacer cell */
   .sp-team-grid-section {
-    padding: 56px 0 !important;
+    padding: 40px 0 48px !important;
+  }
+  .sp-team-head-mid {
+    display: none !important;
+  }
+  .sp-team-head-cell {
+    padding: 20px 20px 8px !important;
+    border-right: 1px solid var(--sp-hairline) !important;
+  }
+  .sp-team-quote-cell {
+    padding: 8px 20px 24px !important;
+  }
+  .sp-team-col {
+    padding: 28px 20px 36px !important;
   }
 }
 
 
-/* Lenval-style Centered Mobile Off-Screen Menu */
-.sp-menu-mobile-foot {
-  display: none !important;
-}
-
+/* Centered Mobile Off-Screen Menu (Line-free, icon-only X, full iOS viewport) */
 @media (max-width: 960px) {
   .sp-menu-top-bar {
     display: grid !important;
@@ -2719,9 +2774,24 @@ button, input, textarea, select {
     height: 22px !important;
     width: auto !important;
   }
+  .sp-menu-close-btn {
+    padding: 4px 0 !important;
+    gap: 0 !important;
+  }
+  .sp-menu-close-icon {
+    width: 26px !important;
+    height: 26px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .sp-menu-close-icon svg {
+    width: 26px !important;
+    height: 26px !important;
+    stroke-width: 1.15 !important;
+  }
   .sp-menu-close-label {
-    font-size: 10px !important;
-    letter-spacing: 0.16em !important;
+    display: none !important;
   }
   .sp-menu-split {
     display: flex !important;
@@ -2733,7 +2803,7 @@ button, input, textarea, select {
     width: 100% !important;
     height: 100% !important;
     flex: 1 1 auto !important;
-    padding: 88px 24px 96px !important;
+    padding: 88px 24px 88px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -2746,7 +2816,7 @@ button, input, textarea, select {
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 0 !important;
+    gap: 24px !important;
     width: 100% !important;
   }
   .sp-menu-nav-item {
@@ -2756,14 +2826,6 @@ button, input, textarea, select {
     width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
-  }
-  .sp-menu-nav-item + .sp-menu-nav-item::before {
-    content: "" !important;
-    display: block !important;
-    width: 14px !important;
-    height: 1px !important;
-    background-color: rgba(255, 255, 255, 0.28) !important;
-    margin: 16px auto !important;
   }
   .sp-menu-nav-link {
     font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
@@ -2783,79 +2845,79 @@ button, input, textarea, select {
     opacity: 1 !important;
     transform: none !important;
   }
-  .sp-menu-mobile-foot {
-    display: block !important;
-    position: absolute !important;
-    left: 20px !important;
-    bottom: 24px !important;
-    z-index: 6 !important;
-    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
-    font-size: 9.5px !important;
-    font-weight: 500 !important;
-    letter-spacing: 0.1em !important;
-    line-height: 1.55 !important;
-    text-transform: uppercase !important;
-    color: rgba(255, 255, 255, 0.85) !important;
-    text-align: left !important;
-    pointer-events: none !important;
-  }
 }
 
-/* Lenval-style Mobile About Us Hero (Kicker top, proportional centered H1, manifesto at bottom above Scroll) */
+/* Unified Mobile Hero Format (Matches Our Projects: top-left breadcrumb + copy, centered H1) */
+.sp-hero-mobile-crumb {
+  display: none;
+}
 @media (max-width: 768px) {
   .sp-about-hero {
     height: 100svh !important;
     min-height: 640px !important;
-    padding: 86px 20px 26px !important;
+    padding: 108px 20px 28px !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: flex-start !important;
+    justify-content: space-between !important;
     align-items: stretch !important;
   }
   .sp-about-hero-top {
-    display: contents !important;
-  }
-  .sp-hero-kicker {
     position: relative !important;
     z-index: 5 !important;
-    order: 1 !important;
-    font-size: 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+  .sp-hero-kicker {
+    display: none !important;
+  }
+  .sp-hero-mobile-crumb {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
     letter-spacing: 0.16em !important;
-    align-self: flex-start !important;
-    margin: 0 !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.85) !important;
   }
-  .sp-about-hero-center {
-    order: 2 !important;
-    margin: auto 0 !important;
-    padding: 20px 0 !important;
-    text-align: center !important;
-  }
-  .sp-about-hero-title {
-    font-size: clamp(34px, 9.2vw, 44px) !important;
-    line-height: 1.02 !important;
-    letter-spacing: -0.02em !important;
-    text-align: center !important;
+  .sp-hero-mobile-crumb a {
+    color: inherit !important;
+    text-decoration: none !important;
   }
   .sp-hero-manifesto {
     position: relative !important;
     z-index: 5 !important;
-    order: 3 !important;
-    margin: 0 0 18px 0 !important;
-    max-width: 100% !important;
-    font-size: 13.5px !important;
-    line-height: 1.58 !important;
-    font-weight: 400 !important;
-    color: rgba(255, 255, 255, 0.94) !important;
+    margin: 0 !important;
+    max-width: 340px !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    font-weight: 300 !important;
+    color: rgba(255, 255, 255, 0.88) !important;
     text-align: left !important;
   }
+  .sp-about-hero-center {
+    margin: auto 0 !important;
+    padding: 16px 0 !important;
+    text-align: center !important;
+  }
+  .sp-about-hero-title {
+    font-size: clamp(38px, 10.2vw, 52px) !important;
+    line-height: 0.98 !important;
+    letter-spacing: -0.02em !important;
+    text-align: center !important;
+    text-shadow: 0 4px 32px rgba(0, 0, 0, 0.34) !important;
+  }
   .sp-about-hero-bottom {
-    order: 4 !important;
     margin: 0 !important;
     align-self: flex-start !important;
   }
   .sp-scroll-explore-link {
-    font-size: 10px !important;
-    letter-spacing: 0.14em !important;
+    font-size: 10.5px !important;
+    letter-spacing: 0.16em !important;
   }
 }
 
@@ -3113,7 +3175,6 @@ button, input, textarea, select {
     </div>
 
   </div>
-  <div class="sp-menu-mobile-foot" aria-hidden="true">&copy;2026.<br />SILVERPINE AG.<br />ALL RIGHTS RESERVED</div>
 </div>
 
 
@@ -3134,6 +3195,11 @@ button, input, textarea, select {
       </div>
 
       <div class="sp-about-hero-top">
+        <div class="sp-hero-mobile-crumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>About Us</span>
+        </div>
         <div class="sp-hero-kicker">Silverpine Group</div>
         <p class="sp-hero-manifesto">
           Silverpine is a Swiss real estate developer creating high-quality residential properties across Switzerland.
@@ -4072,9 +4138,9 @@ document.addEventListener('DOMContentLoaded', function () {
           const vh = window.innerHeight || 900;
           let progress = 0;
 
-          if (window.innerWidth <= 900) {
-            const startY = vh * 0.88;
-            const endY = vh * 0.22;
+          if (window.innerWidth <= 1024) {
+            const startY = vh * 0.86;
+            const endY = vh * 0.18;
             progress = (startY - rect.top) / (startY - endY);
           } else {
             const startY = vh * 0.55;

@@ -1022,7 +1022,7 @@ body:not(.home) .menu-icon.sp-thin-burger .line {
 .sp-tova-quote-text {
   font-family: 'Ivy Mode', 'IvyMode-Light', Didot, 'Playfair Display', Georgia, serif !important;
   font-size: clamp(16px, 1.25vw, 19px) !important;
-  font-style: italic !important;
+  font-style: normal !important;
   font-weight: 300 !important;
   line-height: 1.55 !important;
   color: #2d2d2d !important;

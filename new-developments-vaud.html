@@ -1179,9 +1179,14 @@ body.sp-menu-locked [class*="cookie"] {
 
 .sp-offscreen-menu {
   position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+  min-height: 100lvh !important;
   z-index: 1000000000 !important;
   background-color: #2d2d2d !important;
   opacity: 0 !important;
@@ -2486,20 +2491,27 @@ button, input, textarea, select {
   display: block !important;
 }
 
-/* Off-Screen Mobile Language Menu (Matches #sp-offscreen-menu charcoal aesthetic) */
+/* Off-Screen Mobile Language Menu (Matches #sp-offscreen-menu centered charcoal format 1:1) */
 .sp-mobile-lang-menu {
   position: fixed !important;
-  inset: 0 !important;
-  z-index: 10050 !important;
-  background-color: #262626 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+  min-height: 100lvh !important;
+  z-index: 1000000001 !important;
+  background-color: #2d2d2d !important;
   color: #ffffff !important;
   display: none;
   flex-direction: column !important;
   justify-content: center !important;
-  align-items: stretch !important;
+  align-items: center !important;
   opacity: 0 !important;
   transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
-  padding: 28px 24px !important;
+  padding: 88px 24px 88px !important;
   box-sizing: border-box !important;
 }
 .sp-mobile-lang-menu.is-open {
@@ -2513,27 +2525,27 @@ button, input, textarea, select {
   display: grid !important;
   grid-template-columns: 1fr auto 1fr !important;
   align-items: center !important;
-  padding: 22px 24px !important;
+  padding: 20px 20px !important;
+  box-sizing: border-box !important;
 }
 .sp-mobile-lang-close {
   justify-self: start !important;
   background: transparent !important;
   border: none !important;
-  padding: 6px 0 !important;
+  padding: 4px 0 !important;
   color: #ffffff !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 10px !important;
+  justify-content: center !important;
   cursor: pointer !important;
-  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 10.5px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.2em !important;
-  text-transform: uppercase !important;
+}
+.sp-mobile-lang-close span {
+  display: none !important;
 }
 .sp-mobile-lang-close svg {
-  width: 18px !important;
-  height: 18px !important;
+  width: 26px !important;
+  height: 26px !important;
+  stroke-width: 1.15 !important;
   display: block !important;
 }
 .sp-mobile-lang-logo {
@@ -2541,57 +2553,59 @@ button, input, textarea, select {
   width: auto !important;
   filter: brightness(1.18) !important;
   display: block !important;
+  justify-self: center !important;
 }
 .sp-mobile-lang-body {
   width: 100% !important;
-  max-width: 340px !important;
   margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 .sp-mobile-lang-kicker {
-  display: block !important;
-  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 10px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.22em !important;
-  text-transform: uppercase !important;
-  color: rgba(255, 255, 255, 0.48) !important;
-  margin-bottom: 24px !important;
+  display: none !important;
 }
 .sp-mobile-lang-list {
   list-style: none !important;
   margin: 0 !important;
   padding: 0 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 24px !important;
+  width: 100% !important;
 }
 .sp-mobile-lang-list li {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border: none !important;
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
 }
 .sp-mobile-lang-item {
-  display: flex !important;
+  display: inline-flex !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  padding: 22px 0 !important;
+  justify-content: center !important;
+  padding: 4px 0 !important;
   font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
-  font-size: 30px !important;
+  font-size: 26px !important;
   font-weight: 300 !important;
-  color: rgba(255, 255, 255, 0.54) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  color: rgba(255, 255, 255, 0.72) !important;
   text-decoration: none !important;
-  transition: color 0.25s ease, transform 0.25s ease !important;
+  text-align: center !important;
+  transition: color 0.25s ease, opacity 0.25s ease !important;
 }
 .sp-mobile-lang-item.is-active,
 .sp-mobile-lang-item:hover {
   color: #ffffff !important;
+  opacity: 1 !important;
 }
 .sp-mobile-lang-code {
-  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.18em !important;
-  text-transform: uppercase !important;
-  color: rgba(255, 255, 255, 0.45) !important;
-}
-.sp-mobile-lang-item.is-active .sp-mobile-lang-code {
-  color: #ffffff !important;
+  display: none !important;
 }
 
 @media (max-width: 768px) {
@@ -2650,11 +2664,7 @@ button, input, textarea, select {
 }
 
 
-/* Lenval-style Centered Mobile Off-Screen Menu */
-.sp-menu-mobile-foot {
-  display: none !important;
-}
-
+/* Centered Mobile Off-Screen Menu (Line-free, icon-only X, full iOS viewport) */
 @media (max-width: 960px) {
   .sp-menu-top-bar {
     display: grid !important;
@@ -2675,9 +2685,24 @@ button, input, textarea, select {
     height: 22px !important;
     width: auto !important;
   }
+  .sp-menu-close-btn {
+    padding: 4px 0 !important;
+    gap: 0 !important;
+  }
+  .sp-menu-close-icon {
+    width: 26px !important;
+    height: 26px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .sp-menu-close-icon svg {
+    width: 26px !important;
+    height: 26px !important;
+    stroke-width: 1.15 !important;
+  }
   .sp-menu-close-label {
-    font-size: 10px !important;
-    letter-spacing: 0.16em !important;
+    display: none !important;
   }
   .sp-menu-split {
     display: flex !important;
@@ -2689,7 +2714,7 @@ button, input, textarea, select {
     width: 100% !important;
     height: 100% !important;
     flex: 1 1 auto !important;
-    padding: 88px 24px 96px !important;
+    padding: 88px 24px 88px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -2702,7 +2727,7 @@ button, input, textarea, select {
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 0 !important;
+    gap: 24px !important;
     width: 100% !important;
   }
   .sp-menu-nav-item {
@@ -2712,14 +2737,6 @@ button, input, textarea, select {
     width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
-  }
-  .sp-menu-nav-item + .sp-menu-nav-item::before {
-    content: "" !important;
-    display: block !important;
-    width: 14px !important;
-    height: 1px !important;
-    background-color: rgba(255, 255, 255, 0.28) !important;
-    margin: 16px auto !important;
   }
   .sp-menu-nav-link {
     font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
@@ -2738,22 +2755,6 @@ button, input, textarea, select {
     color: #ffffff !important;
     opacity: 1 !important;
     transform: none !important;
-  }
-  .sp-menu-mobile-foot {
-    display: block !important;
-    position: absolute !important;
-    left: 20px !important;
-    bottom: 24px !important;
-    z-index: 6 !important;
-    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
-    font-size: 9.5px !important;
-    font-weight: 500 !important;
-    letter-spacing: 0.1em !important;
-    line-height: 1.55 !important;
-    text-transform: uppercase !important;
-    color: rgba(255, 255, 255, 0.85) !important;
-    text-align: left !important;
-    pointer-events: none !important;
   }
 }
 
@@ -3009,7 +3010,6 @@ button, input, textarea, select {
     </div>
 
   </div>
-  <div class="sp-menu-mobile-foot" aria-hidden="true">&copy;2026.<br />SILVERPINE AG.<br />ALL RIGHTS RESERVED</div>
 </div>
 
 
