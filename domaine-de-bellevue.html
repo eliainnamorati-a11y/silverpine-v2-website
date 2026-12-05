@@ -1976,7 +1976,8 @@ body.sp-menu-locked [class*="cookie"] {
     }
     @media (max-width: 680px) {
       .sp-stats-grid, .sp-hl-head-grid, .sp-hl-grid { grid-template-columns: 1fr; }
-      .sp-gal-span-8, .sp-gal-span-4, .sp-gal-span-6 { grid-column: span 12; }
+      .sp-gallery-mosaic { grid-template-columns: minmax(0, 1fr) !important; grid-auto-rows: auto !important; gap: 16px !important; }
+      .sp-gal-span-8, .sp-gal-span-4, .sp-gal-span-6 { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
       .sp-stat-cell, .sp-hl-card { border-right: 1px solid var(--sp-hairline); border-bottom: 1px solid var(--sp-hairline); }
     }
 

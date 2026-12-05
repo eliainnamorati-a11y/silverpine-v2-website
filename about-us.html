@@ -2733,22 +2733,40 @@ button, input, textarea, select {
     margin-top: 24px !important;
   }
 
-  /* Tighten Our Team mobile vertical rhythm & hide empty desktop spacer cell */
+  /* Clean, borderless left-aligned Our Team on mobile (matches Our History & Heritage alignment) */
   .sp-team-grid-section {
-    padding: 40px 0 48px !important;
+    padding: 48px 0 56px !important;
+  }
+  .sp-team-grid-section .sp-container {
+    padding: 0 20px !important;
+  }
+  .sp-team-head-grid {
+    border-bottom: 1px solid var(--sp-hairline) !important;
+    padding-bottom: 24px !important;
+    margin-bottom: 8px !important;
   }
   .sp-team-head-mid {
     display: none !important;
   }
   .sp-team-head-cell {
-    padding: 20px 20px 8px !important;
-    border-right: 1px solid var(--sp-hairline) !important;
+    border-left: none !important;
+    border-right: none !important;
+    padding: 0 0 14px 0 !important;
   }
   .sp-team-quote-cell {
-    padding: 8px 20px 24px !important;
+    border-left: none !important;
+    border-right: none !important;
+    padding: 0 !important;
   }
   .sp-team-col {
-    padding: 28px 20px 36px !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--sp-hairline) !important;
+    padding: 28px 0 36px 0 !important;
+  }
+  .sp-team-col:last-child {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
   }
 }
 

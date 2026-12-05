@@ -2300,7 +2300,8 @@ button, input, textarea, select {
 .sp-file-upload-box {
   display: flex !important;
   align-items: center !important;
-  gap: 14px !important;
+  flex-wrap: wrap !important;
+  gap: 10px 14px !important;
   padding: 12px 14px !important;
   border: 1px dashed #c8c8c8 !important;
   background-color: #fafafa !important;
@@ -2308,6 +2309,10 @@ button, input, textarea, select {
   transition: border-color 0.25s ease, background-color 0.25s ease !important;
   text-transform: none !important;
   letter-spacing: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
 }
 .sp-file-upload-box:hover {
   border-color: #2d2d2d !important;
@@ -2342,6 +2347,33 @@ button, input, textarea, select {
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 1 1 140px !important;
+}
+@media (max-width: 980px) {
+  .sp-contact-form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .sp-contact-desk,
+  .sp-form-card,
+  .sp-pipedrive-slot,
+  .sp-form-row-2,
+  .sp-field {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .sp-form-card {
+    padding: 24px 18px !important;
+  }
+  .sp-submit-btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 15px 18px !important;
+    box-sizing: border-box !important;
+  }
 }
 </style>
 </head>
@@ -2618,16 +2650,6 @@ button, input, textarea, select {
             <span>Contact Us</span>
           </div>
           <p>Get in touch to learn more about our residences, share a confidential land opportunity, or explore a long-term development partnership across Switzerland.</p>
-          <div class="sp-hero-actions">
-            <a href="#inquiry-forms" class="sp-proj-btn sp-proj-btn--light" data-jump-mode="general">
-              <span>Send a Message</span>
-              <span class="arr" aria-hidden="true">&#8599;</span>
-            </a>
-            <a href="#inquiry-forms" class="sp-proj-btn sp-proj-btn--light" data-jump-mode="land">
-              <span>Sell Land or Property</span>
-              <span class="arr" aria-hidden="true">&#8599;</span>
-            </a>
-          </div>
         </div>
 
         <div class="sp-hero-bottom-right">
