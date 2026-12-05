@@ -755,6 +755,19 @@ body,
   letter-spacing: 0.12em;
 }
 
+.sp-projects-section-header .sp-proj-btn {
+  margin-bottom: 4px !important;
+  align-self: flex-end !important;
+}
+
+@media (max-width: 960px) {
+  .sp-projects-section-header .sp-proj-btn {
+    align-self: flex-start !important;
+    margin-bottom: 0 !important;
+    margin-top: 8px !important;
+  }
+}
+
 /* Two-column gallery format matching Tova */
 .sp-gallery-project {
   display: grid;
@@ -2294,6 +2307,10 @@ button, input, textarea, select {
             <p class="sp-tova-narrative" id="spTovaNarrative">
               We believe building your dream home should be as rewarding as living in it. Our process is personal, transparent, and efficient.
             </p>
+            <a href="about-us.html" class="sp-proj-btn sp-tova-about-btn" id="spTovaAboutBtn" style="margin-top: 28px !important; margin-bottom: 0 !important;">
+              <span>Discover Our Approach</span>
+              <span class="arr" aria-hidden="true">&#8599;</span>
+            </a>
           </div>
         </div>
       </div>
@@ -2310,7 +2327,7 @@ button, input, textarea, select {
     if (!section) return;
 
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-      var inners = section.querySelectorAll('.sp-title-inner, .sp-tova-narrative, .sp-tova-quote, .sp-tova-quote-text, .sp-tova-quote-footer, .sp-lead-word');
+      var inners = section.querySelectorAll('.sp-title-inner, .sp-tova-narrative, .sp-tova-about-btn, .sp-tova-quote, .sp-tova-quote-text, .sp-tova-quote-footer, .sp-lead-word');
       inners.forEach(function(el) { el.style.opacity = '1'; el.style.color = '#1c1c1a'; el.style.transform = 'none'; });
       return;
     }
@@ -2367,6 +2384,7 @@ button, input, textarea, select {
     // 2. "Total clarity from start to finish" Kinetic Line-Mask Reveal
     var titleInners = section.querySelectorAll('#spTovaTitle .sp-title-inner');
     var narrative = section.querySelector('#spTovaNarrative');
+    var aboutBtn = section.querySelector('#spTovaAboutBtn');
 
     if (titleInners.length) {
       var textTl = gsap.timeline({
@@ -2399,6 +2417,19 @@ button, input, textarea, select {
             ease: 'power3.out'
           },
           0.30
+        );
+      }
+
+      if (aboutBtn) {
+        textTl.fromTo(aboutBtn,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.95,
+            ease: 'power3.out'
+          },
+          0.46
         );
       }
     }
@@ -2500,6 +2531,10 @@ button, input, textarea, select {
         <span class="sp-projects-eyebrow">SILVERPINE PORTFOLIO</span>
         <h2 class="sp-projects-main-title">Current Projects</h2>
       </div>
+      <a href="our-projects.html" class="sp-proj-btn">
+        <span>View All Projects</span>
+        <span class="arr" aria-hidden="true">&#8599;</span>
+      </a>
     </div>
 
     <!-- PROJECT 1: DOMAINE DE BELLEVUE (Left: Narrative & Scrolling Gallery, Right: Sticky Featured Image) -->
@@ -5508,6 +5543,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (projHead) {
       prep(projHead.querySelector('.sp-projects-eyebrow'), 'sp-hs-rise', 0);
       prep(projHead.querySelector('.sp-projects-main-title'), 'sp-hs-rise', 110);
+      prep(projHead.querySelector('.sp-proj-btn'), 'sp-hs-rise', 180);
     }
 
     // 3. Domaine de Bellevue & Villas du Vallon showcases
