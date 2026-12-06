@@ -6172,4 +6172,20 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 }
 </style>
+<style id="sp-short-viewport-hero-fix">
+@media (min-width: 769px) and (max-height: 700px) {
+  .sp-springs-hero {
+    min-height: 100vh !important;
+    height: 100vh !important;
+  }
+  .sp-springs-hero-caption {
+    bottom: 28px !important;
+    padding-bottom: 0 !important;
+  }
+  .sp-springs-hero-headline {
+    font-size: clamp(42px, 6.8vh, 64px) !important;
+    line-height: 1.04 !important;
+  }
+}
+</style>
 </body></html>
