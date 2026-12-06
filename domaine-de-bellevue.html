@@ -2440,6 +2440,39 @@ button, input, textarea, select {
   }
 }
 </style>
+<style id="sp-mobile-hero-bottom-fix">
+/* Crisp single-line mobile hero bottom row (Scroll to explore + CTA button, zero awkward 2-line wrap) */
+@media (max-width: 768px) {
+  .sp-page-hero .sp-hero-bottom-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+  .sp-page-hero .sp-scroll-explore-link {
+    font-size: 9.5px !important;
+    letter-spacing: 0.14em !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .sp-page-hero .sp-hero-bottom-row .sp-proj-btn {
+    min-width: 0 !important;
+    width: auto !important;
+    padding: 6px 0 8px 0 !important;
+    gap: 10px !important;
+    font-size: 9.5px !important;
+    letter-spacing: 0.14em !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+  }
+  .sp-page-hero .sp-hero-bottom-row .sp-proj-btn span.arr {
+    font-size: 13px !important;
+  }
+}
+</style>
 </head>
 <body>
   
