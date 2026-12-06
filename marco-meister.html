@@ -566,14 +566,6 @@
   transform: translate3d(0, 104%, 0) !important;
   will-change: transform !important;
 }
-.sp-page-swipe-curtain::after {
-  content: "" !important;
-  width: 148px !important;
-  height: 24px !important;
-  background: url("assets/images/Silverpine-logo.webp") center/contain no-repeat !important;
-  filter: brightness(1.18) !important;
-  opacity: 0.72 !important;
-}
 /* Instant cover on arriving page (before first paint) */
 .sp-page-swipe-curtain.is-cover-instant {
   transition: none !important;
@@ -1855,24 +1847,24 @@ button, input, textarea, select {
     line-height: 1.48 !important;
     color: rgba(255, 255, 255, 0.82) !important;
   }
-  /* Monumental Edge-to-Edge Gradient-Faded SILVERPINE Watermark */
+  /* Monumental Edge-to-Edge Gradient-Faded Actual Silverpine Logo Watermark */
   #spArchitecturalFooter .sp-footer-mobile-watermark {
-    display: block !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     width: 100% !important;
-    text-align: center !important;
-    font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
-    font-size: clamp(32px, 11.4vw, 56px) !important;
-    font-weight: 300 !important;
-    letter-spacing: 0.18em !important;
-    line-height: 1 !important;
-    text-transform: uppercase !important;
-    padding-left: 0.18em !important;
-    margin: 4px 0 22px 0 !important;
-    color: #ffffff !important;
+    margin: 4px 0 24px 0 !important;
     user-select: none !important;
     pointer-events: none !important;
-    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.16) 54%, rgba(0, 0, 0, 0) 94%) !important;
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.16) 54%, rgba(0, 0, 0, 0) 94%) !important;
+  }
+  #spArchitecturalFooter .sp-footer-mobile-watermark-img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    filter: brightness(1.35) !important;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.16) 54%, rgba(0, 0, 0, 0) 95%) !important;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.16) 54%, rgba(0, 0, 0, 0) 95%) !important;
   }
   /* Minimal Left-Aligned Legal Bar */
   #spArchitecturalFooter .sp-footer-bottom-bar {
@@ -2295,7 +2287,7 @@ button, input, textarea, select {
     </div>
 
     <!-- Mobile-Only Gradient Watermark Wordmark -->
-    <div class="sp-footer-mobile-watermark" aria-hidden="true">SILVERPINE</div>
+    <div class="sp-footer-mobile-watermark" aria-hidden="true"><img src="assets/images/Silverpine-NLfooter.png" alt="" class="sp-footer-mobile-watermark-img" /></div>
 
     <!-- Step 3: Bottom Legal Bar -->
     <div class="sp-footer-bottom-bar" data-sp-footer-step="3">
