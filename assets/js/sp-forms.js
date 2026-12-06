@@ -58,6 +58,38 @@ window.SILVERPINE_FORM_ENDPOINT = window.SILVERPINE_FORM_ENDPOINT || "https://sc
     }
   }
 
+  var DOC_LANG = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
+  var I18N = {
+    en: {
+      fileDefault: "PDF or PNG (optional, max 10 MB)",
+      honeypotOk: "Thank you. Your inquiry has been received.",
+      badFileExt: "Please upload a PDF, PNG, or JPG file.",
+      fileTooLarge: "The attached file exceeds the 10 MB limit. Please upload a smaller file or email sales@silverpine.ch.",
+      sending: "Sending...",
+      defaultSuccess: "Thank you. Your inquiry has been received — our team will respond directly in strict confidence.",
+      sendError: "Something went wrong while sending your inquiry. Please email sales@silverpine.ch or call +41 79 395 49 58."
+    },
+    fr: {
+      fileDefault: "PDF ou PNG (optionnel, max. 10 Mo)",
+      honeypotOk: "Merci. Votre demande a bien été reçue.",
+      badFileExt: "Veuillez télécharger un fichier PDF, PNG ou JPG.",
+      fileTooLarge: "Le fichier joint dépasse la limite de 10 Mo. Veuillez choisir un fichier plus léger ou écrire à sales@silverpine.ch.",
+      sending: "Envoi en cours...",
+      defaultSuccess: "Merci. Votre demande a bien été reçue — notre équipe vous répondra directement et en toute confidentialité.",
+      sendError: "Une erreur s'est produite lors de l'envoi de votre demande. Veuillez écrire à sales@silverpine.ch ou appeler le +41 79 395 49 58."
+    },
+    de: {
+      fileDefault: "PDF oder PNG (optional, max. 10 MB)",
+      honeypotOk: "Vielen Dank. Ihre Anfrage wurde erhalten.",
+      badFileExt: "Bitte laden Sie eine PDF-, PNG- oder JPG-Datei hoch.",
+      fileTooLarge: "Die angehängte Datei überschreitet das Limit von 10 MB. Bitte wählen Sie eine kleinere Datei oder schreiben Sie an sales@silverpine.ch.",
+      sending: "Wird gesendet...",
+      defaultSuccess: "Vielen Dank. Ihre Anfrage wurde erhalten — unser Team meldet sich persönlich und streng vertraulich bei Ihnen.",
+      sendError: "Beim Senden Ihrer Anfrage ist ein Fehler aufgetreten. Bitte schreiben Sie an sales@silverpine.ch oder rufen Sie +41 79 395 49 58 an."
+    }
+  };
+  var T = I18N[DOC_LANG] || I18N.en;
+
   function bindForm(form) {
     if (!form || form.dataset.spWebhookBound === "1") return;
     form.dataset.spWebhookBound = "1";
@@ -81,7 +113,7 @@ window.SILVERPINE_FORM_ENDPOINT = window.SILVERPINE_FORM_ENDPOINT || "https://sc
       fileInput.addEventListener("change", function () {
         var f = fileInput.files && fileInput.files[0];
         if (!f) {
-          fileLabel.textContent = "PDF or PNG (optional, max 10 MB)";
+          fileLabel.textContent = T.fileDefault;
           return;
         }
         var mb = (f.size / (1024 * 1024)).toFixed(1);
@@ -97,7 +129,7 @@ window.SILVERPINE_FORM_ENDPOINT = window.SILVERPINE_FORM_ENDPOINT || "https://sc
       // Bot honeypot check
       var hpField = form.querySelector('input[name="_sp_hp"]');
       if (hpField && hpField.value) {
-        showFeedback(form, "Thank you. Your inquiry has been received.", false);
+        showFeedback(form, T.honeypotOk, false);
         form.reset();
         return;
       }
@@ -112,11 +144,11 @@ window.SILVERPINE_FORM_ENDPOINT = window.SILVERPINE_FORM_ENDPOINT || "https://sc
       var fileObj = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
       if (fileObj) {
         if (!ALLOWED_EXT.test(fileObj.name)) {
-          showFeedback(form, "Please upload a PDF, PNG, or JPG file.", true);
+          showFeedback(form, T.badFileExt, true);
           return;
         }
         if (fileObj.size > MAX_FILE_BYTES) {
-          showFeedback(form, "The attached file exceeds the 10 MB limit. Please upload a smaller file or email sales@silverpine.ch.", true);
+          showFeedback(form, T.fileTooLarge, true);
           return;
         }
       }
@@ -125,7 +157,7 @@ window.SILVERPINE_FORM_ENDPOINT = window.SILVERPINE_FORM_ENDPOINT || "https://sc
       var submitSpan = submitBtn ? submitBtn.querySelector("span") : null;
       var origLabel = submitSpan ? submitSpan.textContent : (submitBtn ? submitBtn.textContent : "");
       if (submitBtn) submitBtn.disabled = true;
-      if (submitSpan) submitSpan.textContent = "Sending...";
+      if (submitSpan) submitSpan.textContent = T.sending;
 
       try {
         var first = getVal(form, ['[name="first_name"]', "#p-fname", "#d-fname", "#spGenFirst"]);
@@ -166,14 +198,12 @@ window.SILVERPINE_FORM_ENDPOINT = window.SILVERPINE_FORM_ENDPOINT || "https://sc
           });
         }
 
-        var successText =
-          form.getAttribute("data-sp-success") ||
-          "Thank you. Your inquiry has been received — our team will respond directly in strict confidence.";
+        var successText = form.getAttribute("data-sp-success") || T.defaultSuccess;
         showFeedback(form, successText, false);
         form.reset();
-        if (fileLabel) fileLabel.textContent = "PDF or PNG (optional, max 10 MB)";
+        if (fileLabel) fileLabel.textContent = T.fileDefault;
       } catch (err) {
-        showFeedback(form, "Something went wrong while sending your inquiry. Please email sales@silverpine.ch or call +41 79 395 49 58.", true);
+        showFeedback(form, T.sendError, true);
       } finally {
         if (submitBtn) submitBtn.disabled = false;
         if (submitSpan) submitSpan.textContent = origLabel;
