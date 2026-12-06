@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="fr-CH" prefix="og: https://ogp.me/ns#"><head>
+  <script id="sp-anti-flash">(function(){try{if(sessionStorage.getItem('sp_page_swipe')==='1'){document.documentElement.classList.add('sp-swiping');}}catch(e){}})();</script><style id="sp-anti-flash-style">html.sp-swiping,html.sp-swiping body{background-color:#1f201f!important;}</style>
   <link rel="preload" href="../assets/fonts/ivymode.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -669,9 +670,6 @@ button, input, textarea, select {
 /* ==========================================================================
    ARCHITECTURAL CURTAIN SWIPE PAGE TRANSITION (SITE-WIDE, ABOVE MENUS)
    ========================================================================== */
-@view-transition {
-  navigation: auto;
-}
 .sp-page-swipe-curtain {
   position: fixed !important;
   top: 0 !important;
@@ -2636,75 +2634,122 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <script id="sp-page-transition-script">
 (function () {
-  var curtain = document.getElementById('spPageSwipeCurtain');
+    // Architectural Upward Curtain Swipe (Desktop) + Silky Opacity Veil (Mobile)
+  const curtain = document.getElementById('spPageSwipeCurtain');
   if (!curtain) return;
 
-  function clearCurtain() {
-    curtain.classList.remove('is-leaving', 'is-cover-instant', 'is-revealing');
-    document.body.classList.remove('sp-page-entering');
-    document.body.classList.add('sp-page-entered');
+  function clearAntiFlash() {
+    document.documentElement.classList.remove('sp-swiping');
   }
 
   function revealIncomingPage() {
-    var wasSwiping = curtain.classList.contains('is-cover-instant');
+    const wasSwiping = curtain.classList.contains('is-cover-instant') || document.documentElement.classList.contains('sp-swiping');
     try { sessionStorage.removeItem('sp_page_swipe'); } catch (e) {}
     if (wasSwiping) {
-      requestAnimationFrame(function () {
+      let revealed = false;
+      function doReveal() {
+        if (revealed) return;
+        revealed = true;
         requestAnimationFrame(function () {
-          curtain.classList.remove('is-cover-instant');
-          curtain.classList.add('is-revealing');
-          document.body.classList.remove('sp-page-entering');
-          document.body.classList.add('sp-page-entered');
-          setTimeout(function () {
-            curtain.classList.remove('is-revealing');
-          }, 720);
+          requestAnimationFrame(function () {
+            clearAntiFlash();
+            curtain.classList.remove('is-cover-instant');
+            curtain.classList.add('is-revealing');
+            document.body.classList.remove('sp-page-entering');
+            document.body.classList.add('sp-page-entered');
+            if (document.getElementById('sp-hero-section')) {
+              document.body.classList.add('sp-hero-ready');
+            }
+            setTimeout(function () {
+              curtain.classList.remove('is-revealing');
+            }, 680);
+          });
         });
-      });
+      }
+      // Wait briefly for web fonts (max 180ms) so incoming page paints crisp before unveiling
+      if (document.fonts && document.fonts.ready) {
+        Promise.race([
+          document.fonts.ready,
+          new Promise(function (res) { setTimeout(res, 180); })
+        ]).then(doReveal, doReveal);
+      } else {
+        doReveal();
+      }
     } else {
+      clearAntiFlash();
       document.body.classList.remove('sp-page-entering');
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', revealIncomingPage);
-  } else {
-    revealIncomingPage();
-  }
+  revealIncomingPage();
 
+  // Safety reset for browser Back/Forward cache (bfcache / iOS swipe-back)
   window.addEventListener('pageshow', function (evt) {
-    if (evt.persisted) clearCurtain();
+    if (evt.persisted) {
+      isNavigating = false;
+      clearAntiFlash();
+      curtain.classList.remove('is-leaving', 'is-cover-instant', 'is-revealing');
+      curtain.style.transition = '';
+      curtain.style.transform = '';
+      document.body.classList.remove('sp-page-entering');
+      document.body.classList.add('sp-page-entered');
+      if (document.getElementById('sp-hero-section')) {
+        document.body.classList.add('sp-hero-ready');
+      }
+    }
   });
 
-  var isNavigating = false;
+  // Intercept internal page navigation for smooth page transition
+  let isNavigating = false;
   document.addEventListener('click', function (e) {
     if (isNavigating) return;
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var link = e.target.closest('a[href]');
+
+    const link = e.target.closest('a[href]');
     if (!link) return;
-    var href = link.getAttribute('href') || '';
+
+    const href = link.getAttribute('href') || '';
     if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
     if (link.target && link.target.toLowerCase() === '_blank') return;
     if (link.hasAttribute('download') || /\.pdf(\?|$)/i.test(href)) return;
-    var dest;
-    try { dest = new URL(href, window.location.href); } catch (err) { return; }
+
+    let dest;
+    try {
+      dest = new URL(href, window.location.href);
+    } catch (err) {
+      return;
+    }
     if (dest.origin !== window.location.origin) return;
     if (dest.pathname === window.location.pathname && dest.search === window.location.search) return;
 
     e.preventDefault();
     isNavigating = true;
+
     try { sessionStorage.setItem('sp_page_swipe', '1'); } catch (err) {}
 
-    curtain.classList.remove('is-revealing', 'is-cover-instant');
-    curtain.style.transition = 'none';
-    curtain.style.transform = 'translate3d(0, 104%, 0)';
-    void curtain.offsetHeight;
-    curtain.style.transition = '';
-    curtain.style.transform = '';
-    curtain.classList.add('is-leaving');
+    const isMobile = window.innerWidth <= 768;
+    const fromDarkOverlay = !!link.closest('#sp-offscreen-menu, #sp-mobile-lang-menu');
 
-    setTimeout(function () {
-      window.location.href = dest.href;
-    }, 410);
+    curtain.classList.remove('is-revealing', 'is-cover-instant');
+    if (isMobile) {
+      curtain.style.transition = '';
+      curtain.style.transform = '';
+      void curtain.offsetHeight;
+      curtain.classList.add('is-leaving');
+      setTimeout(function () {
+        window.location.href = dest.href;
+      }, fromDarkOverlay ? 180 : 270);
+    } else {
+      curtain.style.transition = 'none';
+      curtain.style.transform = 'translate3d(0, 104%, 0)';
+      void curtain.offsetHeight;
+      curtain.style.transition = '';
+      curtain.style.transform = '';
+      curtain.classList.add('is-leaving');
+      setTimeout(function () {
+        window.location.href = dest.href;
+      }, 410);
+    }
   }, true);
 })();
 </script>
@@ -2862,6 +2907,44 @@ document.addEventListener('DOMContentLoaded', function () {
   #sp-offscreen-menu .sp-menu-nav-item:hover .sp-menu-nav-link,
   #sp-offscreen-menu .sp-menu-nav-link:active {
     opacity: 1 !important;
+  }
+}
+</style>
+<style id="sp-mobile-smooth-transition">
+@media (max-width: 768px) {
+  #spPageSwipeCurtain.sp-page-swipe-curtain {
+    transform: translate3d(0, 0, 0) !important;
+    opacity: 0 !important;
+    border-top: none !important;
+    will-change: opacity !important;
+    transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  #spPageSwipeCurtain.sp-page-swipe-curtain.is-leaving {
+    transform: translate3d(0, 0, 0) !important;
+    opacity: 1 !important;
+    pointer-events: all !important;
+    transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  #spPageSwipeCurtain.sp-page-swipe-curtain.is-cover-instant {
+    transform: translate3d(0, 0, 0) !important;
+    opacity: 1 !important;
+    transition: none !important;
+    pointer-events: all !important;
+  }
+  #spPageSwipeCurtain.sp-page-swipe-curtain.is-revealing {
+    transform: translate3d(0, 0, 0) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  body.sp-page-entering main {
+    opacity: 0 !important;
+    transform: translate3d(0, 8px, 0) !important;
+  }
+  body.sp-page-entered main {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
 }
 </style>
