@@ -2730,8 +2730,8 @@ button, input, textarea, select {
     padding: 0 20px !important;
     margin: 0 0 24px 0 !important;
     box-sizing: border-box !important;
-    overflow: hidden !important;
-    mix-blend-mode: multiply !important;
+    overflow: visible !important;
+    mix-blend-mode: normal !important;
     background-color: transparent !important;
   }
   .sp-bespoke-sketch-video {
@@ -2741,27 +2741,13 @@ button, input, textarea, select {
     display: block !important;
     width: 100% !important;
     height: auto !important;
-    aspect-ratio: 1718 / 1258 !important;
+    aspect-ratio: 680 / 392 !important;
     object-fit: contain !important;
-    clip-path: inset(2px 100% 2px 3.5%) !important;
-    opacity: 0.2;
-    transform: translate3d(-8px, 0, 0);
-    filter: grayscale(100%) contrast(1.18) brightness(1.08) !important;
-    transition: clip-path 1.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease, transform 1.85s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: clip-path, opacity, transform;
-  }
-  .sp-bespoke-sketch-wrap.is-drawn .sp-bespoke-sketch-img {
-    clip-path: inset(2px 2px 2px 3.5%) !important;
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sp-bespoke-sketch-img {
-      clip-path: inset(2px 2px 2px 3.5%) !important;
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
-    }
+    background: transparent !important;
+    clip-path: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
   .sp-bespoke-content {
     padding: 0 20px !important;
@@ -3567,7 +3553,7 @@ button, input, textarea, select {
         <video id="spHistorySketchVideo" muted playsinline preload="auto" poster="../assets/sketch/architecture-sketch.webp" class="sp-bespoke-sketch-video">
           <source src="../assets/sketch/sketch-drawing.mp4" type="video/mp4" />
         </video>
-        <img src="../assets/sketch/architecture-sketch.webp" alt="" class="sp-bespoke-sketch-img" loading="eager" decoding="async" />
+        <img id="spHistorySketchImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 680 392'/%3E" data-src="../assets/sketch/sketch-drawing-mobile.webp" data-static-src="../assets/sketch/architecture-sketch-transparent.webp" alt="" class="sp-bespoke-sketch-img" loading="eager" decoding="async" />
       </div>
 
       <!-- Right-Half Editorial Content matching Image 3 -->
@@ -4308,11 +4294,23 @@ document.addEventListener('DOMContentLoaded', function () {
         });
       });
 
-      // 4. Hand-Drawn Architectural Sketch Draw-In Effect (works across desktop, tablet & mobile!)
+      // 4. Hand-Drawn Architectural Sketch Draw-In Effect (real stroke-by-stroke animation on desktop, tablet & mobile!)
       const sketchVideo = document.getElementById('spHistorySketchVideo');
+      const sketchImg = document.getElementById('spHistorySketchImg');
       const sketchWrap = document.querySelector('.sp-bespoke-sketch-wrap');
       const historySec = document.getElementById('our-history');
       let historyHasPlayed = false;
+      function startTransparentSketchAnim() {
+        if (!sketchImg || sketchImg.dataset.started) return;
+        sketchImg.dataset.started = '1';
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const targetUrl = prefersReduced
+          ? (sketchImg.getAttribute('data-static-src') || sketchImg.getAttribute('data-src'))
+          : sketchImg.getAttribute('data-src');
+        if (targetUrl) {
+          sketchImg.src = targetUrl;
+        }
+      }
       function triggerHistorySketch() {
         if (historyHasPlayed) return;
         historyHasPlayed = true;
@@ -4322,11 +4320,11 @@ document.addEventListener('DOMContentLoaded', function () {
           });
         }
         if (sketchWrap) {
-          requestAnimationFrame(function () {
-            sketchWrap.classList.add('is-drawn');
-          });
+          sketchWrap.classList.add('is-drawn');
         }
-        if (sketchVideo && window.innerWidth > 768) {
+        if (window.innerWidth <= 768) {
+          startTransparentSketchAnim();
+        } else if (sketchVideo) {
           try {
             sketchVideo.currentTime = 0;
             sketchVideo.playbackRate = 1.0;
@@ -4334,8 +4332,8 @@ document.addEventListener('DOMContentLoaded', function () {
           const playPromise = sketchVideo.play();
           if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(function () {
-              // Autoplay blocked (e.g., Low Power Mode): fall back smoothly to animated ink sketch
               if (sketchWrap) sketchWrap.classList.add('is-fallback-img', 'is-drawn');
+              startTransparentSketchAnim();
             });
           }
         }
@@ -4349,7 +4347,7 @@ document.addEventListener('DOMContentLoaded', function () {
               sketchObs.unobserve(sketchTarget);
             }
           });
-        }, { threshold: 0.22, rootMargin: '0px' });
+        }, { threshold: 0.15, rootMargin: '0px' });
         sketchObs.observe(sketchTarget);
       } else {
         triggerHistorySketch();
