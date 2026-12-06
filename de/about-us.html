@@ -876,6 +876,9 @@
       filter: grayscale(100%) contrast(1.12) brightness(1.09);
       clip-path: inset(2px 2px 2px 18px);
     }
+    .sp-bespoke-sketch-img {
+      display: none;
+    }
 
     /* Right-half editorial column aligned cleanly with clear separation from sketch */
     .sp-bespoke-content {
@@ -2694,9 +2697,9 @@ button, input, textarea, select {
     min-height: 120px !important;
   }
 
-  /* Clean, full-width Our History & Heritage mobile layout (pure white so iOS Safari <video> blends seamlessly) */
+  /* Clean, full-width Our History & Heritage mobile layout (native <img> + multiply blend: instant load, zero white box) */
   .sp-bespoke-history-section {
-    background-color: #ffffff !important;
+    background-color: var(--sp-ivory-paper) !important;
     padding: 48px 0 56px !important;
     min-height: 0 !important;
   }
@@ -2716,15 +2719,20 @@ button, input, textarea, select {
     margin: 0 0 24px 0 !important;
     box-sizing: border-box !important;
     overflow: hidden !important;
-    mix-blend-mode: normal !important;
-    background-color: #ffffff !important;
+    mix-blend-mode: multiply !important;
+    background-color: transparent !important;
   }
   .sp-bespoke-sketch-video {
+    display: none !important;
+  }
+  .sp-bespoke-sketch-img {
+    display: block !important;
     width: 100% !important;
     height: auto !important;
-    clip-path: none !important;
-    mix-blend-mode: normal !important;
-    filter: grayscale(100%) contrast(1.16) brightness(1.06) !important;
+    aspect-ratio: 1718 / 1258 !important;
+    object-fit: contain !important;
+    clip-path: inset(2px 2px 2px 3.5%) !important;
+    filter: grayscale(100%) contrast(1.18) brightness(1.08) !important;
   }
   .sp-bespoke-content {
     padding: 0 20px !important;
@@ -3525,11 +3533,12 @@ button, input, textarea, select {
         </svg>
       </div>
 
-      <!-- Exact Hand-Drawn Architectural Ink Sketch Video (auto-draws on scroll into view!) -->
+      <!-- Exact Hand-Drawn Architectural Ink Sketch Video (auto-draws on desktop; reliable static ink sketch on mobile) -->
       <div class="sp-bespoke-sketch-wrap" aria-hidden="true">
         <video id="spHistorySketchVideo" muted playsinline preload="auto" poster="../assets/sketch/architecture-sketch.webp" class="sp-bespoke-sketch-video">
           <source src="../assets/sketch/sketch-drawing.mp4" type="video/mp4" />
         </video>
+        <img src="../assets/sketch/architecture-sketch.webp" alt="" class="sp-bespoke-sketch-img" loading="eager" decoding="async" />
       </div>
 
       <!-- Right-Half Editorial Content matching Image 3 -->
@@ -3754,7 +3763,6 @@ button, input, textarea, select {
       <div>Copyright © 2026 Silverpine AG. Alle Rechte vorbehalten.</div>
       <div class="sp-footer-legal-links">
         <a href="privacy-policy.html">Datenschutzbestimmungen</a>
-        <a href="terms-and-conditions.html">Nutzungsbedingungen</a>
       </div>
     </div>
   </div>
@@ -4353,5 +4361,131 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   </script>
+<style id="sp-mobile-menu-center-lock">
+@media (max-width: 768px) {
+  #sp-offscreen-menu.sp-offscreen-menu {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100svh !important;
+    background-color: #2d2d2d !important;
+    overflow: hidden !important;
+  }
+  #sp-offscreen-menu .sp-menu-img-col,
+  #sp-offscreen-menu .sp-menu-close-label {
+    display: none !important;
+  }
+  #sp-offscreen-menu .sp-menu-top-bar {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 20px 20px !important;
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+  #sp-offscreen-menu .sp-menu-close-btn {
+    padding: 4px 0 !important;
+    gap: 0 !important;
+  }
+  #sp-offscreen-menu .sp-menu-close-icon {
+    width: 26px !important;
+    height: 26px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #sp-offscreen-menu .sp-menu-close-icon svg {
+    width: 26px !important;
+    height: 26px !important;
+    stroke-width: 1.15 !important;
+  }
+  #sp-offscreen-menu .sp-menu-split {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  #sp-offscreen-menu .sp-menu-list-col,
+  #sp-offscreen-menu.is-open .sp-menu-list-col {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    flex: 1 1 auto !important;
+    padding: 88px 24px 88px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+    text-align: center !important;
+  }
+  #sp-offscreen-menu .sp-menu-nav {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #sp-offscreen-menu .sp-menu-nav-list {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 24px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+  #sp-offscreen-menu .sp-menu-nav-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+  #sp-offscreen-menu .sp-menu-nav-link,
+  #sp-offscreen-menu .sp-menu-nav-list:hover .sp-menu-nav-link,
+  #sp-offscreen-menu .sp-menu-nav-item:hover .sp-menu-nav-link,
+  #sp-offscreen-menu .sp-menu-nav-item.is-active .sp-menu-nav-link,
+  #sp-offscreen-menu .sp-menu-nav-link:hover,
+  #sp-offscreen-menu .sp-menu-nav-link:focus,
+  #sp-offscreen-menu .sp-menu-nav-link:active {
+    display: inline-block !important;
+    font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
+    font-size: 26px !important;
+    font-weight: 300 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
+    color: #ffffff !important;
+    opacity: 0.94 !important;
+    text-align: center !important;
+    padding: 4px 0 !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    transition: opacity 0.25s ease !important;
+  }
+  #sp-offscreen-menu .sp-menu-nav-item.is-active .sp-menu-nav-link,
+  #sp-offscreen-menu .sp-menu-nav-item:hover .sp-menu-nav-link,
+  #sp-offscreen-menu .sp-menu-nav-link:active {
+    opacity: 1 !important;
+  }
+}
+</style>
 </body>
 </html>
