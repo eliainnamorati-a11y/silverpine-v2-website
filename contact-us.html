@@ -15,6 +15,7 @@
   <meta property="og:image" content="assets/images/contact-gallery.webp" />
   <link rel="icon" type="image/jpeg" sizes="32x32" href="assets/images/cropped-silverpine-favicon-32x32.jpg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/cropped-silverpine-favicon-180x180.jpg" />
+  <link rel="preload" href="assets/fonts/ivymode.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -337,54 +338,68 @@
 }
 
 /* ==========================================================================
-   ARCHITECTURAL CURTAIN SWIPE PAGE TRANSITION (SITE-WIDE)
+   ARCHITECTURAL CURTAIN SWIPE PAGE TRANSITION (SITE-WIDE, ABOVE MENUS)
    ========================================================================== */
+@view-transition {
+  navigation: auto;
+}
 .sp-page-swipe-curtain {
   position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  z-index: 999998 !important;
-  background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%) !important;
-  border-top: 1px solid #e6e6e6 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+  min-height: 100lvh !important;
+  z-index: 2147483640 !important;
+  background: #1f201f !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   pointer-events: none !important;
-  transform: translateY(104%) !important;
+  transform: translate3d(0, 104%, 0) !important;
   will-change: transform !important;
 }
-
+.sp-page-swipe-curtain::after {
+  content: "" !important;
+  width: 148px !important;
+  height: 24px !important;
+  background: url("assets/images/Silverpine-logo.webp") center/contain no-repeat !important;
+  filter: brightness(1.18) !important;
+  opacity: 0.72 !important;
+}
 /* Instant cover on arriving page (before first paint) */
 .sp-page-swipe-curtain.is-cover-instant {
   transition: none !important;
-  transform: translateY(0%) !important;
+  transform: translate3d(0, 0%, 0) !important;
   pointer-events: all !important;
 }
 /* Smooth upward curtain wipe revealing the new page */
 .sp-page-swipe-curtain.is-revealing {
-  transition: transform 0.78s cubic-bezier(0.76, 0, 0.24, 1) !important;
-  transform: translateY(-104%) !important;
+  transition: transform 0.68s cubic-bezier(0.76, 0, 0.24, 1) !important;
+  transform: translate3d(0, -104%, 0) !important;
   pointer-events: none !important;
 }
 /* Smooth upward curtain swipe covering the outgoing page */
 .sp-page-swipe-curtain.is-leaving {
-  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1) !important;
-  transform: translateY(0%) !important;
+  transition: transform 0.42s cubic-bezier(0.76, 0, 0.24, 1) !important;
+  transform: translate3d(0, 0%, 0) !important;
   pointer-events: all !important;
 }
 /* Subtle content glide-in on non-home pages after curtain reveals */
 body.sp-page-entering main {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate3d(0, 14px, 0);
 }
 body.sp-page-entered main {
   opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 @media (prefers-reduced-motion: reduce) {
   .sp-page-swipe-curtain {
     display: none !important;
@@ -2376,6 +2391,158 @@ button, input, textarea, select {
   }
 }
 </style>
+<style id="sp-mobile-footer-lenval-css">
+/* ==========================================================================
+   MOBILE-ONLY LENVAL-INSPIRED ARCHITECTURAL FOOTER (<= 768px ONLY)
+   Desktop footer remains 100% untouched
+   ========================================================================== */
+.sp-footer-mobile-watermark {
+  display: none !important;
+}
+@media (max-width: 768px) {
+  #spArchitecturalFooter.sp-original-footer {
+    background-color: #1f201f !important;
+    padding: 52px 0 28px 0 !important;
+  }
+  #spArchitecturalFooter .sp-footer-container {
+    padding: 0 20px !important;
+  }
+  #spArchitecturalFooter .sp-footer-line-track,
+  #spArchitecturalFooter .sp-footer-head-row,
+  #spArchitecturalFooter .sp-footer-brand-col,
+  #spArchitecturalFooter .sp-footer-mobile-heading {
+    display: none !important;
+  }
+  #spArchitecturalFooter .sp-footer-grid > .sp-footer-col[data-sp-footer-idx="2"] {
+    display: none !important;
+  }
+  #spArchitecturalFooter .sp-footer-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) !important;
+    gap: 16px !important;
+    padding: 0 0 56px 0 !important;
+    align-items: start !important;
+  }
+  /* Left Column: Large Ivy Mode essential navigation */
+  #spArchitecturalFooter .sp-footer-col[data-sp-footer-idx="1"] .sp-footer-nav-list {
+    gap: 4px !important;
+  }
+  #spArchitecturalFooter .sp-footer-col[data-sp-footer-idx="1"] .sp-footer-nav-list a {
+    font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
+    font-size: clamp(20px, 5.6vw, 25px) !important;
+    font-weight: 300 !important;
+    line-height: 1.28 !important;
+    letter-spacing: -0.015em !important;
+    color: #ffffff !important;
+    opacity: 0.94 !important;
+  }
+  #spArchitecturalFooter .sp-footer-col[data-sp-footer-idx="1"] .sp-footer-nav-list a:hover {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  /* Right Column: Compact Lenval-style contact & headquarters stack */
+  #spArchitecturalFooter .sp-footer-col[data-sp-footer-idx="3"] {
+    padding-top: 4px !important;
+  }
+  #spArchitecturalFooter .sp-footer-col[data-sp-footer-idx="3"]::before {
+    content: "SILVERPINE AG" !important;
+    display: block !important;
+    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+    margin-bottom: 10px !important;
+  }
+  #spArchitecturalFooter .sp-footer-contact-links {
+    gap: 6px !important;
+    margin-bottom: 20px !important;
+  }
+  #spArchitecturalFooter .sp-footer-contact-serif {
+    font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
+    font-size: 13.5px !important;
+    font-weight: 300 !important;
+    letter-spacing: 0.01em !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    line-height: 1.38 !important;
+    word-break: break-word !important;
+  }
+  #spArchitecturalFooter .sp-footer-address-block {
+    padding-top: 0 !important;
+    border-top: none !important;
+    max-width: none !important;
+  }
+  #spArchitecturalFooter .sp-footer-address-block::before {
+    content: "HEADQUARTERS" !important;
+    display: block !important;
+    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+    margin-bottom: 8px !important;
+  }
+  #spArchitecturalFooter .sp-footer-address-block p.sp-footer-address-company {
+    display: none !important;
+  }
+  #spArchitecturalFooter .sp-footer-address-block p {
+    font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
+    font-size: 13px !important;
+    font-weight: 300 !important;
+    line-height: 1.48 !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+  }
+  /* Monumental Edge-to-Edge Gradient-Faded SILVERPINE Watermark */
+  #spArchitecturalFooter .sp-footer-mobile-watermark {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    font-family: "Ivy Mode", "IvyMode-Light", Didot, Georgia, serif !important;
+    font-size: clamp(32px, 11.4vw, 56px) !important;
+    font-weight: 300 !important;
+    letter-spacing: 0.18em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    padding-left: 0.18em !important;
+    margin: 4px 0 22px 0 !important;
+    color: #ffffff !important;
+    user-select: none !important;
+    pointer-events: none !important;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.16) 54%, rgba(0, 0, 0, 0) 94%) !important;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.16) 54%, rgba(0, 0, 0, 0) 94%) !important;
+  }
+  /* Minimal Left-Aligned Legal Bar */
+  #spArchitecturalFooter .sp-footer-bottom-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.88) !important;
+    line-height: 1.55 !important;
+  }
+  #spArchitecturalFooter .sp-footer-legal-links {
+    display: flex !important;
+    gap: 16px !important;
+    justify-content: flex-start !important;
+  }
+  #spArchitecturalFooter .sp-footer-legal-links a {
+    font-size: 9px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.88) !important;
+  }
+}
+</style>
 </head>
 <body class="sp-contact-page">
 
@@ -3049,6 +3216,9 @@ button, input, textarea, select {
       <div class="sp-footer-line is-bottom" data-sp-footer-line="bottom"></div>
     </div>
 
+    <!-- Mobile-Only Gradient Watermark Wordmark -->
+    <div class="sp-footer-mobile-watermark" aria-hidden="true">SILVERPINE</div>
+
     <!-- Step 3: Bottom Legal Bar -->
     <div class="sp-footer-bottom-bar" data-sp-footer-step="3">
       <div>Copyright &copy; 2026 Silverpine AG. All rights reserved.</div>
@@ -3180,7 +3350,7 @@ document.addEventListener('DOMContentLoaded', function () {
           }
           setTimeout(function () {
             curtain.classList.remove('is-revealing');
-          }, 840);
+          }, 720);
         });
       });
     } else {
@@ -3233,7 +3403,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Reset curtain cleanly below viewport, then swipe smoothly up to cover
     curtain.classList.remove('is-revealing', 'is-cover-instant');
     curtain.style.transition = 'none';
-    curtain.style.transform = 'translateY(104%)';
+    curtain.style.transform = 'translate3d(0, 104%, 0)';
     void curtain.offsetHeight;
     curtain.style.transition = '';
     curtain.style.transform = '';
@@ -3241,7 +3411,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     setTimeout(function () {
       window.location.href = dest.href;
-    }, 480);
+    }, 410);
   }, true);
 
   // Minimal Architectural Cookie Card (Lenval-style, Silverpine charcoal)
