@@ -17,7 +17,7 @@
   <meta property="og:title" content="À propos de Silverpine | Promoteur immobilier familial à Nidwald" />
   <meta property="og:description" content="Découvrez Silverpine AG : groupe d’investissement et promoteur immobilier familial suisse basé à Ennetbürgen (Nidwald), guidé par l’intégrité, la précision architecturale et une vision à long terme." />
   <meta property="og:url" content="https://silverpine.ch/fr/about-us.html" />
-  <meta property="og:image" content="../assets/images/silverpine-open-graph.jpg" />
+  <meta property="og:image" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/assets/images/silverpine-open-graph.jpg?v=2" />
   <meta property="og:site_name" content="Silverpine" />
   <meta property="og:locale" content="fr_CH" />
 
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="À propos de Silverpine | Promoteur immobilier familial à Nidwald" />
   <meta name="twitter:description" content="Découvrez Silverpine AG : groupe d’investissement et promoteur immobilier familial suisse basé à Ennetbürgen (Nidwald), guidé par l’intégrité, la précision architecturale et une vision à long terme." />
-  <meta name="twitter:image" content="../assets/images/silverpine-open-graph.jpg" />
+  <meta name="twitter:image" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/assets/images/silverpine-open-graph.jpg?v=2" />
 
   <link rel="icon" type="image/jpeg" sizes="32x32" href="../assets/images/cropped-silverpine-favicon-32x32.jpg" />
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/cropped-silverpine-favicon-180x180.jpg" />
@@ -878,6 +878,18 @@
     }
     .sp-bespoke-sketch-img {
       display: none;
+    }
+    .sp-bespoke-sketch-wrap.is-fallback-img .sp-bespoke-sketch-video {
+      display: none !important;
+    }
+    .sp-bespoke-sketch-wrap.is-fallback-img .sp-bespoke-sketch-img {
+      display: block !important;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1718 / 1258;
+      object-fit: contain;
+      filter: grayscale(100%) contrast(1.12) brightness(1.09);
+      clip-path: inset(2px 2px 2px 18px);
     }
 
     /* Right-half editorial column aligned cleanly with clear separation from sketch */
@@ -2731,8 +2743,25 @@ button, input, textarea, select {
     height: auto !important;
     aspect-ratio: 1718 / 1258 !important;
     object-fit: contain !important;
-    clip-path: inset(2px 2px 2px 3.5%) !important;
+    clip-path: inset(2px 100% 2px 3.5%) !important;
+    opacity: 0.2;
+    transform: translate3d(-8px, 0, 0);
     filter: grayscale(100%) contrast(1.18) brightness(1.08) !important;
+    transition: clip-path 1.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease, transform 1.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: clip-path, opacity, transform;
+  }
+  .sp-bespoke-sketch-wrap.is-drawn .sp-bespoke-sketch-img {
+    clip-path: inset(2px 2px 2px 3.5%) !important;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sp-bespoke-sketch-img {
+      clip-path: inset(2px 2px 2px 3.5%) !important;
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
   }
   .sp-bespoke-content {
     padding: 0 20px !important;
@@ -4187,9 +4216,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         currentWwd = newIdx;
-        if (newIdx === 3 && typeof triggerHistoryEarly === 'function') {
-          triggerHistoryEarly();
-        }
       }
 
       let wwdTarget = 0;
@@ -4282,11 +4308,12 @@ document.addEventListener('DOMContentLoaded', function () {
         });
       });
 
-      // 4. Hand-Drawn Architectural Sketch Draw-In Effect (triggers as soon as Our Values hits Responsibility!)
+      // 4. Hand-Drawn Architectural Sketch Draw-In Effect (works across desktop, tablet & mobile!)
       const sketchVideo = document.getElementById('spHistorySketchVideo');
+      const sketchWrap = document.querySelector('.sp-bespoke-sketch-wrap');
       const historySec = document.getElementById('our-history');
       let historyHasPlayed = false;
-      function triggerHistoryEarly() {
+      function triggerHistorySketch() {
         if (historyHasPlayed) return;
         historyHasPlayed = true;
         if (historySec) {
@@ -4294,22 +4321,38 @@ document.addEventListener('DOMContentLoaded', function () {
             el.classList.add('is-visible');
           });
         }
-        if (sketchVideo) {
-          sketchVideo.currentTime = 0;
-          try { sketchVideo.playbackRate = 1.25; } catch (e) {}
-          sketchVideo.play().catch(function () {});
+        if (sketchWrap) {
+          requestAnimationFrame(function () {
+            sketchWrap.classList.add('is-drawn');
+          });
+        }
+        if (sketchVideo && window.innerWidth > 768) {
+          try {
+            sketchVideo.currentTime = 0;
+            sketchVideo.playbackRate = 1.0;
+          } catch (e) {}
+          const playPromise = sketchVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {
+              // Autoplay blocked (e.g., Low Power Mode): fall back smoothly to animated ink sketch
+              if (sketchWrap) sketchWrap.classList.add('is-fallback-img', 'is-drawn');
+            });
+          }
         }
       }
-      if (sketchVideo && historySec && 'IntersectionObserver' in window) {
+      const sketchTarget = sketchWrap || historySec;
+      if (sketchTarget && 'IntersectionObserver' in window) {
         const sketchObs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              triggerHistoryEarly();
-              sketchObs.unobserve(historySec);
+              triggerHistorySketch();
+              sketchObs.unobserve(sketchTarget);
             }
           });
-        }, { threshold: 0.01, rootMargin: '0px 0px 360px 0px' });
-        sketchObs.observe(historySec);
+        }, { threshold: 0.22, rootMargin: '0px' });
+        sketchObs.observe(sketchTarget);
+      } else {
+        triggerHistorySketch();
       }
       // 5. Scroll-Scrubbed Word-by-Word Reveal for Founder Quote (#founder-quote)
       const quoteSec = document.getElementById('founder-quote');
