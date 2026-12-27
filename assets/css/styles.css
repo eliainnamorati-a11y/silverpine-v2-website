@@ -2,7 +2,7 @@
    Silverpine Premium Styles
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+/* Fonts loaded via non-blocking <link> in document <head> */
 
 :root {
   --primary: #2d2d2d;
