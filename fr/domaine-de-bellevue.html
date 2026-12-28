@@ -117,7 +117,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Domaine de Bellevue Trélex | Villas neuves de luxe à vendre (Vaud) — Silverpine</title>
-  <meta name="description" content="8 villas contemporaines de luxe à Trélex (Vaud), dès 275 m² avec jardins privés de 300 à 940 m². 5 villas disponibles dès CHF 2,59 millions. Demandez la brochure privée." />
+  <meta name="description" content="8 villas contemporaines neuves à Trélex (Vaud). Dernières opportunités : Villas 1 et 4 disponibles (372–374 m² SBP, jardins jusqu’à 952 m²) dès CHF 2,89M. Disponibilité 2027." />
   <link rel="canonical" href="https://silverpine.ch/fr/domaine-de-bellevue.html" />
   <link rel="alternate" hreflang="en" href="https://silverpine.ch/domaine-de-bellevue.html" />
   <link rel="alternate" hreflang="fr" href="https://silverpine.ch/fr/domaine-de-bellevue.html" />
@@ -126,7 +126,7 @@
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Domaine de Bellevue Trélex | Villas neuves de luxe à vendre (Vaud) — Silverpine" />
-  <meta property="og:description" content="8 villas contemporaines de luxe à Trélex (Vaud), dès 275 m² avec jardins privés de 300 à 940 m². 5 villas disponibles dès CHF 2,59 millions. Demandez la brochure privée." />
+  <meta property="og:description" content="8 villas contemporaines neuves à Trélex (Vaud). Dernières opportunités : Villas 1 et 4 disponibles (372–374 m² SBP, jardins jusqu’à 952 m²) dès CHF 2,89M. Disponibilité 2027." />
   <meta property="og:image" content="https://eliainnamorati-a11y.github.io/silverpine-v2-website/assets/images/silverpine-open-graph.jpg?v=2" />
   <link rel="icon" type="image/jpeg" sizes="32x32" href="../assets/images/cropped-silverpine-favicon-32x32.jpg" />
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/cropped-silverpine-favicon-180x180.jpg" />
@@ -2102,6 +2102,322 @@ body.sp-menu-locked [class*="cookie"] {
       .sp-stat-cell, .sp-hl-card { border-right: 1px solid var(--sp-hairline); border-bottom: 1px solid var(--sp-hairline); }
     }
 
+    /* Final Availability Showcase & 8-Lot Schedule (Matches Silverpine Architectural Hairlines) */
+    .sp-avail-section {
+      background-color: var(--sp-white);
+      border-bottom: 1px solid var(--sp-hairline);
+    }
+    .sp-avail-frame {
+      border-left: 1px solid var(--sp-hairline);
+      border-right: 1px solid var(--sp-hairline);
+    }
+    .sp-avail-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--sp-hairline);
+    }
+    .sp-avail-head-left {
+      padding: clamp(56px, 7vh, 88px) clamp(24px, 3.2vw, 48px) clamp(32px, 4vh, 44px);
+      border-right: 1px solid var(--sp-hairline);
+    }
+    .sp-avail-head-right {
+      padding: clamp(56px, 7vh, 88px) clamp(24px, 3.2vw, 48px) clamp(32px, 4vh, 44px);
+      display: flex;
+      align-items: flex-end;
+    }
+    .sp-avail-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-bottom: 1px solid var(--sp-hairline);
+    }
+    .sp-avail-card {
+      padding: clamp(32px, 4.5vh, 52px) clamp(24px, 3.2vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      background-color: var(--sp-white);
+      transition: background-color 0.3s ease;
+    }
+    .sp-avail-card:first-child {
+      border-right: 1px solid var(--sp-hairline);
+    }
+    .sp-avail-card:hover {
+      background-color: var(--sp-ivory);
+    }
+    .sp-avail-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sp-avail-villa-name {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 2.8vw, 38px);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--sp-ink);
+      margin: 0;
+    }
+    .sp-avail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      background-color: var(--sp-charcoal);
+      color: var(--sp-white);
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .sp-avail-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #9ec4a3;
+      flex-shrink: 0;
+    }
+    .sp-avail-lead {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--sp-muted);
+      margin: 0;
+    }
+    .sp-avail-specs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--sp-hairline);
+      border-bottom: 1px solid var(--sp-hairline);
+    }
+    .sp-avail-spec {
+      padding: 16px 10px 16px 0;
+    }
+    .sp-avail-spec + .sp-avail-spec {
+      padding-left: 14px;
+      border-left: 1px solid var(--sp-hairline);
+    }
+    .sp-avail-spec-lbl {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sp-subtle);
+      margin-bottom: 6px;
+    }
+    .sp-avail-spec-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(17px, 1.5vw, 22px);
+      font-weight: 400;
+      color: var(--sp-ink);
+      line-height: 1.15;
+    }
+    .sp-avail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px 28px;
+    }
+    .sp-avail-schedule {
+      padding: clamp(36px, 5vh, 56px) clamp(24px, 3.2vw, 44px);
+      background-color: var(--sp-ivory);
+    }
+    .sp-avail-schedule-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .sp-avail-schedule-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.2vw, 30px);
+      font-weight: 300;
+      color: var(--sp-ink);
+      margin: 0;
+    }
+    .sp-lot-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--sp-white);
+      border: 1px solid var(--sp-hairline);
+    }
+    .sp-lot-table thead th {
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sp-subtle);
+      border-bottom: 1px solid var(--sp-hairline);
+      background-color: var(--sp-ivory);
+    }
+    .sp-lot-table tbody td {
+      padding: 15px 18px;
+      font-size: 13.5px;
+      color: var(--sp-ink);
+      border-bottom: 1px solid var(--sp-hairline);
+      vertical-align: middle;
+    }
+    .sp-lot-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .sp-lot-table tbody tr.is-available {
+      background-color: var(--sp-white);
+    }
+    .sp-lot-table tbody tr.is-available td:first-child {
+      font-weight: 600;
+    }
+    .sp-lot-table tbody tr.is-sold td {
+      color: var(--sp-subtle);
+      background-color: rgba(248, 248, 248, 0.55);
+    }
+    .sp-lot-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .sp-lot-pill--avail {
+      background-color: var(--sp-charcoal);
+      color: var(--sp-white);
+    }
+    .sp-lot-pill--sold {
+      border: 1px solid var(--sp-hairline);
+      color: var(--sp-subtle);
+      background-color: transparent;
+    }
+    .sp-lot-plan-link {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sp-ink);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(45, 45, 45, 0.35);
+      padding-bottom: 2px;
+      white-space: nowrap;
+      transition: opacity 0.25s ease;
+    }
+    .sp-lot-plan-link:hover { opacity: 0.6; }
+    .sp-avail-footnote {
+      margin-top: 18px;
+      font-size: 11.5px;
+      line-height: 1.7;
+      color: var(--sp-subtle);
+    }
+    .sp-loc-distances {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+      padding-top: 20px;
+      margin-top: 4px;
+      border-top: 1px solid var(--sp-hairline);
+    }
+    .sp-loc-dist-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sp-loc-dist-place {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sp-subtle);
+    }
+    .sp-loc-dist-time {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--sp-ink);
+    }
+    @media (max-width: 960px) {
+      .sp-avail-head, .sp-avail-cards { grid-template-columns: 1fr; }
+      .sp-avail-head-left, .sp-avail-card:first-child { border-right: none; border-bottom: 1px solid var(--sp-hairline); }
+      .sp-avail-head-right { padding-top: 24px; }
+    }
+    @media (max-width: 680px) {
+      .sp-avail-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sp-avail-spec { padding: 14px 10px; border-left: none !important; border-bottom: 1px solid var(--sp-hairline); }
+      .sp-avail-spec:nth-child(odd) { padding-left: 0; border-right: 1px solid var(--sp-hairline); }
+      .sp-avail-spec:nth-last-child(-n+2) { border-bottom: none; }
+      .sp-lot-table, .sp-lot-table tbody, .sp-lot-table tr, .sp-lot-table td { display: block; width: 100%; }
+      .sp-lot-table thead { display: none; }
+      .sp-lot-table { border: none; background: transparent; }
+      .sp-lot-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px 8px;
+        padding: 16px;
+        margin-bottom: 10px;
+        border: 1px solid var(--sp-hairline);
+        background-color: var(--sp-white);
+        align-items: center;
+      }
+      .sp-lot-table tbody tr.is-sold {
+        background-color: rgba(255, 255, 255, 0.72);
+      }
+      .sp-lot-table tbody tr.is-sold td {
+        background-color: transparent !important;
+      }
+      .sp-lot-table tbody td {
+        padding: 0;
+        border: none;
+        font-size: 12.5px;
+      }
+      .sp-lot-table tbody td.sp-lot-td-name { grid-column: 1 / 2; grid-row: 1; font-size: 15px; white-space: nowrap; }
+      .sp-lot-table tbody td.sp-lot-td-status { grid-column: 2 / 4; grid-row: 1; text-align: right; }
+      .sp-lot-table tbody td.sp-lot-td-status .sp-lot-pill { font-size: 9px; letter-spacing: 0.1em; padding: 4px 8px; }
+      .sp-lot-table tbody td.sp-lot-td-sbp,
+      .sp-lot-table tbody td.sp-lot-td-living,
+      .sp-lot-table tbody td.sp-lot-td-garden {
+        grid-row: 2;
+        padding-top: 10px;
+        border-top: 1px solid var(--sp-hairline);
+        color: var(--sp-ink);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .sp-lot-table tbody tr.is-sold td.sp-lot-td-sbp,
+      .sp-lot-table tbody tr.is-sold td.sp-lot-td-living,
+      .sp-lot-table tbody tr.is-sold td.sp-lot-td-garden {
+        color: var(--sp-subtle);
+        font-weight: 400;
+      }
+      .sp-lot-table tbody td.sp-lot-td-sbp { grid-column: 1; }
+      .sp-lot-table tbody td.sp-lot-td-living { grid-column: 2; }
+      .sp-lot-table tbody td.sp-lot-td-garden { grid-column: 3; }
+      .sp-lot-table tbody td.sp-lot-td-sbp::before,
+      .sp-lot-table tbody td.sp-lot-td-living::before,
+      .sp-lot-table tbody td.sp-lot-td-garden::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--sp-subtle);
+        text-transform: uppercase;
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        margin-bottom: 3px;
+        white-space: nowrap;
+      }
+      .sp-lot-table tbody td.sp-lot-td-plan { grid-column: 1 / -1; grid-row: 3; padding-top: 10px; border-top: 1px solid var(--sp-hairline); }
+      .sp-lot-table tbody tr.is-sold td.sp-lot-td-plan { display: none; }
+    }
+
+
   </style>
 
   <style id="sp-mobile-polish-css">
@@ -2883,7 +3199,7 @@ button, input, textarea, select {
     <section class="sp-stats-strip" id="project-overview">
       <div class="sp-container">
         <div class="sp-stats-grid sp-reveal">
-          <div class="sp-stat-cell"><span class="sp-stat-cell-lbl">Statut</span><div class="sp-stat-cell-val">5 villas disponibles</div></div><div class="sp-stat-cell"><span class="sp-stat-cell-lbl">Villas dès</span><div class="sp-stat-cell-val">275 m&sup2;</div></div><div class="sp-stat-cell"><span class="sp-stat-cell-lbl">Prix dès</span><div class="sp-stat-cell-val">CHF 2,59 millions</div></div><div class="sp-stat-cell"><span class="sp-stat-cell-lbl">Jardins privés</span><div class="sp-stat-cell-val">300 &ndash; 940 m&sup2;</div></div>
+          <div class="sp-stat-cell"><span class="sp-stat-cell-lbl">Statut</span><div class="sp-stat-cell-val">2 villas restantes</div></div><div class="sp-stat-cell"><span class="sp-stat-cell-lbl">Surface brute (SBP)</span><div class="sp-stat-cell-val">372 &ndash; 374 m&sup2;</div></div><div class="sp-stat-cell"><span class="sp-stat-cell-lbl">Prix dès</span><div class="sp-stat-cell-val">CHF 2,89 millions</div></div><div class="sp-stat-cell"><span class="sp-stat-cell-lbl">Jardins privés</span><div class="sp-stat-cell-val">782 &ndash; 952 m&sup2;</div></div>
         </div>
       </div>
     </section>
@@ -2897,13 +3213,185 @@ button, input, textarea, select {
               <span class="sp-eyebrow">Présentation du projet</span>
               <h2 class="sp-overview-title">Une oasis de sérénité à Trélex</h2>
             </div>
-            <span class="sp-eyebrow">Trélex · Canton de Vaud · Suisse</span>
+            <span class="sp-eyebrow">Route de St. Cergue 27 &middot; 1270 Tr&eacute;lex &middot; Disponibilit&eacute; 2027</span>
           </div>
           <div class="sp-overview-right">
-            <p class="sp-overview-copy">Situé dans les collines paisibles de Trélex, le Domaine de Bellevue est une collection exclusive de huit villas de luxe en Suisse. Conçu comme un domaine résidentiel privé, le projet allie une architecture contemporaine, des espaces de vie généreux et une forte connexion avec le paysage environnant.</p>
+            <p class="sp-overview-copy">Situ&eacute; sur les hauteurs paisibles de Tr&eacute;lex, le Domaine de Bellevue est un domaine r&eacute;sidentiel priv&eacute; de huit villas contemporaines d&rsquo;exception. Six r&eacute;sidences &eacute;tant d&eacute;j&agrave; vendues, les Villas 1 et 4 repr&eacute;sentent les ultimes opportunit&eacute;s d&rsquo;acqu&eacute;rir une propri&eacute;t&eacute; sur les parcelles les plus g&eacute;n&eacute;reuses du domaine &mdash; offrant 372 &agrave; 374 m&sup2; SBP, de vastes jardins privatifs jusqu&rsquo;&agrave; 952 m&sup2; et des finitions sur mesure, &agrave; quelques minutes de Nyon et 20 minutes de Gen&egrave;ve. Disponibilit&eacute; pr&eacute;vue en 2027.</p>
             <div class="sp-overview-actions">
-              <a href="../assets/images/DOMAINE-DE-BELLEVUE-2026_compressed.pdf" target="_blank" rel="noopener" class="sp-proj-btn"><span>Télécharger la brochure</span><span class="arr">&#8599;</span></a><a href="../assets/images/Domaine-de-Bellevue-Plans.pdf" target="_blank" rel="noopener" class="sp-proj-btn"><span>Télécharger les plans</span><span class="arr">&#8599;</span></a><a href="https://domaine-de-bellevue.ch/" target="_blank" rel="noopener" class="sp-proj-btn"><span>Visiter le site du projet</span><span class="arr">&#8599;</span></a>
+              <a href="https://www.domaine-de-bellevue.ch/docs/Domaine-de-Bellevue-Decembre-2026.pdf" target="_blank" rel="noopener" class="sp-proj-btn"><span>T&eacute;l&eacute;charger la brochure</span><span class="arr">&#8599;</span></a><a href="https://www.domaine-de-bellevue.ch/docs/Domaine-de-Bellevue-Plans-Villas-1-4.pdf" target="_blank" rel="noopener" class="sp-proj-btn"><span>T&eacute;l&eacute;charger les plans (Villas 1 &amp; 4)</span><span class="arr">&#8599;</span></a><a href="https://www.domaine-de-bellevue.ch/" target="_blank" rel="noopener" class="sp-proj-btn"><span>Visiter le site du projet</span><span class="arr">&#8599;</span></a>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 3B: FINAL AVAILABILITY (VILLAS 1 & 4 + FULL 8-LOT SCHEDULE) -->
+    <section class="sp-avail-section" id="availability">
+      <div class="sp-container">
+        <div class="sp-avail-frame">
+          <div class="sp-avail-head sp-reveal">
+            <div class="sp-avail-head-left">
+              <span class="sp-eyebrow">Derni&egrave;res opportunit&eacute;s &middot; Disponibilit&eacute; 2027</span>
+              <h2 class="sp-section-h2">Deux villas restantes :<br />Villas 1 &amp; 4</h2>
+            </div>
+            <div class="sp-avail-head-right">
+              <p class="sp-overview-copy" style="font-size: 14.5px;">Six des huit villas du Domaine de Bellevue sont d&eacute;j&agrave; vendues. Situ&eacute;es sur les parcelles les plus g&eacute;n&eacute;reuses avec des jardins privatifs de 952 m&sup2; et 782 m&sup2;, les Villas 1 et 4 allient architecture contemporaine &eacute;pur&eacute;e, 7,5 pi&egrave;ces et intime s&eacute;r&eacute;nit&eacute;.</p>
+            </div>
+          </div>
+
+          <div class="sp-avail-cards sp-reveal">
+            <!-- VILLA 1 -->
+            <article class="sp-avail-card">
+              <div>
+                <div class="sp-avail-card-top">
+                  <h3 class="sp-avail-villa-name">Villa 1</h3>
+                  <span class="sp-avail-badge">Disponible &middot; D&egrave;s CHF 2,89M</span>
+                </div>
+                <p class="sp-avail-lead">Situ&eacute;e en position privil&eacute;gi&eacute;e sur le domaine, la Villa 1 b&eacute;n&eacute;ficie du plus grand jardin de toute la propri&eacute;t&eacute; (952 m&sup2;). Une demeure d&rsquo;exception alliant architecture contemporaine &eacute;pur&eacute;e, volumes lumineux et totale intimit&eacute;.</p>
+              </div>
+              <div class="sp-avail-specs">
+                <div class="sp-avail-spec">
+                  <span class="sp-avail-spec-lbl">SBP totale</span>
+                  <span class="sp-avail-spec-val">372 m&sup2;</span>
+                </div>
+                <div class="sp-avail-spec">
+                  <span class="sp-avail-spec-lbl">Habitable</span>
+                  <span class="sp-avail-spec-val">198 m&sup2;</span>
+                </div>
+                <div class="sp-avail-spec">
+                  <span class="sp-avail-spec-lbl">Jardin</span>
+                  <span class="sp-avail-spec-val">952 m&sup2;</span>
+                </div>
+                <div class="sp-avail-spec">
+                  <span class="sp-avail-spec-lbl">Pi&egrave;ces</span>
+                  <span class="sp-avail-spec-val">7,5 pi&egrave;ces</span>
+                </div>
+              </div>
+              <div class="sp-avail-actions">
+                <a href="https://www.domaine-de-bellevue.ch/docs/Domaine-de-Bellevue-Plans-Lot-1.pdf" target="_blank" rel="noopener" class="sp-proj-btn"><span>Plans Villa 1 (PDF)</span><span class="arr">&#8599;</span></a>
+                <a href="#register-interest" class="sp-proj-btn"><span>Manifester son int&eacute;r&ecirc;t</span><span class="arr">&#8599;</span></a>
+              </div>
+            </article>
+
+            <!-- VILLA 4 -->
+            <article class="sp-avail-card">
+              <div>
+                <div class="sp-avail-card-top">
+                  <h3 class="sp-avail-villa-name">Villa 4</h3>
+                  <span class="sp-avail-badge">Disponible &middot; D&egrave;s CHF 2,89M</span>
+                </div>
+                <p class="sp-avail-lead">B&eacute;n&eacute;ficiant d&rsquo;une position privil&eacute;gi&eacute;e en bordure du domaine, la Villa 4 offre un superbe jardin privatif de 782 m&sup2;. Architecture contemporaine, volumes g&eacute;n&eacute;reux, luminosit&eacute; naturelle et qui&eacute;tude absolue.</p>
+              </div>
+              <div class="sp-avail-specs">
+                <div class="sp-avail-spec">
+                  <span class="sp-avail-spec-lbl">SBP totale</span>
+                  <span class="sp-avail-spec-val">374 m&sup2;</span>
+                </div>
+                <div class="sp-avail-spec">
+                  <span class="sp-avail-spec-lbl">Habitable</span>
+                  <span class="sp-avail-spec-val">199 m&sup2;</span>
+                </div>
+                <div class="sp-avail-spec">
+                  <span class="sp-avail-spec-lbl">Jardin</span>
+                  <span class="sp-avail-spec-val">782 m&sup2;</span>
+                </div>
+                <div class="sp-avail-spec">
+                  <span class="sp-avail-spec-lbl">Pi&egrave;ces</span>
+                  <span class="sp-avail-spec-val">7,5 pi&egrave;ces</span>
+                </div>
+              </div>
+              <div class="sp-avail-actions">
+                <a href="https://www.domaine-de-bellevue.ch/docs/Domaine-de-Bellevue-Plans-Lot-4.pdf" target="_blank" rel="noopener" class="sp-proj-btn"><span>Plans Villa 4 (PDF)</span><span class="arr">&#8599;</span></a>
+                <a href="#register-interest" class="sp-proj-btn"><span>Manifester son int&eacute;r&ecirc;t</span><span class="arr">&#8599;</span></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="sp-avail-schedule sp-reveal">
+            <div class="sp-avail-schedule-head">
+              <h3 class="sp-avail-schedule-title">Tableau des disponibilit&eacute;s</h3>
+              <span class="sp-eyebrow">2 r&eacute;sidences disponibles sur 8 &middot; D&egrave;s CHF 2,89M</span>
+            </div>
+            <table class="sp-lot-table">
+              <thead>
+                <tr>
+                  <th>Villa</th>
+                  <th>SBP totale</th>
+                  <th>Habitable</th>
+                  <th>Jardin privatif</th>
+                  <th>Statut / Prix</th>
+                  <th>Plans</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-available">
+                  <td class="sp-lot-td-name">Villa 1</td>
+                  <td class="sp-lot-td-sbp" data-label="SBP totale">372 m²</td>
+                  <td class="sp-lot-td-living" data-label="Habitable">198 m²</td>
+                  <td class="sp-lot-td-garden" data-label="Jardin">952 m²</td>
+                  <td class="sp-lot-td-status"><span class="sp-lot-pill sp-lot-pill--avail">Disponible &middot; D&egrave;s CHF 2,89M</span></td>
+                  <td class="sp-lot-td-plan"><a href="https://www.domaine-de-bellevue.ch/docs/Domaine-de-Bellevue-Plans-Lot-1.pdf" target="_blank" rel="noopener" class="sp-lot-plan-link">Plans (PDF) &#8599;</a></td>
+                </tr>
+                <tr class="is-sold">
+                  <td class="sp-lot-td-name">Villa 2</td>
+                  <td class="sp-lot-td-sbp" data-label="SBP totale">376 m²</td>
+                  <td class="sp-lot-td-living" data-label="Habitable">201 m²</td>
+                  <td class="sp-lot-td-garden" data-label="Jardin">498 m²</td>
+                  <td class="sp-lot-td-status"><span class="sp-lot-pill sp-lot-pill--sold">Vendue</span></td>
+                  <td class="sp-lot-td-plan"><span aria-hidden="true">&mdash;</span></td>
+                </tr>
+                <tr class="is-sold">
+                  <td class="sp-lot-td-name">Villa 3</td>
+                  <td class="sp-lot-td-sbp" data-label="SBP totale">370 m²</td>
+                  <td class="sp-lot-td-living" data-label="Habitable">200 m²</td>
+                  <td class="sp-lot-td-garden" data-label="Jardin">530 m²</td>
+                  <td class="sp-lot-td-status"><span class="sp-lot-pill sp-lot-pill--sold">Vendue</span></td>
+                  <td class="sp-lot-td-plan"><span aria-hidden="true">&mdash;</span></td>
+                </tr>
+                <tr class="is-available">
+                  <td class="sp-lot-td-name">Villa 4</td>
+                  <td class="sp-lot-td-sbp" data-label="SBP totale">374 m²</td>
+                  <td class="sp-lot-td-living" data-label="Habitable">199 m²</td>
+                  <td class="sp-lot-td-garden" data-label="Jardin">782 m²</td>
+                  <td class="sp-lot-td-status"><span class="sp-lot-pill sp-lot-pill--avail">Disponible &middot; D&egrave;s CHF 2,89M</span></td>
+                  <td class="sp-lot-td-plan"><a href="https://www.domaine-de-bellevue.ch/docs/Domaine-de-Bellevue-Plans-Lot-4.pdf" target="_blank" rel="noopener" class="sp-lot-plan-link">Plans (PDF) &#8599;</a></td>
+                </tr>
+                <tr class="is-sold">
+                  <td class="sp-lot-td-name">Villa 5</td>
+                  <td class="sp-lot-td-sbp" data-label="SBP totale">377 m²</td>
+                  <td class="sp-lot-td-living" data-label="Habitable">200 m²</td>
+                  <td class="sp-lot-td-garden" data-label="Jardin">479 m²</td>
+                  <td class="sp-lot-td-status"><span class="sp-lot-pill sp-lot-pill--sold">Vendue</span></td>
+                  <td class="sp-lot-td-plan"><span aria-hidden="true">&mdash;</span></td>
+                </tr>
+                <tr class="is-sold">
+                  <td class="sp-lot-td-name">Villa 6</td>
+                  <td class="sp-lot-td-sbp" data-label="SBP totale">370 m²</td>
+                  <td class="sp-lot-td-living" data-label="Habitable">198 m²</td>
+                  <td class="sp-lot-td-garden" data-label="Jardin">330 m²</td>
+                  <td class="sp-lot-td-status"><span class="sp-lot-pill sp-lot-pill--sold">Vendue</span></td>
+                  <td class="sp-lot-td-plan"><span aria-hidden="true">&mdash;</span></td>
+                </tr>
+                <tr class="is-sold">
+                  <td class="sp-lot-td-name">Villa 7</td>
+                  <td class="sp-lot-td-sbp" data-label="SBP totale">369 m²</td>
+                  <td class="sp-lot-td-living" data-label="Habitable">198 m²</td>
+                  <td class="sp-lot-td-garden" data-label="Jardin">303 m²</td>
+                  <td class="sp-lot-td-status"><span class="sp-lot-pill sp-lot-pill--sold">Vendue</span></td>
+                  <td class="sp-lot-td-plan"><span aria-hidden="true">&mdash;</span></td>
+                </tr>
+                <tr class="is-sold">
+                  <td class="sp-lot-td-name">Villa 8</td>
+                  <td class="sp-lot-td-sbp" data-label="SBP totale">375 m²</td>
+                  <td class="sp-lot-td-living" data-label="Habitable">200 m²</td>
+                  <td class="sp-lot-td-garden" data-label="Jardin">577 m²</td>
+                  <td class="sp-lot-td-status"><span class="sp-lot-pill sp-lot-pill--sold">Vendue</span></td>
+                  <td class="sp-lot-td-plan"><span aria-hidden="true">&mdash;</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="sp-avail-footnote"><strong>SBP :</strong> Surface brute de plancher calcul&eacute;e selon les normes cantonales vaudoises. <strong>Piscines :</strong> La r&eacute;alisation d&rsquo;une piscine est soumise &agrave; l&rsquo;autorisation pr&eacute;alable de la commune. Toutes les informations, surfaces et plans sont indicatifs et non contractuels.</p>
           </div>
         </div>
       </div>
@@ -2945,7 +3433,7 @@ button, input, textarea, select {
           </div><div class="sp-hl-card">
             <div class="sp-hl-img"><img src="../assets/images/Private-outdoor.webp" alt="Private Outdoor Space" loading="lazy" decoding="async" /></div>
             <h3 class="sp-hl-title">Espace extérieur privé</h3>
-            <p class="sp-hl-desc">Chaque villa dispose d’un jardin privé allant d’environ 300 m² à 940 m², offrant un espace extérieur généreux.</p>
+            <p class="sp-hl-desc">Chaque villa dispose d&rsquo;un jardin privatif de 303 m&sup2; jusqu&rsquo;&agrave; 952 m&sup2;, les deux plus grands jardins du domaine (782 m&sup2; et 952 m&sup2;) accompagnant les derni&egrave;res Villas 1 et 4 disponibles.</p>
           </div><div class="sp-hl-card">
             <div class="sp-hl-img"><img src="../assets/images/Interiors.webp" alt="Customizable Interiors" loading="lazy" decoding="async" /></div>
             <h3 class="sp-hl-title">Intérieurs personnalisables</h3>
@@ -2967,6 +3455,13 @@ button, input, textarea, select {
             <span class="sp-eyebrow">Cadre & Connectivité</span>
             <h2 class="sp-section-h2">Localisation</h2>
             <p class="sp-overview-copy" style="font-size: 14.5px;">Idéalement situé à Trélex, le domaine offre un cadre résidentiel tranquille avec un accès facile aux principales destinations de la région. La vie de famille est favorisée par la proximité d’écoles internationales, d’espaces verts et d’un accès fluide vers Nyon, l’aéroport de Genève et Lausanne.</p>
+
+            <div class="sp-loc-distances">
+              <div class="sp-loc-dist-item"><span class="sp-loc-dist-place">&Eacute;cole Moser</span><span class="sp-loc-dist-time">4 min &middot; 2,5 km</span></div>
+              <div class="sp-loc-dist-item"><span class="sp-loc-dist-place">Nyon</span><span class="sp-loc-dist-time">8 min &middot; 5 km</span></div>
+              <div class="sp-loc-dist-item"><span class="sp-loc-dist-place">Gen&egrave;ve A&eacute;roport</span><span class="sp-loc-dist-time">20 min &middot; 24 km</span></div>
+              <div class="sp-loc-dist-item"><span class="sp-loc-dist-place">Gen&egrave;ve</span><span class="sp-loc-dist-time">25 min &middot; 26 km</span></div>
+            </div>
             <div style="margin-top: 12px;">
               <a href="contact-us.html" class="sp-proj-btn">
                 <span>Organiser une visite privée</span>
